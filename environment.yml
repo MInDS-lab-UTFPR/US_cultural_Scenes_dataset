@@ -1,0 +1,16 @@
+name: cultural-scenes-atlas
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - duckdb=1.5.5
+  - pandas>=2.0
+  - pyarrow>=14.0
+  - numpy>=1.24
+  - tqdm
+  - matplotlib
+  - seaborn
+  - jupyter
+  - pip
+  - pip:
+      - sentence-transformers>=3.0.0

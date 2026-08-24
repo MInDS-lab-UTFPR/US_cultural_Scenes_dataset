@@ -1,0 +1,15 @@
+# Core pipeline
+duckdb==1.5.5
+pandas>=2.0.0
+pyarrow>=14.0.0
+numpy>=1.24.0
+tqdm>=4.66.0
+
+# Category-to-scene mapping extension (only needed if new, unmapped
+# categories appear and must be transferred via SBERT — see 03_map_scenes.py)
+sentence-transformers>=3.0.0
+
+# Notebooks / validation figures
+matplotlib>=3.7.0
+seaborn>=0.12.0
+jupyter>=1.0.0

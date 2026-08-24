@@ -1,0 +1,16 @@
+Outline.md
+paper.tex
+paper_examples
+
+# real release-candidate outputs: too large / pending data-repository deposit,
+# not meant to be tracked in git (toy outputs under data/processed/toy/ ARE tracked)
+data/processed/real/
+data/raw/real/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+# Note: real source duckdb databases live outside this repo entirely (see
+# src/config.py); data/raw/toy/reviews.duckdb is the small synthetic fixture
+# and IS meant to be tracked, so no blanket *.duckdb exclusion here.
