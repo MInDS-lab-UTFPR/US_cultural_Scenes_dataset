@@ -162,7 +162,6 @@ This **does not** mean that 4.1/5 residents are glamorous, that 82% of the popul
 - Differences should be interpreted comparatively and with attention to `n_venues` and `scene_valid`.
 - A difference of, for example, 0.2 does not automatically imply a substantively large difference.
 
-> **Before release:** replace the illustrative values above with one actual geography-year row from the deposited dataset, preferably a recognizable ZCTA, and link to a small example file.
 
 ---
 
@@ -272,11 +271,11 @@ Please keep these limitations in mind:
 
 ## Explore the atlas
 
-**Interactive map: planned.**
+**Interactive map: planned. We could decide to not do it**
 
 The public explorer should eventually let users:
 
-- search for a place;
+- search for a place (area, never specific locations);
 - choose one of the 15 dimensions;
 - view scores on a map;
 - click an area to see its complete scene profile, `n_venues`, and quality flag;
@@ -391,5 +390,5 @@ The underlying source-level Google Places establishment and review records are n
 
 If you find an issue with the data or documentation, please open a GitHub Issue.
 
-For research questions, contact: **CONTACT_EMAIL**
+For research questions, contact: gustavohenriquesantos@alunos.utfpr.edu.br
 
