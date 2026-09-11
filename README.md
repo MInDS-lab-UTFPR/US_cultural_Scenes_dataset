@@ -351,11 +351,11 @@ The full real dataset should be distributed through the versioned DOI deposit ra
 
 ### Dataset / Data Descriptor
 
-Once the Data Descriptor and dataset deposit are public, **this should be the primary citation**:
+If you use these datasets, please cite the companion paper:
 
 > Santos, G. H., Gubert, F. R., Silver, D., Clark, T. N., Silva, T. H. (YEAR). *U.S. Cultural Scenes Atlas*. DATA REPOSITORY. DOI: **DATA_DOI**.
 
-### Scene-mapping methodology
+and the underlying scene-mapping methodology: 
 
 Gubert, F. R., Santos, G. H., Delgado, M., Silver, D., & Silva, T. H. (2025). “Culture Fingerprint: Identification of Culturally Similar Urban Areas Using Google Places Data.” In *Social Networks Analysis and Mining, ASONAM 2024*, LNCS 15212. Springer. https://doi.org/10.1007/978-3-031-78538-2_25
 
