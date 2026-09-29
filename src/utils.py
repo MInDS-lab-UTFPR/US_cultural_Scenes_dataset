@@ -66,9 +66,8 @@ def aggregate_by_geo(
     matched) cannot be attributed to a year and are excluded here.
 
     Produces a table with: geo_id, year, mean of each of the 15 scene
-    columns, n_venues, n_categories. Does NOT set a suppression/scene_valid
-    flag -- that threshold is determined empirically by
-    09_validate_spatial_stability.py and applied afterward.
+    columns, n_venues, n_categories. The venue count lets users assess
+    reliability using the bootstrap results from 09_validate_spatial_stability.py.
     """
     scene_means = ", ".join(f"AVG({quote_col(c)}) AS {quote_col(c)}" for c in SCENE_COLUMNS)
     year_start, year_end = YEAR_RANGE[0], YEAR_RANGE[-1] + 1

@@ -52,6 +52,16 @@ aggregated) data and are not part of the released dataset.
 | Category → scene mapping | Cross-platform SBERT transfer (scenes seed → Yelp → Google Places, `all-MiniLM-L6-v2`), per Gubert, Santos, Delgado, Silver & Silva (2025), *"Culture Fingerprint: Identification of Culturally Similar Urban Areas Using Google Places Data,"* ASONAM 2024, LNCS vol. 15212, Springer. https://doi.org/10.1007/978-3-031-78538-2_25 |
 | Google Places category taxonomy (for provenance/reference) | https://developers.google.com/maps/documentation/places/web-service/supported_types |
 
+The source POI table contains 48,935 Connecticut venues with 2025 Census
+tract GEOIDs beginning `09`, but missing state and county-equivalent codes.
+`01_prepare_geographies.py` recovers state code `09` and the five-digit
+planning-region code from those tract IDs without changing the source file.
+The 2025 Connecticut tract and county-equivalent IDs are retained in the
+processed products. The geographic-coverage notebook uses detailed 2020
+Connecticut tract boundaries to assign those POIs to the former eight counties
+and matching tracts solely for comparison with the 2017–2021 ACS population
+extract; it does not replace the released 2025 tract identifiers.
+
 ## Level 1 — Spatial scene profiles (`urban_scenes_*.parquet`)
 
 One row per (geographic unit, year), 2015–2021. Columns:
@@ -63,28 +73,26 @@ One row per (geographic unit, year), 2015–2021. Columns:
 | `Charisma`, `Corporateness`, `Egalitarian`, `Ethnicity`, `Exhibitionism`, `Formality`, `Glamour`, `Locality`, `Neighborliness`, `Rationality`, `Self-Expression`, `State`, `Tradition`, `Transgression`, `Utilitarian` | Mean Scenes Theory dimension score across establishments active in that geo × year |
 | `n_venues` | Number of establishments active in that geo × year (venue counted as active iff `first_review_year <= year <= last_review_year`) |
 | `n_categories` | Number of distinct Google Places categories observed among those active establishments |
-| `scene_valid` | `n_venues >= N*`, where N* is determined empirically by `09_validate_spatial_stability.py` (currently N\*=10 on the real corpus — see caveat below) rather than assumed |
 
 Row counts (real corpus, all years pooled):
 
-| File | Geo × year rows | Distinct cells | `scene_valid` rows | Size |
-|---|---:|---:|---:|---:|
-| `urban_scenes_h3_r6.parquet` | 611,406 | 108,379 | 181,672 | 38 MB |
-| `urban_scenes_h3_r7.parquet` | 1,640,520 | 304,842 | 358,535 | 89 MB |
-| `urban_scenes_h3_r8.parquet` | 3,757,005 | 697,124 | 615,679 | 172 MB |
-| `urban_scenes_zcta.parquet` | 213,901 | 32,090 | 142,735 | 20 MB |
-| `urban_scenes_tract.parquet` | 580,770 | 83,554 | 476,655 | 59 MB |
+| File | Geo × year rows | Distinct cells | Size |
+|---|---:|---:|---:|
+| `urban_scenes_h3_r6.parquet` | 611,406 | 108,379 | 38 MB |
+| `urban_scenes_h3_r7.parquet` | 1,640,520 | 304,842 | 88 MB |
+| `urban_scenes_h3_r8.parquet` | 3,757,005 | 697,124 | 171 MB |
+| `urban_scenes_zcta.parquet` | 213,901 | 32,090 | 20 MB |
+| `urban_scenes_tract.parquet` | 580,770 | 83,554 | 59 MB |
 
-**Suppression threshold caveat**: cosine similarity between a bootstrap
+**Small-count reliability**: cosine similarity between a bootstrap
 subsample's mean scene vector and its cell's full-sample mean saturates
 above 0.999 even at N=10 (scene vectors share a dominant baseline direction
 across venues, which cosine similarity is lenient toward). L2 distance to
 the full-sample mean is a more informative diagnostic and decreases
 steadily from a median of ~0.41 at N=10 to ~0.05 at N=200 (see
-`results/files/09_spatial_stability_bootstrap_real.csv`). N\*=10 should
-therefore be read as a conservative floor, not proof that 10-venue cells are
-fully reliable — treat `scene_valid` as a minimum filter, and consult the
-bootstrap curve directly for any analysis sensitive to small-N noise.
+`results/files/09_spatial_stability_bootstrap_real.csv`). There is no
+universal reliability cutoff: use `n_venues` and the bootstrap curve to
+choose a suitable minimum count for analyses sensitive to small-sample noise.
 
 ## Dataset E — Category-to-scene mapping (`data/raw/*/category_scene_mapping.csv`)
 

@@ -3,12 +3,8 @@
 (A) Minimum-venue reliability (bootstrap). For H3 r7 cells with enough
 venues, repeatedly subsample N venues (N = 10, 20, 50, 100, 200) and measure
 the cosine similarity between the subsample's mean scene vector and the
-cell's full-sample mean. The smallest N whose median similarity clears
-RELIABILITY_TARGET becomes the empirically-derived suppression threshold N*
--- replacing a hardcoded guess (e.g. 100), per the outline's explicit
-preference for an empirical threshold. N* is then applied as a `scene_valid`
-flag on the already-produced 05/06/07 aggregate outputs (H3 r6/r7/r8, ZCTA,
-tract), rewritten in place.
+cell's full-sample mean. The results help users choose an appropriate
+minimum venue count for their analysis; aggregate outputs retain n_venues.
 
 (B) Cross-resolution sensitivity. H3 r6/r7/r8 nest exactly, so for each
 coarser cell we can compare its own (venue-weighted) mean scene vector
@@ -18,12 +14,8 @@ resolution alone (not a claim about tract/ZCTA, which don't nest with H3 and
 would need an area-overlap crosswalk -- left as a follow-up).
 
 Input:  <processed_dir>/04_venue_scenes.parquet
-        <processed_dir>/urban_scenes_h3_r{6,7,8}.parquet
-        <processed_dir>/urban_scenes_zcta.parquet, urban_scenes_tract.parquet
 Output: results/files/09_spatial_stability_bootstrap_<source>.csv
         results/files/09_resolution_sensitivity_<source>.csv
-        <processed_dir>/urban_scenes_{h3_r6,h3_r7,h3_r8,zcta,tract}.parquet
-        (rewritten in place with a `scene_valid` column)
 """
 
 from __future__ import annotations
@@ -32,13 +24,12 @@ import numpy as np
 import pandas as pd
 
 from config import FILES_DIR, SCENE_COLUMNS, get_paths
-from utils import ensure_dir, get_connection, source_arg_parser
+from utils import ensure_dir, source_arg_parser
 
 BOOTSTRAP_NS = [10, 20, 50, 100, 200]
 N_REPS = 50
 MIN_VENUES_FOR_FULL = 200
 MAX_CELLS_SAMPLED = 300
-RELIABILITY_TARGET = 0.95
 RNG_SEED = 20260824
 
 
@@ -47,7 +38,7 @@ def cosine_sim(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.dot(a, b) / denom) if denom > 0 else np.nan
 
 
-def run_bootstrap(venue_scenes: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+def run_bootstrap(venue_scenes: pd.DataFrame) -> pd.DataFrame:
     rng = np.random.default_rng(RNG_SEED)
     scene_mat = venue_scenes[SCENE_COLUMNS].to_numpy(dtype=float)
     cell_ids = venue_scenes["h3_r7"].to_numpy()
@@ -92,13 +83,9 @@ def run_bootstrap(venue_scenes: pd.DataFrame) -> tuple[pd.DataFrame, int]:
     # Note: cosine similarity saturates very quickly (median > 0.999 even at
     # N=10) because scene vectors are dominated by a shared baseline across
     # venues -- it is a lenient metric here. L2 distance to the full-sample
-    # mean is reported alongside it as a less saturated diagnostic; N* below
-    # is therefore a conservative lower bound, not proof that N=10 cells are
-    # fully reliable, and this should be discussed explicitly rather than
-    # taken at face value in the paper's Technical Validation section.
-    passing = summary[summary["median_cosine"] >= RELIABILITY_TARGET]
-    n_star = int(passing["n"].min()) if len(passing) else int(summary["n"].max())
-    return summary, n_star
+    # mean is reported alongside it as a less saturated diagnostic. Neither
+    # metric defines a universal cutoff for every downstream analysis.
+    return summary
 
 
 def run_resolution_sensitivity(venue_scenes: pd.DataFrame) -> pd.DataFrame:
@@ -129,28 +116,6 @@ def run_resolution_sensitivity(venue_scenes: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def apply_suppression_flag(paths: dict, n_star: int) -> None:
-    con = get_connection()
-    targets = ["urban_scenes_h3_r6", "urban_scenes_h3_r7", "urban_scenes_h3_r8",
-               "urban_scenes_zcta", "urban_scenes_tract"]
-    for table in targets:
-        path = paths["processed_dir"] / f"{table}.parquet"
-        if not path.exists():
-            continue
-        # Idempotent: drop any scene_valid column from a previous run before
-        # re-adding it, so re-running this script never accumulates
-        # scene_valid_1, scene_valid_2, ... duplicate columns.
-        existing_cols = con.execute(f"SELECT * FROM read_parquet('{path}') LIMIT 0").df().columns.tolist()
-        select_cols = "* EXCLUDE (scene_valid)" if "scene_valid" in existing_cols else "*"
-        con.execute(f"""
-            COPY (
-                SELECT {select_cols}, (n_venues >= {n_star}) AS scene_valid
-                FROM read_parquet('{path}')
-            ) TO '{path}' (FORMAT PARQUET)
-        """)
-        print(f"  scene_valid (n_venues >= {n_star}) applied -> {path}")
-
-
 def main() -> None:
     args = source_arg_parser(__doc__).parse_args()
     paths = get_paths(args.source)
@@ -159,20 +124,17 @@ def main() -> None:
 
     venue_scenes = pd.read_parquet(out_dir / "04_venue_scenes.parquet")
 
-    bootstrap_summary, n_star = run_bootstrap(venue_scenes)
+    bootstrap_summary = run_bootstrap(venue_scenes)
     bootstrap_path = FILES_DIR / f"09_spatial_stability_bootstrap_{args.source}.csv"
     bootstrap_summary.to_csv(bootstrap_path, index=False)
     print(f"[{args.source}] Bootstrap reliability by N:\n{bootstrap_summary.to_string(index=False)}")
-    print(f"  Empirical suppression threshold N* = {n_star} "
-          f"(smallest N with median cosine similarity >= {RELIABILITY_TARGET}) -> {bootstrap_path}")
+    print(f"  -> {bootstrap_path}")
 
     resolution_summary = run_resolution_sensitivity(venue_scenes)
     resolution_path = FILES_DIR / f"09_resolution_sensitivity_{args.source}.csv"
     resolution_summary.to_csv(resolution_path, index=False)
     print(f"  Cross-resolution sensitivity:\n{resolution_summary.to_string(index=False)}")
     print(f"  -> {resolution_path}")
-
-    apply_suppression_flag(paths, n_star)
 
 
 if __name__ == "__main__":

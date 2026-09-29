@@ -11,6 +11,10 @@ dependencies:
   - matplotlib
   - seaborn
   - jupyter
+  - geopandas
+  - h3-py
+  - pyproj
+  - contextily
   - pip
   - pip:
       - sentence-transformers>=3.0.0

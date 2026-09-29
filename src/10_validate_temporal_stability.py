@@ -1,9 +1,9 @@
 """Year-to-year temporal stability of geo-level scene vectors (Technical
 Validation 5.5): for each geo cell present in consecutive years Y and Y+1,
 compute the cosine similarity between its scene vectors in those two years.
-Reports the distribution of that year-to-year persistence, restricted to
-cells passing the scene_valid suppression flag (from 09) in both years, so
-the results aren't dominated by noisy, low-venue-count cells.
+Reports the distribution of that year-to-year persistence for cells present
+in both years, alongside the median number of contributing venues (the
+smaller count in each pair) to show the sample size behind each comparison.
 
 This captures both (a) the underlying assumption's impact -- the
 first/last-review lifecycle proxy is what makes a cell's venue set change
@@ -23,14 +23,8 @@ from config import FILES_DIR, SCENE_COLUMNS, YEAR_RANGE, get_paths
 from utils import ensure_dir, source_arg_parser
 
 
-def cosine_sim(a: np.ndarray, b: np.ndarray) -> float:
-    denom = np.linalg.norm(a) * np.linalg.norm(b)
-    return float(np.dot(a, b) / denom) if denom > 0 else np.nan
-
-
 def year_over_year_persistence(df: pd.DataFrame) -> pd.DataFrame:
-    valid = df[df["scene_valid"]]
-    by_year = {y: g.set_index("geo_id")[SCENE_COLUMNS] for y, g in valid.groupby("year")}
+    by_year = {y: g.set_index("geo_id") for y, g in df.groupby("year")}
 
     records = []
     for y in YEAR_RANGE[:-1]:
@@ -38,19 +32,28 @@ def year_over_year_persistence(df: pd.DataFrame) -> pd.DataFrame:
         if y not in by_year or y_next not in by_year:
             continue
         common = by_year[y].index.intersection(by_year[y_next].index)
-        for geo_id in common:
-            v1 = by_year[y].loc[geo_id].to_numpy(dtype=float)
-            v2 = by_year[y_next].loc[geo_id].to_numpy(dtype=float)
-            records.append({
-                "year": y,
-                "year_next": y_next,
-                "cosine": cosine_sim(v1, v2),
-                "l2_distance": float(np.linalg.norm(v1 - v2)),
-            })
+        if common.empty:
+            continue
+        first = by_year[y].loc[common]
+        second = by_year[y_next].loc[common]
+        v1 = first[SCENE_COLUMNS].to_numpy(dtype=float)
+        v2 = second[SCENE_COLUMNS].to_numpy(dtype=float)
+        norms = np.linalg.norm(v1, axis=1) * np.linalg.norm(v2, axis=1)
+        cosine = np.divide(np.sum(v1 * v2, axis=1), norms,
+                           out=np.full(len(common), np.nan), where=norms > 0)
+        records.append(pd.DataFrame({
+            "year": y,
+            "year_next": y_next,
+            "cosine": cosine,
+            "l2_distance": np.linalg.norm(v1 - v2, axis=1),
+            "n_venues": np.minimum(first["n_venues"].to_numpy(), second["n_venues"].to_numpy()),
+        }))
 
-    pair_df = pd.DataFrame(records)
-    if pair_df.empty:
-        return pair_df
+    columns = ["year", "year_next", "median_cosine", "median_l2", "p90_l2",
+               "median_n_venues", "n_cells"]
+    if not records:
+        return pd.DataFrame(columns=columns)
+    pair_df = pd.concat(records, ignore_index=True)
     # As in 09_validate_spatial_stability.py: cosine similarity saturates
     # near 1.0 here too (scene vectors share a dominant baseline direction),
     # so L2 distance between consecutive years is reported as the more
@@ -61,6 +64,7 @@ def year_over_year_persistence(df: pd.DataFrame) -> pd.DataFrame:
             median_cosine=("cosine", "median"),
             median_l2=("l2_distance", "median"),
             p90_l2=("l2_distance", lambda s: s.quantile(0.90)),
+            median_n_venues=("n_venues", "median"),
             n_cells=("cosine", "count"),
         )
         .reset_index()

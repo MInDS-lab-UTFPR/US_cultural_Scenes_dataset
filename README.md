@@ -82,7 +82,7 @@ Google Places categories → SBERT-based transfer to 15 Scenes Theory
 dimensions (Silver & Clark, 2016; Gubert et al., 2025) → venue-level scene
 vectors (mean over a venue's categories) → geographic aggregation (H3 /
 ZCTA / tract) × year, using first/last review year as an opening/closing
-proxy → suppression-flagged, quality-documented release.
+proxy → geographic scene scores with venue counts and quality documentation.
 
 ## Citation
 
