@@ -353,7 +353,7 @@ The full real dataset should be distributed through the versioned DOI deposit ra
 
 If you use these datasets, please cite the companion paper:
 
-> Santos, G. H., Gubert, F. R., Silver, D., Clark, T. N., Silva, T. H. (YEAR). *U.S. Cultural Scenes Atlas*. DATA REPOSITORY. DOI: **DATA_DOI**.
+> Santos, G. H., Gubert, F. R., Silver, D., Clark, T. N., Silva, T. H. (2026). *Spatiotemporal cultural scene indicators for the United States from Google Places data*. DATA REPOSITORY. DOI: **DATA_DOI**.
 
 and the underlying scene-mapping methodology: 
 
