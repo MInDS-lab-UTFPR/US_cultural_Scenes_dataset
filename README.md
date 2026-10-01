@@ -1,4 +1,4 @@
-# U.S. Cultural Scenes Atlas
+# U.S. Cultural Scenes 
 
 **A nationwide dataset describing the cultural character expressed by local amenities across the United States, 2015–2021.**
 
