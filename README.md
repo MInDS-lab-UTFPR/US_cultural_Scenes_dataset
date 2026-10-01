@@ -2,7 +2,7 @@
 
 **A nationwide dataset describing the cultural character expressed by local amenities across the United States, 2015–2021.**
 
-The atlas translates the mix of places around us—restaurants, shops, cultural venues, services, institutions, and other amenities—into **15 dimensions of cultural meaning** from Scenes Theory. The results are available for H3 hexagons, ZIP Code Tabulation Areas (ZCTAs), and Census tracts.
+The dataset translates the mix of places around us—restaurants, shops, cultural venues, services, institutions, and other amenities—into **15 dimensions of cultural meaning** from Scenes Theory. The results are available for H3 hexagons, ZIP Code Tabulation Areas (ZCTAs), and Census tracts.
 
 > **Important:** these data describe the cultural signals expressed by an area's **amenity environment**. They do **not** measure the values, identities, ethnicity, or preferences of the people who live there.
 
