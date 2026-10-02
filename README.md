@@ -246,7 +246,7 @@ In plain language:
 
 **Methodology in one line:**
 
-> Google Places categories → semantic transfer to 15 Scenes dimensions → venue-level scene profile → geography × year aggregation → quality flag
+> Google Places categories → semantic transfer to 15 Scenes dimensions → venue-level scene profile → geography × year aggregation → venue/category counts
 
 For the technical details, see the Data Descriptor manuscript and `data/README.md`.
 
@@ -323,6 +323,10 @@ export CULTURAL_SCENES_MAPPING=/path/to/category_scene_mapping.csv
 ```
 
 (see `.env.example`). Missing inputs raise an error naming the variable to set.
+
+### Geography assignment (TIGER/Line)
+
+For `--source real`, `src/01_prepare_geographies.py` assigns each venue's ZCTA, Census tract, county, CBSA and state by a point-in-polygon join of its coordinates against **2025 TIGER/Line** boundaries (`src/geography.py`, DuckDB `spatial` extension). The ~1.1 GB of boundary files are downloaded once from census.gov into `data/external/tiger2025/` (override with `CULTURAL_SCENES_TIGER_DIR`; gitignored). State and county codes come from the matched tract's GEOID, which also covers Connecticut's county-equivalent planning regions. Use `--geography upstream` to instead trust geography columns already present in the source file (the default for the synthetic toy source, whose coordinates are not real). Agreement with any pre-existing columns is written to `results/files/01_geography_agreement_real.csv`.
 
 ### DuckDB H3 extension
 

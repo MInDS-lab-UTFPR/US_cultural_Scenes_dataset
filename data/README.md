@@ -48,7 +48,7 @@ aggregated) data and are not part of the released dataset.
 
 | Input | Source |
 |---|---|
-| Google Places venues (categories, coordinates, geography joins) | Google Places. ZCTA/tract/county/CBSA codes come from an upstream spatial join to 2025 TIGER/Line boundaries performed outside this repository (a join step is being added to `src/01`; see README) |
+| Google Places venues (categories, coordinates, geography joins) | Google Places. ZCTA/tract/county/CBSA/state codes are assigned in `src/01_prepare_geographies.py` by point-in-polygon join to 2025 TIGER/Line boundaries (`src/geography.py`) |
 | Reviews (2015–2021, used for venue lifecycle) | ~658.6M reviews, used only to derive `first_review_year`/`last_review_year` per venue — never redistributed |
 | Category → scene mapping | Cross-platform SBERT transfer (scenes seed → Yelp → Google Places, `all-MiniLM-L6-v2`), per Gubert, Santos, Delgado, Silver & Silva (2025), *"Culture Fingerprint: Identification of Culturally Similar Urban Areas Using Google Places Data,"* ASONAM 2024, LNCS vol. 15212, Springer. https://doi.org/10.1007/978-3-031-78538-2_25 |
 | Google Places category taxonomy (for provenance/reference) | https://developers.google.com/maps/documentation/places/web-service/supported_types |
