@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 
 import duckdb
@@ -22,11 +23,34 @@ def scene_columns_sql(prefix: str = "") -> str:
 
 
 def get_connection(read_only: bool = False) -> duckdb.DuckDBPyConnection:
-    """Open a DuckDB connection with the h3 community extension loaded."""
+    """Open a DuckDB connection with the h3 community extension loaded.
+
+    The extension is a runtime dependency. Set CULTURAL_SCENES_H3_EXTENSION_PATH
+    to a pre-downloaded ``h3.duckdb_extension`` for offline use; otherwise it
+    is installed from the DuckDB community repository only if not already
+    installed. Use ``environment_versions()`` to record the versions used.
+    """
     con = duckdb.connect(database=":memory:", read_only=read_only)
-    con.execute("INSTALL h3 FROM community")
+    ext_path = os.environ.get("CULTURAL_SCENES_H3_EXTENSION_PATH")
+    if ext_path:
+        con.execute(f"LOAD '{ext_path}'")
+        return con
+    installed = con.execute(
+        "SELECT installed FROM duckdb_extensions() WHERE extension_name = 'h3'"
+    ).fetchone()
+    if not (installed and installed[0]):
+        con.execute("INSTALL h3 FROM community")
     con.execute("LOAD h3")
     return con
+
+
+def environment_versions() -> dict[str, str | None]:
+    """DuckDB and h3-extension versions, for reproducibility records."""
+    con = get_connection()
+    row = con.execute(
+        "SELECT extension_version FROM duckdb_extensions() WHERE extension_name = 'h3'"
+    ).fetchone()
+    return {"duckdb": duckdb.__version__, "h3_extension": row[0] if row else None}
 
 
 def source_arg_parser(description: str) -> argparse.ArgumentParser:

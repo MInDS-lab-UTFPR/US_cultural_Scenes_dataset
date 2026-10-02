@@ -314,7 +314,19 @@ python 09_validate_spatial_stability.py --source toy
 python 10_validate_temporal_stability.py --source toy
 ```
 
-Use `--source real` only if you have legitimate local access to the required external source corpus and have configured its paths in `src/config.py`.
+Use `--source real` only if you have legitimate local access to the required external source corpus and have pointed the pipeline at it with environment variables (no code edits needed):
+
+```bash
+export CULTURAL_SCENES_POIS=/path/to/gplaces_pois.parquet
+export CULTURAL_SCENES_REVIEWS=/path/to/reviews.duckdb
+export CULTURAL_SCENES_MAPPING=/path/to/category_scene_mapping.csv
+```
+
+(see `.env.example`). Missing inputs raise an error naming the variable to set.
+
+### DuckDB H3 extension
+
+The pipeline uses the DuckDB **h3 community extension**, installed from the DuckDB community repository on first use (network required once). For offline runs, set `CULTURAL_SCENES_H3_EXTENSION_PATH` to a pre-downloaded `h3.duckdb_extension`. Versions used for the release: DuckDB 1.5.5, h3 extension v1.5.5 (`utils.environment_versions()` reports them; re-check at deposit).
 
 ---
 

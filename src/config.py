@@ -9,6 +9,7 @@ code runs against either source — only the paths differ.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -21,14 +22,28 @@ TOY_MAPPING_CSV = TOY_RAW_DIR / "category_scene_mapping.csv"
 
 # --- Real external sources (not copied into this repo; too large / --------
 # --- not ours to redistribute in raw form) ----------------------------------
+# Override any of these with environment variables; the sibling-directory
+# layout below is only a fallback for the original development machine.
 EXTERNAL_ROOT = REPO_ROOT.parent
-REAL_POIS_PARQUET = EXTERNAL_ROOT / "gplaces" / "data" / "gplaces_pois.parquet"
-REAL_REVIEWS_DUCKDB = EXTERNAL_ROOT / "gplaces" / "data" / "review_gplaces.duckdb"
-REAL_MAPPING_CSV = (
-    EXTERNAL_ROOT
-    / "scenes_google_and_more"
-    / "amenities_category_and_scenes_dimensions"
-    / "google_places_categories_scenes_dimensions.csv"
+ENV_POIS = "CULTURAL_SCENES_POIS"
+ENV_REVIEWS = "CULTURAL_SCENES_REVIEWS"
+ENV_MAPPING = "CULTURAL_SCENES_MAPPING"
+REAL_POIS_PARQUET = Path(
+    os.environ.get(ENV_POIS, EXTERNAL_ROOT / "gplaces" / "data" / "gplaces_pois.parquet")
+)
+REAL_REVIEWS_DUCKDB = Path(
+    os.environ.get(
+        ENV_REVIEWS, EXTERNAL_ROOT / "gplaces" / "data" / "review_gplaces.duckdb"
+    )
+)
+REAL_MAPPING_CSV = Path(
+    os.environ.get(
+        ENV_MAPPING,
+        EXTERNAL_ROOT
+        / "scenes_google_and_more"
+        / "amenities_category_and_scenes_dimensions"
+        / "google_places_categories_scenes_dimensions.csv",
+    )
 )
 
 # --- Processed outputs -------------------------------------------------------
@@ -81,6 +96,20 @@ def get_paths(source: str) -> dict[str, Path]:
             "processed_dir": TOY_PROCESSED_DIR,
         }
     if source == "real":
+        missing = [
+            f"{var} (looked for {path})"
+            for var, path in (
+                (ENV_POIS, REAL_POIS_PARQUET),
+                (ENV_REVIEWS, REAL_REVIEWS_DUCKDB),
+                (ENV_MAPPING, REAL_MAPPING_CSV),
+            )
+            if not path.exists()
+        ]
+        if missing:
+            raise FileNotFoundError(
+                "Real-source input(s) not found; set the environment "
+                "variable(s): " + "; ".join(missing)
+            )
         return {
             "pois": REAL_POIS_PARQUET,
             "reviews": REAL_REVIEWS_DUCKDB,
