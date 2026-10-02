@@ -22,7 +22,6 @@ The atlas averages these scores across the categories associated with a venue an
 | `year` | integer | Reference year | 2015–2021. |
 | `n_venues` | integer | Number of venues considered active in the geography-year | Higher values generally support more stable estimates. |
 | `n_categories` | integer | Number of distinct Google Places categories among active venues | Describes amenity-category diversity, not the number of venues. |
-| `scene_valid` | boolean | Minimum-reliability flag | Current rule: `TRUE` when `n_venues >= 10`. Treat as a minimum filter, not a precision guarantee. |
 
 ## The 15 Scenes dimensions
 
@@ -81,7 +80,7 @@ This means that venues—not individual reviews—are the units averaged when cr
 
 For a straightforward first analysis:
 
-1. Use only rows with `scene_valid == TRUE`.
+1. Choose and report an explicit `n_venues` threshold (see README, "Data quality").
 2. Keep `n_venues` and inspect its distribution.
 3. Do not interpret `Ethnicity` as resident ethnic composition or `State` as a geographic state code.
 4. Do not interpret the scene scores as percentages or survey responses.

@@ -23,6 +23,7 @@ manuscript) for the full set of interpretive caveats.
 
 ```
 data/
+├── nghis/                                   NHGIS population extract notes (zip not distributed)
 ├── raw/
 │   └── toy/                                 synthetic sample (no Google content), committed
 │       ├── pois.parquet
@@ -47,7 +48,7 @@ aggregated) data and are not part of the released dataset.
 
 | Input | Source |
 |---|---|
-| Google Places venues (categories, coordinates, geography joins) | Google Places, joined to 2025 TIGER/Line ZCTA/tract/county/CBSA boundaries |
+| Google Places venues (categories, coordinates, geography joins) | Google Places. ZCTA/tract/county/CBSA codes come from an upstream spatial join to 2025 TIGER/Line boundaries performed outside this repository (a join step is being added to `src/01`; see README) |
 | Reviews (2015–2021, used for venue lifecycle) | ~658.6M reviews, used only to derive `first_review_year`/`last_review_year` per venue — never redistributed |
 | Category → scene mapping | Cross-platform SBERT transfer (scenes seed → Yelp → Google Places, `all-MiniLM-L6-v2`), per Gubert, Santos, Delgado, Silver & Silva (2025), *"Culture Fingerprint: Identification of Culturally Similar Urban Areas Using Google Places Data,"* ASONAM 2024, LNCS vol. 15212, Springer. https://doi.org/10.1007/978-3-031-78538-2_25 |
 | Google Places category taxonomy (for provenance/reference) | https://developers.google.com/maps/documentation/places/web-service/supported_types |
@@ -94,7 +95,7 @@ steadily from a median of ~0.41 at N=10 to ~0.05 at N=200 (see
 universal reliability cutoff: use `n_venues` and the bootstrap curve to
 choose a suitable minimum count for analyses sensitive to small-sample noise.
 
-## Dataset E — Category-to-scene mapping (`data/raw/*/category_scene_mapping.csv`)
+## Category-to-scene mapping (`data/raw/*/category_scene_mapping.csv`)
 
 `category` (Google Places category string) → 15 scene-dimension scores.
 Contains category *labels* and derived scores only — no establishment

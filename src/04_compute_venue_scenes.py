@@ -5,12 +5,14 @@ proxy: a venue counts as active in year Y iff first_review_year <= Y <=
 last_review_year).
 
 For the real corpus, `gplaces_pois.parquet` already ships upstream-computed
-scene scores per venue (same category-averaging method, per its codebook).
-Independently recomputing them here from the category-level mapping (02+03)
-and comparing against that upstream column is a cheap, genuine validation of
-this pipeline's correctness, not just a demonstration on toy data — the
-comparison is reported below and is a candidate input for the paper's
-Technical Validation section.
+scene scores per venue (documented as the same category-averaging method).
+This script recomputes them from the category-level mapping (02+03) and
+reports agreement with the upstream columns. The agreement is NOT an identity
+(mean Pearson r ~ 0.88, per-dimension r ~ 0.78-0.93), so it must not be read
+as verification of pipeline correctness. The gap is unexplained (candidate
+causes: different mapping version, category cleaning, multi-category
+handling, unmapped categories, venue-set differences) and is the subject of
+the diagnostic in `04b_diagnose_upstream_agreement.py`.
 
 Input:  <processed_dir>/01_pois_with_geographies.parquet
         <processed_dir>/03_poi_category_scenes.parquet

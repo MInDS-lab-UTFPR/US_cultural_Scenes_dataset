@@ -19,7 +19,7 @@ The dataset translates the mix of places around us—restaurants, shops, cultura
 - **Source corpus:** approximately 5 million Google Places establishments; reviews are used to estimate when venues were active but are not redistributed
 - **Cultural indicators:** 15 Scenes Theory dimensions
 - **Geographies:** H3 resolutions 6, 7, and 8; ZCTAs; Census tracts
-- **Quality information:** number of venues, number of categories, and a `scene_valid` reliability flag
+- **Quality information:** number of venues (`n_venues`) and number of categories (`n_categories`)
 - **Open release:** aggregated scene datasets and the category-to-scene mapping; no individual establishment records, review text, or user identifiers are redistributed
 
 ---
@@ -123,8 +123,7 @@ For example, a ZCTA row for 2021 contains:
 - the year (`year`);
 - 15 cultural-scene scores;
 - the number of active venues used to estimate those scores (`n_venues`);
-- the number of distinct Google Places categories represented (`n_categories`); and
-- a quality flag (`scene_valid`).
+- the number of distinct Google Places categories represented (`n_categories`).
 
 A geographic area with no venue considered active in a given year has no row for that year.
 
@@ -159,7 +158,7 @@ This **does not** mean that 4.1/5 residents are glamorous, that 82% of the popul
 - Scores are **not percentages**.
 - Scores are **not resident survey responses**.
 - Scores are **not z-scores**, unless a separately documented standardized product is created.
-- Differences should be interpreted comparatively and with attention to `n_venues` and `scene_valid`.
+- Differences should be interpreted comparatively and with attention to `n_venues`.
 - A difference of, for example, 0.2 does not automatically imply a substantively large difference.
 
 
@@ -214,24 +213,23 @@ All five spatial products share the same core variables:
 | 15 Scenes dimensions | Mean cultural-scene score across venues considered active in that geography-year |
 | `n_venues` | Number of active venues contributing to the row |
 | `n_categories` | Number of distinct Google Places categories observed among those venues |
-| `scene_valid` | `TRUE` when the row meets the current minimum venue-count criterion (`n_venues >= 10`) |
 
 For non-technical users, see **[`docs/CODEBOOK.md`](docs/CODEBOOK.md)**. For technical provenance and pipeline details, see **[`data/README.md`](data/README.md)**.
 
 ---
 
-## Data quality: what does `scene_valid` mean?
+## Data quality: using `n_venues`
 
-Small geographic areas can have too few venues to support a stable scene estimate. The release therefore includes `n_venues` and a `scene_valid` flag.
+Small geographic areas can have too few venues to support a stable scene estimate. The release therefore includes `n_venues` (the number of venues behind each estimate) as the primary quality variable. No pass/fail flag is released: any single cutoff would imply a reliability guarantee that the validation does not support.
 
-In the current validation, `scene_valid = TRUE` when `n_venues >= 10`. This should be treated as a **minimum recommended filter, not a guarantee of high precision**. Estimates become more stable as the number of venues increases.
+In the bootstrap validation, the median L2 distance between a subsample mean and the full-cell mean falls from about 0.41 at N = 10 venues to about 0.05 at N = 200. Estimates become steadily more stable as `n_venues` increases.
 
 For most first-time analyses, we recommend:
 
-1. filtering to `scene_valid == TRUE`; and
+1. choosing an explicit `n_venues` threshold appropriate to your tolerance for noise (and reporting it); and
 2. retaining `n_venues` in the analysis so that low-coverage areas remain visible.
 
-Researchers who need stricter reliability can choose a higher `n_venues` threshold using the bootstrap results in `results/files/09_spatial_stability_bootstrap_real.csv`.
+The bootstrap results in `results/files/09_spatial_stability_bootstrap_real.csv`.
 
 ---
 
@@ -244,7 +242,7 @@ In plain language:
 3. **Build one cultural profile per venue.** If a venue has multiple categories, their scene vectors are averaged.
 4. **Estimate when each venue was active.** The first and last observed review years are used as a proxy for the venue's active period.
 5. **Aggregate venues by place and year.** Venue profiles are averaged within H3 cells, ZCTAs, and Census tracts for every year from 2015 through 2021.
-6. **Attach quality information.** Each row reports venue/category counts and the `scene_valid` flag.
+6. **Attach quality information.** Each row reports venue and category counts.
 
 **Methodology in one line:**
 
@@ -262,7 +260,7 @@ Please keep these limitations in mind:
 - **Not a census of businesses.** Google Places coverage varies geographically and by type of establishment.
 - **Formal/digitally visible amenities are better represented.** Informal or undocumented cultural activity may be missing.
 - **Venue activity dates are approximate.** First and last review years are proxies for opening and closing years.
-- **Small-area estimates are noisier.** Always inspect `n_venues` and `scene_valid`.
+- **Small-area estimates are noisier.** Always inspect `n_venues`.
 - **Administrative boundaries matter.** ZCTAs and Census tracts are not natural neighborhoods, and the Modifiable Areal Unit Problem (MAUP) applies.
 - **Longitudinal administrative comparisons require care.** Boundary changes are not reconciled across the 2015–2021 period in the current release.
 - **Associations are not causal effects.** The dataset can support comparative and statistical analysis but does not by itself establish why cultural profiles differ.
@@ -323,24 +321,24 @@ Use `--source real` only if you have legitimate local access to the required ext
 ## Repository structure
 
 ```text
-US_cultural_Scenes_atlas/
+data_paper/
 ├── README.md                     # Start here
 ├── CITATION.cff                  # Citation metadata
-├── CHANGELOG.md                  # Dataset/version history
 ├── LICENSE                       # MIT license for code
+├── environment.yml / requirements.txt
 ├── data/
 │   ├── README.md                 # Technical data provenance
 │   ├── LICENSE                   # CC BY 4.0 for released data
+│   ├── nghis/                    # NHGIS population extract notes (zip not distributed)
 │   ├── raw/toy/                  # Fully synthetic input sample
 │   └── processed/toy/            # Outputs generated from the toy sample
 ├── docs/
-│   ├── CODEBOOK.md               # Human-readable variable/dimension guide
-│   ├── GETTING_STARTED.md        # Excel/GIS walkthroughs
-│   ├── METHODOLOGY.md            # Detailed method, without manuscript formatting
-│   ├── LIMITATIONS.md            # Interpretation and known limitations
-│   └── FAQ.md
+│   └── CODEBOOK.md               # Human-readable variable/dimension guide
 ├── src/                           # Reproducible processing pipeline
-└── results/files/                 # Technical-validation summaries
+├── notebooks/                     # Exploratory notebooks (figure code being ported to src/)
+└── results/
+    ├── files/                     # Technical-validation summaries
+    └── figures/                   # Validation figures
 ```
 
 The full real dataset should be distributed through the versioned DOI deposit rather than committed directly to GitHub.
@@ -373,7 +371,6 @@ Please cite the exact version of the dataset you used.
 
 - Current release: `v1.0.0` **[placeholder]**
 - Dataset DOI: **DATA_DOI**
-- Version history: [`CHANGELOG.md`](CHANGELOG.md)
 
 ---
 
