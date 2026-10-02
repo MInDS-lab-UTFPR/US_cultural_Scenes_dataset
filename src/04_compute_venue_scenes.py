@@ -9,10 +9,13 @@ scene scores per venue (documented as the same category-averaging method).
 This script recomputes them from the category-level mapping (02+03) and
 reports agreement with the upstream columns. The agreement is NOT an identity
 (mean Pearson r ~ 0.88, per-dimension r ~ 0.78-0.93), so it must not be read
-as verification of pipeline correctness. The gap is unexplained (candidate
-causes: different mapping version, category cleaning, multi-category
-handling, unmapped categories, venue-set differences) and is the subject of
-the diagnostic in `04b_diagnose_upstream_agreement.py`.
+as verification of pipeline correctness. `04b_diagnose_upstream_agreement.py`
+localizes the gap: single-category venues match exactly (r ~ 1.000, MAE ~ 0),
+so the category mapping is identical; all disagreement is in multi-category
+venues (mean r ~ 0.75), where upstream is not the mean, median, min, max,
+first or last of the listed categories' scores, and for 3-7% of 2-category
+venue-dimension values it equals neither listed category nor their mean. The
+upstream aggregation rule / category list is therefore still unexplained.
 
 Input:  <processed_dir>/01_pois_with_geographies.parquet
         <processed_dir>/03_poi_category_scenes.parquet
