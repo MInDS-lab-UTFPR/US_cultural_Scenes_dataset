@@ -1,0 +1,53 @@
+{
+  "source": "toy",
+  "device": "NVIDIA RTX A6000",
+  "cuda_visible_devices": "GPU-29a455ba-2167-5b0b-1d1d-06a357aeaf70",
+  "torch": "2.14.1+cu130",
+  "sentence_transformers": "6.1.0",
+  "n_google_categories": 15,
+  "n_yelp_leaves": 18,
+  "models": [
+    {
+      "name": "all-MiniLM-L6-v2",
+      "hf_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "prefix": "",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "embedding_dim": 384
+    },
+    {
+      "name": "all-MiniLM-L12-v2",
+      "hf_id": "sentence-transformers/all-MiniLM-L12-v2",
+      "prefix": "",
+      "revision": "a50ef00143b4d5391434df20ae11632588ac25be",
+      "embedding_dim": 384
+    },
+    {
+      "name": "all-mpnet-base-v2",
+      "hf_id": "sentence-transformers/all-mpnet-base-v2",
+      "prefix": "",
+      "revision": "e8c3b32edf5434bc2275fc9bab85f82640a19130",
+      "embedding_dim": 768
+    },
+    {
+      "name": "paraphrase-multilingual-MiniLM-L12-v2",
+      "hf_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "prefix": "",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+      "embedding_dim": 384
+    },
+    {
+      "name": "bge-base-en-v1.5",
+      "hf_id": "BAAI/bge-base-en-v1.5",
+      "prefix": "",
+      "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+      "embedding_dim": 768
+    },
+    {
+      "name": "gte-base",
+      "hf_id": "thenlper/gte-base",
+      "prefix": "",
+      "revision": "c078288308d8dee004ab72c6191778064285ec0c",
+      "embedding_dim": 768
+    }
+  ]
+}

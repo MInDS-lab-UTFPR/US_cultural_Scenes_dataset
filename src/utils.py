@@ -126,3 +126,27 @@ def aggregate_by_geo(
         FROM {table_name}_scenes s
         LEFT JOIN {table_name}_categories cat USING (geo_id, year)
     """)
+
+
+def restrict_to_states_and_dc(
+    con: duckdb.DuckDBPyConnection,
+    table_name: str,
+    geo_col: str,
+    source_geographies_path: Path,
+) -> None:
+    """Keep only geographies represented by a POI in a state or D.C.
+
+    Selecting eligible geography IDs first retains other venues in those same
+    units even when their state code is missing, matching the map's footprint
+    rule. State FIPS 01–56 includes the 50 states and District of Columbia.
+    """
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE eligible_geographies AS
+        SELECT DISTINCT {quote_col(geo_col)} AS geo_id
+        FROM read_parquet('{source_geographies_path}')
+        WHERE {quote_col(geo_col)} IS NOT NULL AND state_code BETWEEN 1 AND 56
+    """)
+    con.execute(f"""
+        DELETE FROM {table_name}
+        WHERE geo_id NOT IN (SELECT geo_id FROM eligible_geographies)
+    """)

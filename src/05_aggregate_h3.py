@@ -7,7 +7,13 @@ Output: <processed_dir>/urban_scenes_h3_r{6,7,8}.parquet
 from __future__ import annotations
 
 from config import H3_RESOLUTIONS, get_paths
-from utils import aggregate_by_geo, ensure_dir, get_connection, source_arg_parser
+from utils import (
+    aggregate_by_geo,
+    ensure_dir,
+    get_connection,
+    restrict_to_states_and_dc,
+    source_arg_parser,
+)
 
 
 def main() -> None:
@@ -16,12 +22,17 @@ def main() -> None:
     out_dir = ensure_dir(paths["processed_dir"])
     venue_scenes_path = out_dir / "04_venue_scenes.parquet"
     poi_categories_path = out_dir / "02_poi_categories_long.parquet"
+    source_geographies_path = out_dir / "01_pois_with_geographies.parquet"
 
     con = get_connection()
     for res in H3_RESOLUTIONS:
         geo_col = f"h3_r{res}"
         table = f"urban_scenes_h3_r{res}"
         aggregate_by_geo(con, venue_scenes_path, poi_categories_path, geo_col, table)
+
+        # Retain geographies in the 50 states and D.C.; venues sharing one
+        # of those geographies remain included even if their state is missing.
+        restrict_to_states_and_dc(con, table, geo_col, source_geographies_path)
 
         n_rows = con.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
         n_cells = con.execute(f"SELECT COUNT(DISTINCT geo_id) FROM {table}").fetchone()[0]

@@ -1,0 +1,16 @@
+category,n_venues,baseline_leaf,mean_distance,max_distance,venue_weighted_distance,all-MiniLM-L12-v2 | distance,all-mpnet-base-v2 | distance,bge-base-en-v1.5 | distance,gte-base | distance,paraphrase-multilingual-MiniLM-L12-v2 | distance,all-MiniLM-L12-v2 | leaf,all-mpnet-base-v2 | leaf,bge-base-en-v1.5 | leaf,gte-base | leaf,paraphrase-multilingual-MiniLM-L12-v2 | leaf
+Coffee Shop,414.0,Furniture Stores,6.4219727945222616,6.4849518116945175,2658.6967369322165,6.4849518116945175,6.1700567258332395,6.4849518116945175,6.4849518116945175,6.4849518116945175,Coffee & Tea,Restaurants,Coffee & Tea,Coffee & Tea,Coffee & Tea
+Ice Cream Shop,384.0,Ice Cream & Frozen Yogurt,2.361874565423566,6.723116836706023,906.9598331226493,5.086255990411808,6.723116836706023,0.0,0.0,0.0,Grocery,Restaurants,Ice Cream & Frozen Yogurt,Ice Cream & Frozen Yogurt,Ice Cream & Frozen Yogurt
+Art Gallery,401.0,Art Galleries,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Art Galleries,Art Galleries,Art Galleries,Art Galleries,Art Galleries
+Auto Repair Shop,446.0,Auto Repair,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Auto Repair,Auto Repair,Auto Repair,Auto Repair,Auto Repair
+Bakery,401.0,Bakeries,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Bakeries,Bakeries,Bakeries,Bakeries,Bakeries
+Bar,409.0,Bars,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Bars,Bars,Bars,Bars,Bars
+Barber Shop,409.0,Barbers,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Barbers,Barbers,Barbers,Barbers,Barbers
+Bookstore,358.0,Bookstores,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Bookstores,Bookstores,Bookstores,Bookstores,Bookstores
+Community Center,387.0,Community Centers,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Community Centers,Community Centers,Community Centers,Community Centers,Community Centers
+Furniture Store,423.0,Furniture Stores,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Furniture Stores,Furniture Stores,Furniture Stores,Furniture Stores,Furniture Stores
+Grocery Store,396.0,Grocery,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Grocery,Grocery,Grocery,Grocery,Grocery
+Gym,362.0,Gyms,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Gyms,Gyms,Gyms,Gyms,Gyms
+Hardware Store,422.0,Hardware Stores,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Hardware Stores,Hardware Stores,Hardware Stores,Hardware Stores,Hardware Stores
+Museum,393.0,Museums,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Museums,Museums,Museums,Museums,Museums
+Yoga Studio,391.0,Yoga,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,Yoga,Yoga,Yoga,Yoga,Yoga

@@ -79,11 +79,19 @@ Row counts (real corpus, all years pooled):
 
 | File | Geo × year rows | Distinct cells | Size |
 |---|---:|---:|---:|
-| `urban_scenes_h3_r6.parquet` | 611,406 | 108,379 | 38 MB |
-| `urban_scenes_h3_r7.parquet` | 1,640,520 | 304,842 | 88 MB |
-| `urban_scenes_h3_r8.parquet` | 3,757,005 | 697,124 | 171 MB |
-| `urban_scenes_zcta.parquet` | 213,901 | 32,090 | 20 MB |
-| `urban_scenes_tract.parquet` | 580,770 | 83,554 | 59 MB |
+| `urban_scenes_h3_r6.parquet` | 608,799 | 107,684 | 38 MB |
+| `urban_scenes_h3_r7.parquet` | 1,637,718 | 304,101 | 88 MB |
+| `urban_scenes_h3_r8.parquet` | 3,754,121 | 696,365 | 171 MB |
+| `urban_scenes_zcta.parquet` | 213,871 | 32,083 | 20 MB |
+| `urban_scenes_tract.parquet` | 585,498 | 84,132 | 60 MB |
+
+All five spatial release files are limited to geographies in the 50 states and
+D.C. footprint. A geography is included when at least one source POI in it has
+a state FIPS code from 01 through 56; venues with missing state codes remain
+included when they share an eligible geography. The geographic-coverage map
+counts all distinct POIs in 107,917 occupied H3 r6 cells. The H3 scene panel
+contains 107,684 cells because it includes only cell-years with at least one
+review-active venue.
 
 **Small-count reliability**: cosine similarity between a bootstrap
 subsample's mean scene vector and its cell's full-sample mean saturates

@@ -7,7 +7,13 @@ Output: <processed_dir>/urban_scenes_tract.parquet
 from __future__ import annotations
 
 from config import get_paths
-from utils import aggregate_by_geo, ensure_dir, get_connection, source_arg_parser
+from utils import (
+    aggregate_by_geo,
+    ensure_dir,
+    get_connection,
+    restrict_to_states_and_dc,
+    source_arg_parser,
+)
 
 
 def main() -> None:
@@ -16,10 +22,12 @@ def main() -> None:
     out_dir = ensure_dir(paths["processed_dir"])
     venue_scenes_path = out_dir / "04_venue_scenes.parquet"
     poi_categories_path = out_dir / "02_poi_categories_long.parquet"
+    source_geographies_path = out_dir / "01_pois_with_geographies.parquet"
 
     con = get_connection()
     table = "urban_scenes_tract"
     aggregate_by_geo(con, venue_scenes_path, poi_categories_path, "tract", table)
+    restrict_to_states_and_dc(con, table, "tract", source_geographies_path)
 
     n_rows = con.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
     n_cells = con.execute(f"SELECT COUNT(DISTINCT geo_id) FROM {table}").fetchone()[0]

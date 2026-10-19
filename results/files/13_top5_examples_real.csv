@@ -1,0 +1,91 @@
+category,n_venues,model,top5_yelp_leaves
+Restaurant,332048,all-MiniLM-L6-v2,Diners | Fast Food | Trattorie | Cafeteria | Pizza
+Restaurant,332048,all-MiniLM-L12-v2,Cafeteria | Diners | Steakhouses | Buffets | Fast Food
+Restaurant,332048,all-mpnet-base-v2,Diners | Canteen | Cafeteria | Wok | Singaporean
+Restaurant,332048,paraphrase-multilingual-MiniLM-L12-v2,Diners | Trattorie | International | Tabernas | Delis
+Restaurant,332048,bge-base-en-v1.5,Cafeteria | Cafes | Diners | Pizza | Buffets
+Restaurant,332048,gte-base,Diners | Cafeteria | Cafes | Bistros | Moroccan
+Fast food restaurant,150361,all-MiniLM-L6-v2,Fast Food | Diners | Trattorie | Food Stands | Burgers
+Fast food restaurant,150361,all-MiniLM-L12-v2,Fast Food | Cafeteria | Diners | Pop-Up Restaurants | Canteen
+Fast food restaurant,150361,all-mpnet-base-v2,Fast Food | Burgers | Diners | Chicken Shop | Delis
+Fast food restaurant,150361,paraphrase-multilingual-MiniLM-L12-v2,Fast Food | Trattorie | Venison | Hot Pot | Delis
+Fast food restaurant,150361,bge-base-en-v1.5,Fast Food | Burgers | Hot Dogs | Cafeteria | Chicken Shop
+Fast food restaurant,150361,gte-base,Fast Food | Burgers | Hot Dogs | Cafeteria | Pop-Up Restaurants
+Auto repair shop,121542,all-MiniLM-L6-v2,DIY Auto Shop | Auto Repair | Commercial Truck Repair | Motorsport Vehicle Repairs | Body Shops
+Auto repair shop,121542,all-MiniLM-L12-v2,DIY Auto Shop | Auto Repair | Commercial Truck Repair | Motorsport Vehicle Repairs | Motorcycle Repair
+Auto repair shop,121542,all-mpnet-base-v2,DIY Auto Shop | Auto Repair | Auto Detailing | Body Shops | Car Dealers
+Auto repair shop,121542,paraphrase-multilingual-MiniLM-L12-v2,DIY Auto Shop | Auto Repair | Commercial Truck Repair | Auto Upholstery | RV Repair
+Auto repair shop,121542,bge-base-en-v1.5,DIY Auto Shop | Auto Repair | Body Shops | Service Stations | RV Repair
+Auto repair shop,121542,gte-base,DIY Auto Shop | Auto Repair | RV Repair | Body Shops | Hybrid Car Repair
+Gas station,119715,all-MiniLM-L6-v2,Gas Stations | Service Stations | Gastropubs | Oil Change Stations | Natural Gas Suppliers
+Gas station,119715,all-MiniLM-L12-v2,Gas Stations | Service Stations | Oil Change Stations | Gastropubs | Natural Gas Suppliers
+Gas station,119715,all-mpnet-base-v2,Gas Stations | Gastropubs | Fast Food | Service Stations | Convenience Stores
+Gas station,119715,paraphrase-multilingual-MiniLM-L12-v2,Gas Stations | Service Stations | Natural Gas Suppliers | Oil Change Stations | Gastropubs
+Gas station,119715,bge-base-en-v1.5,Gas Stations | Fuel Docks | Oil Change Stations | Propane | Service Stations
+Gas station,119715,gte-base,Gas Stations | Fuel Docks | Service Stations | Oil Change Stations | Smog Check Stations
+Takeout Restaurant,101865,all-MiniLM-L6-v2,Cafeteria | Delis | Trattorie | Diners | Food Stands
+Takeout Restaurant,101865,all-MiniLM-L12-v2,Cafeteria | Canteen | Diners | PF/Comercial | Pop-Up Restaurants
+Takeout Restaurant,101865,all-mpnet-base-v2,Diners | Food Court | International | Asturian | Canteen
+Takeout Restaurant,101865,paraphrase-multilingual-MiniLM-L12-v2,Trattorie | Diners | Delis | Tabernas | International
+Takeout Restaurant,101865,bge-base-en-v1.5,Island Pub | Pizza | Gastropubs | Night Food | Barbeque
+Takeout Restaurant,101865,gte-base,Dinner Theater | Gastropubs | Diners | Pop-Up Restaurants | Island Pub
+Grocery store,100779,all-MiniLM-L6-v2,Grocery | Department Stores | Convenience Stores | Organic Stores | Beverage Store
+Grocery store,100779,all-MiniLM-L12-v2,Grocery | Department Stores | Convenience Stores | Beverage Store | Outlet Stores
+Grocery store,100779,all-mpnet-base-v2,Convenience Stores | Fast Food | Grocery | Outlet Stores | Department Stores
+Grocery store,100779,paraphrase-multilingual-MiniLM-L12-v2,Discount Store | Department Stores | Grocery | Outlet Stores | Wholesale Stores
+Grocery store,100779,bge-base-en-v1.5,Grocery | Organic Stores | Convenience Stores | Beverage Store | Ethnic Grocery
+Grocery store,100779,gte-base,Grocery | Organic Stores | Ethical Grocery | Convenience Stores | Ethnic Grocery
+Convenience store,98657,all-MiniLM-L6-v2,Convenience Stores | Department Stores | Beverage Store | Outlet Stores | Discount Store
+Convenience store,98657,all-MiniLM-L12-v2,Convenience Stores | Department Stores | Discount Store | Outlet Stores | Beverage Store
+Convenience store,98657,all-mpnet-base-v2,Convenience Stores | Outlet Stores | Grocery | Beverage Store | Pet Stores
+Convenience store,98657,paraphrase-multilingual-MiniLM-L12-v2,Concept Shops | Outlet Stores | Discount Store | Hobby Shops | Convenience Stores
+Convenience store,98657,bge-base-en-v1.5,Convenience Stores | Beverage Store | Discount Store | Kiosk | Pop-up Shops
+Convenience store,98657,gte-base,Convenience Stores | Wholesale Stores | Outlet Stores | Discount Store | Beverage Store
+American restaurant,98156,all-MiniLM-L6-v2,American (New) | American (Traditional) | International | Latin American | Australian
+American restaurant,98156,all-MiniLM-L12-v2,American (New) | American (Traditional) | Latin American | British | Australian
+American restaurant,98156,all-mpnet-base-v2,American (New) | American (Traditional) | British | Australian | Modern European
+American restaurant,98156,paraphrase-multilingual-MiniLM-L12-v2,American (New) | American (Traditional) | International | Trattorie | Tabernas
+American restaurant,98156,bge-base-en-v1.5,American (New) | American (Traditional) | Australian | British | International
+American restaurant,98156,gte-base,American (New) | American (Traditional) | International | British | Australian
+Bar,96925,all-MiniLM-L6-v2,Hotel bar | Beer Bar | Sake Bars | Sports Bars | Pubs
+Bar,96925,all-MiniLM-L12-v2,Beer Bar | Sports Bars | Sake Bars | Cocktail Bars | Cigar Bars
+Bar,96925,all-mpnet-base-v2,Bars | Beer Bar | Cocktail Bars | Sake Bars | Whiskey Bars
+Bar,96925,paraphrase-multilingual-MiniLM-L12-v2,Beer Bar | Tapas Bars | Tabac | Sake Bars | Cocktail Bars
+Bar,96925,bge-base-en-v1.5,Bars | Beer Bar | Hotel bar | Cocktail Bars | Gay Bars
+Bar,96925,gte-base,Beer Bar | Bars | Cocktail Bars | Hotel bar | Pubs
+Beauty salon,91887,all-MiniLM-L6-v2,Hair Salons | Hair Stylists | Nail Salons | Kids Hair Salons | Barbers
+Beauty salon,91887,all-MiniLM-L12-v2,Hair Salons | Hair Stylists | Nail Salons | Kids Hair Salons | Men's Hair Salons
+Beauty salon,91887,all-mpnet-base-v2,Makeup Artists | Estheticians | Hair Salons | Skin Care | Cosmetics & Beauty Supply
+Beauty salon,91887,paraphrase-multilingual-MiniLM-L12-v2,Hair Salons | Nail Salons | Hair Stylists | Cosmetics & Beauty Supply | Barbers
+Beauty salon,91887,bge-base-en-v1.5,Hair Salons | Nail Salons | Hair Stylists | Men's Hair Salons | Blow Dry/Out Services
+Beauty salon,91887,gte-base,Hair Salons | Nail Salons | Men's Hair Salons | Hair Stylists | Kids Hair Salons
+Park,88428,all-MiniLM-L6-v2,Parks | Skate Parks | Dog Parks | Parking | Amusement Parks
+Park,88428,all-MiniLM-L12-v2,Skate Parks | Parks | Dog Parks | Amusement Parks | Parking
+Park,88428,all-mpnet-base-v2,Skate Parks | Parking | Dog Parks | Parks | Bike Parking
+Park,88428,paraphrase-multilingual-MiniLM-L12-v2,Playgrounds | Parks | Amusement Parks | Dog Parks | Skate Parks
+Park,88428,bge-base-en-v1.5,Parks | Dog Parks | Parklets | Skate Parks | Bike Parking
+Park,88428,gte-base,Dog Parks | Parks | Skate Parks | Parklets | Mobile Home Parks
+Coffee shop,86817,all-MiniLM-L6-v2,Beverage Store | Coffeeshops | Department Stores | Breweries | Cafes
+Coffee shop,86817,all-MiniLM-L12-v2,Beverage Store | Coffeeshops | Brewpubs | Coffee Roasteries | Breweries
+Coffee shop,86817,all-mpnet-base-v2,Coffeeshops | Cafes | Diners | Canteen | Fast Food
+Coffee shop,86817,paraphrase-multilingual-MiniLM-L12-v2,Coffeeshops | Beverage Store | Cafes | Pita | Coffee & Tea Supplies
+Coffee shop,86817,bge-base-en-v1.5,Coffeeshops | Cafes | Coffee Roasteries | Themed Cafes | Coffee & Tea
+Coffee shop,86817,gte-base,Coffeeshops | Cafes | Coffee & Tea | Coffee Roasteries | Themed Cafes
+Tourist attraction,84739,all-MiniLM-L6-v2,Art Tours | Tours | Architectural Tours | Walking Tours | Aerial Tours
+Tourist attraction,84739,all-MiniLM-L12-v2,Art Tours | Architectural Tours | Tours | Historical Tours | Resorts
+Tourist attraction,84739,all-mpnet-base-v2,Tours | Historical Tours | Art Tours | Walking Tours | Resorts
+Tourist attraction,84739,paraphrase-multilingual-MiniLM-L12-v2,Historical Tours | Art Tours | Tours | Walking Tours | Architectural Tours
+Tourist attraction,84739,bge-base-en-v1.5,Walking Tours | Castles | Tours | Souvenir Shops | Attraction Farms
+Tourist attraction,84739,gte-base,Walking Tours | Aerial Tours | Visitor Centers | Tours | Architectural Tours
+Sandwich shop,84718,all-MiniLM-L6-v2,Sandwiches | Grocery | Open Sandwiches | Meat Shops | Burgers
+Sandwich shop,84718,all-MiniLM-L12-v2,Sandwiches | Grocery | Open Sandwiches | Cheese Shops | Convenience Stores
+Sandwich shop,84718,all-mpnet-base-v2,Sandwiches | Delicatessen | Canteen | Cafeteria | Open Sandwiches
+Sandwich shop,84718,paraphrase-multilingual-MiniLM-L12-v2,Sandwiches | Open Sandwiches | Burgers | Meat Shops | International Grocery
+Sandwich shop,84718,bge-base-en-v1.5,Sandwiches | Open Sandwiches | Chicken Shop | Patisserie/Cake Shop | Cheese Shops
+Sandwich shop,84718,gte-base,Sandwiches | Open Sandwiches | Meat Shops | Cheese Shops | Chicken Shop
+Pizza restaurant,83860,all-MiniLM-L6-v2,Pizza | Italian | Cafeteria | Fast Food | Piemonte
+Pizza restaurant,83860,all-MiniLM-L12-v2,Pizza | Cafeteria | Italian | Sicilian | Arab Pizza
+Pizza restaurant,83860,all-mpnet-base-v2,Pizza | Delis | Cafeteria | Italian | Fast Food
+Pizza restaurant,83860,paraphrase-multilingual-MiniLM-L12-v2,Pizza | Arab Pizza | Swiss Food | Piemonte | Sicilian
+Pizza restaurant,83860,bge-base-en-v1.5,Pizza | Arab Pizza | Italian | Night Food | Cafeteria
+Pizza restaurant,83860,gte-base,Pizza | Arab Pizza | Italian | Parma | Sicilian

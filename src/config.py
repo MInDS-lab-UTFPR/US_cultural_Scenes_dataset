@@ -117,3 +117,53 @@ def get_paths(source: str) -> dict[str, Path]:
             "processed_dir": REAL_PROCESSED_DIR,
         }
     raise ValueError(f"Unknown source {source!r}; expected 'toy' or 'real'")
+
+
+# --- Cross-model comparison of the Yelp -> Google mapping (steps 11-12) ------
+# The Yelp side (leaf categories, hierarchical matching phrases, and their
+# scene scores) is not produced in this repo; see data/external/yelp/README.md.
+ENV_YELP = "CULTURAL_SCENES_YELP"
+TOY_YELP_CSV = TOY_RAW_DIR / "yelp_categories_scenes.csv"
+REAL_YELP_CSV = Path(
+    os.environ.get(
+        ENV_YELP, REPO_ROOT / "data" / "external" / "yelp" / "yelp_categories_scenes.csv"
+    )
+)
+
+# Analysis runs on a single GPU. The default is the RTX A6000 of the original
+# development machine (by UUID, which is stable across enumeration orders);
+# override with CULTURAL_SCENES_CUDA_DEVICE (a UUID, or "" for CPU).
+ENV_CUDA_DEVICE = "CULTURAL_SCENES_CUDA_DEVICE"
+CUDA_DEVICE = os.environ.get(ENV_CUDA_DEVICE, "GPU-29a455ba-2167-5b0b-1d1d-06a357aeaf70")
+
+# Embedding models compared for the Yelp -> Google hop. The first entry is the
+# baseline that produced the released mapping table. `prefix` is prepended to
+# every text (for models that require an instruction prefix). Resolved HF revisions are recorded in
+# results/files/11_models_<source>.json.
+BASELINE_MODEL = "all-MiniLM-L6-v2"
+MAPPING_MODELS = [
+    {"name": "all-MiniLM-L6-v2", "hf_id": "sentence-transformers/all-MiniLM-L6-v2", "prefix": ""},
+    {"name": "all-MiniLM-L12-v2", "hf_id": "sentence-transformers/all-MiniLM-L12-v2", "prefix": ""},
+    {"name": "all-mpnet-base-v2", "hf_id": "sentence-transformers/all-mpnet-base-v2", "prefix": ""},
+    {
+        "name": "paraphrase-multilingual-MiniLM-L12-v2",
+        "hf_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        "prefix": "",
+    },
+    {"name": "bge-base-en-v1.5", "hf_id": "BAAI/bge-base-en-v1.5", "prefix": ""},
+    {"name": "gte-base", "hf_id": "thenlper/gte-base", "prefix": ""},
+]
+
+
+def get_yelp_path(source: str) -> Path:
+    """Path of the Yelp categories + scene scores CSV for a source."""
+    if source == "toy":
+        return TOY_YELP_CSV
+    if source == "real":
+        if not REAL_YELP_CSV.exists():
+            raise FileNotFoundError(
+                f"Yelp categories file not found; set {ENV_YELP} "
+                f"(looked for {REAL_YELP_CSV}); see data/external/yelp/README.md"
+            )
+        return REAL_YELP_CSV
+    raise ValueError(f"Unknown source {source!r}; expected 'toy' or 'real'")

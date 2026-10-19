@@ -1,0 +1,91 @@
+category,n_venues,model,top5_yelp_leaves
+Auto Repair Shop,446,all-MiniLM-L6-v2,Auto Repair | Hardware Stores | Furniture Stores | Grocery | Bookstores
+Auto Repair Shop,446,all-MiniLM-L12-v2,Auto Repair | Hardware Stores | Furniture Stores | Grocery | Barbers
+Auto Repair Shop,446,all-mpnet-base-v2,Auto Repair | Bakeries | Restaurants | Hardware Stores | Barbers
+Auto Repair Shop,446,paraphrase-multilingual-MiniLM-L12-v2,Auto Repair | Furniture Stores | Hardware Stores | Bookstores | Grocery
+Auto Repair Shop,446,bge-base-en-v1.5,Auto Repair | Hardware Stores | Restaurants | Community Centers | Bookstores
+Auto Repair Shop,446,gte-base,Auto Repair | Hardware Stores | Bookstores | Furniture Stores | Barbers
+Furniture Store,423,all-MiniLM-L6-v2,Furniture Stores | Hardware Stores | Bookstores | Restaurants | Grocery
+Furniture Store,423,all-MiniLM-L12-v2,Furniture Stores | Bookstores | Hardware Stores | Grocery | Restaurants
+Furniture Store,423,all-mpnet-base-v2,Furniture Stores | Hardware Stores | Grocery | Art Galleries | Bookstores
+Furniture Store,423,paraphrase-multilingual-MiniLM-L12-v2,Furniture Stores | Bookstores | Art Galleries | Hardware Stores | Museums
+Furniture Store,423,bge-base-en-v1.5,Furniture Stores | Bookstores | Hardware Stores | Art Galleries | Grocery
+Furniture Store,423,gte-base,Furniture Stores | Bookstores | Hardware Stores | Art Galleries | Grocery
+Hardware Store,422,all-MiniLM-L6-v2,Hardware Stores | Furniture Stores | Bookstores | Grocery | Restaurants
+Hardware Store,422,all-MiniLM-L12-v2,Hardware Stores | Furniture Stores | Grocery | Bookstores | Restaurants
+Hardware Store,422,all-mpnet-base-v2,Hardware Stores | Furniture Stores | Grocery | Bookstores | Restaurants
+Hardware Store,422,paraphrase-multilingual-MiniLM-L12-v2,Hardware Stores | Furniture Stores | Bookstores | Restaurants | Grocery
+Hardware Store,422,bge-base-en-v1.5,Hardware Stores | Furniture Stores | Bookstores | Grocery | Art Galleries
+Hardware Store,422,gte-base,Hardware Stores | Furniture Stores | Bookstores | Grocery | Restaurants
+Coffee Shop,414,all-MiniLM-L6-v2,Furniture Stores | Coffee & Tea | Grocery | Restaurants | Bookstores
+Coffee Shop,414,all-MiniLM-L12-v2,Coffee & Tea | Grocery | Bookstores | Restaurants | Furniture Stores
+Coffee Shop,414,all-mpnet-base-v2,Restaurants | Bars | Grocery | Bakeries | Art Galleries
+Coffee Shop,414,paraphrase-multilingual-MiniLM-L12-v2,Coffee & Tea | Furniture Stores | Restaurants | Bakeries | Grocery
+Coffee Shop,414,bge-base-en-v1.5,Coffee & Tea | Bookstores | Restaurants | Furniture Stores | Art Galleries
+Coffee Shop,414,gte-base,Coffee & Tea | Bookstores | Restaurants | Furniture Stores | Art Galleries
+Bar,409,all-MiniLM-L6-v2,Bars | Restaurants | Gyms | Grocery | Museums
+Bar,409,all-MiniLM-L12-v2,Bars | Restaurants | Gyms | Bookstores | Museums
+Bar,409,all-mpnet-base-v2,Bars | Restaurants | Grocery | Art Galleries | Bakeries
+Bar,409,paraphrase-multilingual-MiniLM-L12-v2,Bars | Restaurants | Furniture Stores | Museums | Gyms
+Bar,409,bge-base-en-v1.5,Bars | Restaurants | Coffee & Tea | Gyms | Art Galleries
+Bar,409,gte-base,Bars | Restaurants | Coffee & Tea | Barbers | Gyms
+Barber Shop,409,all-MiniLM-L6-v2,Barbers | Furniture Stores | Grocery | Hardware Stores | Bookstores
+Barber Shop,409,all-MiniLM-L12-v2,Barbers | Bookstores | Furniture Stores | Restaurants | Grocery
+Barber Shop,409,all-mpnet-base-v2,Barbers | Bakeries | Restaurants | Grocery | Bars
+Barber Shop,409,paraphrase-multilingual-MiniLM-L12-v2,Barbers | Furniture Stores | Bookstores | Art Galleries | Grocery
+Barber Shop,409,bge-base-en-v1.5,Barbers | Bookstores | Art Galleries | Restaurants | Hardware Stores
+Barber Shop,409,gte-base,Barbers | Bookstores | Furniture Stores | Restaurants | Art Galleries
+Bakery,401,all-MiniLM-L6-v2,Bakeries | Grocery | Restaurants | Furniture Stores | Bookstores
+Bakery,401,all-MiniLM-L12-v2,Bakeries | Grocery | Restaurants | Bookstores | Furniture Stores
+Bakery,401,all-mpnet-base-v2,Bakeries | Restaurants | Grocery | Bars | Art Galleries
+Bakery,401,paraphrase-multilingual-MiniLM-L12-v2,Bakeries | Restaurants | Grocery | Ice Cream & Frozen Yogurt | Furniture Stores
+Bakery,401,bge-base-en-v1.5,Bakeries | Coffee & Tea | Ice Cream & Frozen Yogurt | Grocery | Restaurants
+Bakery,401,gte-base,Bakeries | Coffee & Tea | Ice Cream & Frozen Yogurt | Grocery | Restaurants
+Art Gallery,401,all-MiniLM-L6-v2,Art Galleries | Museums | Barbers | Furniture Stores | Bookstores
+Art Gallery,401,all-MiniLM-L12-v2,Art Galleries | Museums | Barbers | Bookstores | Hotels
+Art Gallery,401,all-mpnet-base-v2,Art Galleries | Museums | Restaurants | Bakeries | Grocery
+Art Gallery,401,paraphrase-multilingual-MiniLM-L12-v2,Art Galleries | Museums | Furniture Stores | Bookstores | Barbers
+Art Gallery,401,bge-base-en-v1.5,Art Galleries | Museums | Restaurants | Bookstores | Furniture Stores
+Art Gallery,401,gte-base,Art Galleries | Museums | Bookstores | Furniture Stores | Restaurants
+Grocery Store,396,all-MiniLM-L6-v2,Grocery | Furniture Stores | Bookstores | Restaurants | Hardware Stores
+Grocery Store,396,all-MiniLM-L12-v2,Grocery | Bookstores | Restaurants | Furniture Stores | Hardware Stores
+Grocery Store,396,all-mpnet-base-v2,Grocery | Restaurants | Bakeries | Bars | Bookstores
+Grocery Store,396,paraphrase-multilingual-MiniLM-L12-v2,Grocery | Bookstores | Furniture Stores | Restaurants | Bakeries
+Grocery Store,396,bge-base-en-v1.5,Grocery | Bookstores | Furniture Stores | Hardware Stores | Restaurants
+Grocery Store,396,gte-base,Grocery | Bookstores | Furniture Stores | Restaurants | Ice Cream & Frozen Yogurt
+Museum,393,all-MiniLM-L6-v2,Museums | Art Galleries | Bookstores | Furniture Stores | Hotels
+Museum,393,all-MiniLM-L12-v2,Museums | Art Galleries | Bookstores | Furniture Stores | Barbers
+Museum,393,all-mpnet-base-v2,Museums | Art Galleries | Furniture Stores | Bookstores | Grocery
+Museum,393,paraphrase-multilingual-MiniLM-L12-v2,Museums | Art Galleries | Bookstores | Furniture Stores | Hotels
+Museum,393,bge-base-en-v1.5,Museums | Art Galleries | Restaurants | Coffee & Tea | Ice Cream & Frozen Yogurt
+Museum,393,gte-base,Museums | Art Galleries | Hotels | Restaurants | Ice Cream & Frozen Yogurt
+Yoga Studio,391,all-MiniLM-L6-v2,Yoga | Gyms | Art Galleries | Museums | Bars
+Yoga Studio,391,all-MiniLM-L12-v2,Yoga | Gyms | Art Galleries | Museums | Bars
+Yoga Studio,391,all-mpnet-base-v2,Yoga | Gyms | Art Galleries | Restaurants | Barbers
+Yoga Studio,391,paraphrase-multilingual-MiniLM-L12-v2,Yoga | Gyms | Art Galleries | Museums | Bars
+Yoga Studio,391,bge-base-en-v1.5,Yoga | Gyms | Art Galleries | Furniture Stores | Bookstores
+Yoga Studio,391,gte-base,Yoga | Gyms | Art Galleries | Furniture Stores | Barbers
+Community Center,387,all-MiniLM-L6-v2,Community Centers | Restaurants | Bars | Hardware Stores | Museums
+Community Center,387,all-MiniLM-L12-v2,Community Centers | Bars | Hardware Stores | Gyms | Restaurants
+Community Center,387,all-mpnet-base-v2,Community Centers | Grocery | Gyms | Art Galleries | Museums
+Community Center,387,paraphrase-multilingual-MiniLM-L12-v2,Community Centers | Art Galleries | Museums | Furniture Stores | Gyms
+Community Center,387,bge-base-en-v1.5,Community Centers | Art Galleries | Gyms | Bars | Museums
+Community Center,387,gte-base,Community Centers | Art Galleries | Gyms | Museums | Furniture Stores
+Ice Cream Shop,384,all-MiniLM-L6-v2,Ice Cream & Frozen Yogurt | Furniture Stores | Grocery | Restaurants | Hardware Stores
+Ice Cream Shop,384,all-MiniLM-L12-v2,Grocery | Ice Cream & Frozen Yogurt | Restaurants | Furniture Stores | Bookstores
+Ice Cream Shop,384,all-mpnet-base-v2,Restaurants | Bakeries | Grocery | Ice Cream & Frozen Yogurt | Art Galleries
+Ice Cream Shop,384,paraphrase-multilingual-MiniLM-L12-v2,Ice Cream & Frozen Yogurt | Bakeries | Grocery | Restaurants | Furniture Stores
+Ice Cream Shop,384,bge-base-en-v1.5,Ice Cream & Frozen Yogurt | Restaurants | Bookstores | Grocery | Furniture Stores
+Ice Cream Shop,384,gte-base,Ice Cream & Frozen Yogurt | Restaurants | Grocery | Bakeries | Bookstores
+Gym,362,all-MiniLM-L6-v2,Gyms | Yoga | Bars | Museums | Restaurants
+Gym,362,all-MiniLM-L12-v2,Gyms | Yoga | Bars | Restaurants | Barbers
+Gym,362,all-mpnet-base-v2,Gyms | Bars | Grocery | Yoga | Restaurants
+Gym,362,paraphrase-multilingual-MiniLM-L12-v2,Gyms | Yoga | Restaurants | Museums | Art Galleries
+Gym,362,bge-base-en-v1.5,Gyms | Bars | Yoga | Restaurants | Coffee & Tea
+Gym,362,gte-base,Gyms | Yoga | Bars | Art Galleries | Bookstores
+Bookstore,358,all-MiniLM-L6-v2,Bookstores | Furniture Stores | Hardware Stores | Grocery | Museums
+Bookstore,358,all-MiniLM-L12-v2,Bookstores | Furniture Stores | Hardware Stores | Grocery | Museums
+Bookstore,358,all-mpnet-base-v2,Bookstores | Grocery | Furniture Stores | Art Galleries | Restaurants
+Bookstore,358,paraphrase-multilingual-MiniLM-L12-v2,Bookstores | Furniture Stores | Museums | Art Galleries | Grocery
+Bookstore,358,bge-base-en-v1.5,Bookstores | Furniture Stores | Grocery | Art Galleries | Hardware Stores
+Bookstore,358,gte-base,Bookstores | Furniture Stores | Art Galleries | Grocery | Hardware Stores

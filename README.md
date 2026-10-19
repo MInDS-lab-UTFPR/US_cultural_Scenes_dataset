@@ -98,11 +98,11 @@ If you are unsure, **start with the ZCTA product**. It is easier to recognize an
 
 | File | Geography | Rows | Distinct areas | Years |
 |---|---:|---:|---:|---:|
-| `urban_scenes_h3_r6.parquet` | H3 resolution 6 | 611,406 | 108,379 | 2015–2021 |
-| `urban_scenes_h3_r7.parquet` | H3 resolution 7 | 1,640,520 | 304,842 | 2015–2021 |
-| `urban_scenes_h3_r8.parquet` | H3 resolution 8 | 3,757,005 | 697,124 | 2015–2021 |
-| `urban_scenes_zcta.parquet` | ZCTA | 213,901 | 32,090 | 2015–2021 |
-| `urban_scenes_tract.parquet` | Census tract | 580,770 | 83,554 | 2015–2021 |
+| `urban_scenes_h3_r6.parquet` | H3 resolution 6 | 608,799 | 107,684 | 2015–2021 |
+| `urban_scenes_h3_r7.parquet` | H3 resolution 7 | 1,637,718 | 304,101 | 2015–2021 |
+| `urban_scenes_h3_r8.parquet` | H3 resolution 8 | 3,754,121 | 696,365 | 2015–2021 |
+| `urban_scenes_zcta.parquet` | ZCTA | 213,871 | 32,083 | 2015–2021 |
+| `urban_scenes_tract.parquet` | Census tract | 585,498 | 84,132 | 2015–2021 |
 | `category_scene_mapping.csv` | Google Places categories | 4,569 categories | — | — |
 
 **[Download the complete versioned release](DATA_DOI_URL)**
@@ -404,4 +404,3 @@ The underlying source-level Google Places establishment and review records are n
 If you find an issue with the data or documentation, please open a GitHub Issue.
 
 For research questions, contact: gustavohenriquesantos@alunos.utfpr.edu.br
-

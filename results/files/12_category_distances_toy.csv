@@ -1,0 +1,76 @@
+category,n_venues,model,distance,baseline_leaf,model_leaf
+Bakery,401.0,all-MiniLM-L12-v2,0.0,Bakeries,Bakeries
+Gym,362.0,all-MiniLM-L12-v2,0.0,Gyms,Gyms
+Museum,393.0,all-MiniLM-L12-v2,0.0,Museums,Museums
+Coffee Shop,414.0,all-MiniLM-L12-v2,6.4849518116945175,Furniture Stores,Coffee & Tea
+Hardware Store,422.0,all-MiniLM-L12-v2,0.0,Hardware Stores,Hardware Stores
+Bookstore,358.0,all-MiniLM-L12-v2,0.0,Bookstores,Bookstores
+Bar,409.0,all-MiniLM-L12-v2,0.0,Bars,Bars
+Art Gallery,401.0,all-MiniLM-L12-v2,0.0,Art Galleries,Art Galleries
+Auto Repair Shop,446.0,all-MiniLM-L12-v2,0.0,Auto Repair,Auto Repair
+Grocery Store,396.0,all-MiniLM-L12-v2,0.0,Grocery,Grocery
+Yoga Studio,391.0,all-MiniLM-L12-v2,0.0,Yoga,Yoga
+Barber Shop,409.0,all-MiniLM-L12-v2,0.0,Barbers,Barbers
+Furniture Store,423.0,all-MiniLM-L12-v2,0.0,Furniture Stores,Furniture Stores
+Ice Cream Shop,384.0,all-MiniLM-L12-v2,5.086255990411808,Ice Cream & Frozen Yogurt,Grocery
+Community Center,387.0,all-MiniLM-L12-v2,0.0,Community Centers,Community Centers
+Bakery,401.0,all-mpnet-base-v2,0.0,Bakeries,Bakeries
+Gym,362.0,all-mpnet-base-v2,0.0,Gyms,Gyms
+Museum,393.0,all-mpnet-base-v2,0.0,Museums,Museums
+Coffee Shop,414.0,all-mpnet-base-v2,6.1700567258332395,Furniture Stores,Restaurants
+Hardware Store,422.0,all-mpnet-base-v2,0.0,Hardware Stores,Hardware Stores
+Bookstore,358.0,all-mpnet-base-v2,0.0,Bookstores,Bookstores
+Bar,409.0,all-mpnet-base-v2,0.0,Bars,Bars
+Art Gallery,401.0,all-mpnet-base-v2,0.0,Art Galleries,Art Galleries
+Auto Repair Shop,446.0,all-mpnet-base-v2,0.0,Auto Repair,Auto Repair
+Grocery Store,396.0,all-mpnet-base-v2,0.0,Grocery,Grocery
+Yoga Studio,391.0,all-mpnet-base-v2,0.0,Yoga,Yoga
+Barber Shop,409.0,all-mpnet-base-v2,0.0,Barbers,Barbers
+Furniture Store,423.0,all-mpnet-base-v2,0.0,Furniture Stores,Furniture Stores
+Ice Cream Shop,384.0,all-mpnet-base-v2,6.723116836706023,Ice Cream & Frozen Yogurt,Restaurants
+Community Center,387.0,all-mpnet-base-v2,0.0,Community Centers,Community Centers
+Bakery,401.0,paraphrase-multilingual-MiniLM-L12-v2,0.0,Bakeries,Bakeries
+Gym,362.0,paraphrase-multilingual-MiniLM-L12-v2,0.0,Gyms,Gyms
+Museum,393.0,paraphrase-multilingual-MiniLM-L12-v2,0.0,Museums,Museums
+Coffee Shop,414.0,paraphrase-multilingual-MiniLM-L12-v2,6.4849518116945175,Furniture Stores,Coffee & Tea
+Hardware Store,422.0,paraphrase-multilingual-MiniLM-L12-v2,0.0,Hardware Stores,Hardware Stores
+Bookstore,358.0,paraphrase-multilingual-MiniLM-L12-v2,0.0,Bookstores,Bookstores
+Bar,409.0,paraphrase-multilingual-MiniLM-L12-v2,0.0,Bars,Bars
+Art Gallery,401.0,paraphrase-multilingual-MiniLM-L12-v2,0.0,Art Galleries,Art Galleries
+Auto Repair Shop,446.0,paraphrase-multilingual-MiniLM-L12-v2,0.0,Auto Repair,Auto Repair
+Grocery Store,396.0,paraphrase-multilingual-MiniLM-L12-v2,0.0,Grocery,Grocery
+Yoga Studio,391.0,paraphrase-multilingual-MiniLM-L12-v2,0.0,Yoga,Yoga
+Barber Shop,409.0,paraphrase-multilingual-MiniLM-L12-v2,0.0,Barbers,Barbers
+Furniture Store,423.0,paraphrase-multilingual-MiniLM-L12-v2,0.0,Furniture Stores,Furniture Stores
+Ice Cream Shop,384.0,paraphrase-multilingual-MiniLM-L12-v2,0.0,Ice Cream & Frozen Yogurt,Ice Cream & Frozen Yogurt
+Community Center,387.0,paraphrase-multilingual-MiniLM-L12-v2,0.0,Community Centers,Community Centers
+Bakery,401.0,bge-base-en-v1.5,0.0,Bakeries,Bakeries
+Gym,362.0,bge-base-en-v1.5,0.0,Gyms,Gyms
+Museum,393.0,bge-base-en-v1.5,0.0,Museums,Museums
+Coffee Shop,414.0,bge-base-en-v1.5,6.4849518116945175,Furniture Stores,Coffee & Tea
+Hardware Store,422.0,bge-base-en-v1.5,0.0,Hardware Stores,Hardware Stores
+Bookstore,358.0,bge-base-en-v1.5,0.0,Bookstores,Bookstores
+Bar,409.0,bge-base-en-v1.5,0.0,Bars,Bars
+Art Gallery,401.0,bge-base-en-v1.5,0.0,Art Galleries,Art Galleries
+Auto Repair Shop,446.0,bge-base-en-v1.5,0.0,Auto Repair,Auto Repair
+Grocery Store,396.0,bge-base-en-v1.5,0.0,Grocery,Grocery
+Yoga Studio,391.0,bge-base-en-v1.5,0.0,Yoga,Yoga
+Barber Shop,409.0,bge-base-en-v1.5,0.0,Barbers,Barbers
+Furniture Store,423.0,bge-base-en-v1.5,0.0,Furniture Stores,Furniture Stores
+Ice Cream Shop,384.0,bge-base-en-v1.5,0.0,Ice Cream & Frozen Yogurt,Ice Cream & Frozen Yogurt
+Community Center,387.0,bge-base-en-v1.5,0.0,Community Centers,Community Centers
+Bakery,401.0,gte-base,0.0,Bakeries,Bakeries
+Gym,362.0,gte-base,0.0,Gyms,Gyms
+Museum,393.0,gte-base,0.0,Museums,Museums
+Coffee Shop,414.0,gte-base,6.4849518116945175,Furniture Stores,Coffee & Tea
+Hardware Store,422.0,gte-base,0.0,Hardware Stores,Hardware Stores
+Bookstore,358.0,gte-base,0.0,Bookstores,Bookstores
+Bar,409.0,gte-base,0.0,Bars,Bars
+Art Gallery,401.0,gte-base,0.0,Art Galleries,Art Galleries
+Auto Repair Shop,446.0,gte-base,0.0,Auto Repair,Auto Repair
+Grocery Store,396.0,gte-base,0.0,Grocery,Grocery
+Yoga Studio,391.0,gte-base,0.0,Yoga,Yoga
+Barber Shop,409.0,gte-base,0.0,Barbers,Barbers
+Furniture Store,423.0,gte-base,0.0,Furniture Stores,Furniture Stores
+Ice Cream Shop,384.0,gte-base,0.0,Ice Cream & Frozen Yogurt,Ice Cream & Frozen Yogurt
+Community Center,387.0,gte-base,0.0,Community Centers,Community Centers
