@@ -138,7 +138,7 @@ test("real nationwide map, synchronized controls, details, and desktop layout", 
     ).toHaveCount(5);
   }
   await expect(
-    page.getByRole("img", { name: "U.S. Cultural Scenes logo" }),
+    page.getByRole("link", { name: "Cultural Scenes Database home" }),
   ).toBeVisible();
   expect(
     await page
@@ -172,11 +172,11 @@ test("real nationwide map, synchronized controls, details, and desktop layout", 
     page.getByRole("button", { name: "Previous year" }),
   ).toBeDisabled();
   const track = await timeline.boundingBox();
-  await page.mouse.move(track!.x + track!.width / 2, track!.y + 8);
+  await page.mouse.move(track!.x + 6, track!.y + track!.height / 2);
   await page.mouse.down();
   await page.mouse.move(
-    track!.x + track!.width / 2,
-    track!.y + track!.height - 8,
+    track!.x + track!.width - 6,
+    track!.y + track!.height / 2,
     { steps: 8 },
   );
   await page.mouse.up();
@@ -238,7 +238,7 @@ test("research page loads directly and links back to the database", async ({
     "contact",
   ])
     await expect(page.locator(`#${id}`)).toBeVisible();
-  await page.getByRole("link", { name: /Return to the map/ }).click();
+  await page.getByRole("link", { name: /Explore the map/ }).first().click();
   await expect(
     page.getByRole("navigation", { name: "Cultural dimension" }),
   ).toBeVisible();

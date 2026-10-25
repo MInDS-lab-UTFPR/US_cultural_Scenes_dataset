@@ -31,6 +31,6 @@ export function mapThemeFor(narrow: boolean): Partial<MapTheme> {
     ...map,
     padding: narrow
       ? { top: 24, bottom: 24, left: 16, right: 16 }
-      : { top: 56, bottom: 110, left: 340, right: 100 },
+      : { top: 160, bottom: 110, left: 420, right: 50 },
   };
 }

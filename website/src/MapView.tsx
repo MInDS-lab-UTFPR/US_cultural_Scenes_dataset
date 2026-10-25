@@ -17,6 +17,7 @@ interface Props {
   onSelect: (id: string) => void;
   onError: (message: string) => void;
   theme?: Partial<MapTheme>;
+  classes?: { breaks: number[]; colors: string[] };
 }
 export interface MapTheme {
   background: string;
@@ -61,7 +62,10 @@ export default function MapView(p: Props) {
     map = useRef<GLMap | null>(null),
     latest = useRef(p),
     [ready, setReady] = useState(false),
-    [basemapUnavailable, setBasemapUnavailable] = useState(false);
+    [basemapUnavailable, setBasemapUnavailable] = useState(false),
+    resetRef = useRef<(() => void) | null>(null),
+    markerRef = useRef<maplibregl.Marker | null>(null),
+    hadSelection = useRef(false);
   latest.current = p;
   const theme = { ...defaultTheme, ...p.theme };
   const themeRef = useRef(theme);
@@ -130,6 +134,7 @@ export default function MapView(p: Props) {
           duration: 0,
         },
       );
+    resetRef.current = reset;
     m.addControl(
       new maplibregl.AttributionControl({
         compact: true,
@@ -196,10 +201,25 @@ export default function MapView(p: Props) {
             ["linear"],
             ["zoom"],
             3,
-            0.97,
+            ["case", ["==", ["feature-state", "lowN"], true], 0.5, 0.97],
             10,
-            0.85,
+            ["case", ["==", ["feature-state", "lowN"], true], 0.4, 0.85],
           ],
+        },
+      });
+      const hatch = new Uint8Array(8 * 8 * 4),
+        ink = [1, 3, 5].map((i) => parseInt(theme.selection.slice(i, i + 2), 16));
+      for (let y = 0; y < 8; y++)
+        for (let x = 0; x < 8; x++)
+          if ((x + y) % 4 === 0) hatch.set([...ink, 110], (y * 8 + x) * 4);
+      m.addImage("hatch", { width: 8, height: 8, data: hatch });
+      m.addLayer({
+        id: "areas-lown",
+        type: "fill",
+        source: "areas",
+        paint: {
+          "fill-pattern": "hatch",
+          "fill-opacity": ["case", ["==", ["feature-state", "lowN"], true], 0.55, 0],
         },
       });
       m.addLayer({
@@ -351,32 +371,93 @@ export default function MapView(p: Props) {
         row = p.data[id];
       m.setFeatureState(
         { source: "areas", id },
-        { score: row?.scores[p.dimensionIndex] ?? null },
+        {
+          score: row?.scores[p.dimensionIndex] ?? null,
+          lowN: row ? row.n_venues < 10 : false,
+        },
       );
     }
     const d = p.dimension;
+    const score: ExpressionSpecification = ["number", ["feature-state", "score"], 3];
+    const ramp: ExpressionSpecification = p.classes
+      ? ([
+          "step",
+          score,
+          p.classes.colors[0],
+          ...p.classes.breaks.flatMap((b, k) => [b, p.classes!.colors[k + 1]]),
+        ] as ExpressionSpecification)
+      : ([
+          "interpolate",
+          ["linear"],
+          score,
+          2,
+          d.low,
+          3,
+          d.neutral,
+          4,
+          d.high,
+        ] as ExpressionSpecification);
     m.setPaintProperty("areas", "fill-color", [
       "case",
       ["==", ["feature-state", "score"], null],
       themeRef.current.noData,
-      [
-        "interpolate",
-        ["linear"],
-        ["number", ["feature-state", "score"], 3],
-        2,
-        d.low,
-        3,
-        d.neutral,
-        4,
-        d.high,
-      ],
+      ramp,
     ] as ExpressionSpecification);
-  }, [ready, p.data, p.dimension, p.dimensionIndex, geometry]);
+  }, [ready, p.data, p.dimension, p.dimensionIndex, p.classes, geometry]);
   useEffect(() => {
     if (ready)
       for (const id of ["selection-halo", "selection"])
         map.current?.setFilter(id, ["==", ["get", "geo_id"], p.selected ?? ""]);
   }, [ready, p.selected]);
+  useEffect(() => {
+    const m = map.current;
+    markerRef.current?.remove();
+    markerRef.current = null;
+    if (!ready || !m) return;
+    if (!p.selected) {
+      if (hadSelection.current && p.region === "main") resetRef.current?.();
+      hadSelection.current = false;
+      return;
+    }
+    const feature = geometry.features.find(
+      (f) => String(f.properties?.geo_id) === p.selected,
+    );
+    if (!feature) return;
+    hadSelection.current = true;
+    let [w, s, e, n] = [Infinity, Infinity, -Infinity, -Infinity];
+    const walk = (c: unknown): void => {
+      if (typeof (c as number[])[0] === "number") {
+        const [x, y] = c as number[];
+        w = Math.min(w, x);
+        e = Math.max(e, x);
+        s = Math.min(s, y);
+        n = Math.max(n, y);
+      } else for (const part of c as unknown[]) walk(part);
+    };
+    walk((feature.geometry as { coordinates: unknown }).coordinates);
+    if (p.region === "main")
+      m.fitBounds(
+        [
+          [w, s],
+          [e, n],
+        ],
+        {
+          padding: themeRef.current.padding,
+          maxZoom: 4.8,
+          duration: matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? 0
+            : 700,
+        },
+      );
+    const el = document.createElement("div");
+    el.className = "callout";
+    el.innerHTML =
+      '<i class="callout-dot"></i><span class="callout-line"></span><span class="callout-label"></span>';
+    el.querySelector(".callout-label")!.textContent = p.selected;
+    markerRef.current = new maplibregl.Marker({ element: el, anchor: "center" })
+      .setLngLat([(w + e) / 2, (s + n) / 2])
+      .addTo(m);
+  }, [ready, p.selected, geometry, p.region]);
   return (
     <div className={`map map-${p.region}`}>
       <div

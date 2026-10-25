@@ -59,3 +59,25 @@ export async function loadAssets(): Promise<Assets> {
   ]);
   return { manifest, geometry, states, cities };
 }
+export interface Series {
+  years: number[];
+  values: Record<string, (number | null)[]>;
+}
+export interface Summary {
+  years: number[];
+  mean: Record<string, number[]>;
+}
+const seriesCache = new Map<string, Promise<Series>>();
+/** Per-dimension area x year scores; optional, used only for the selection sparkline. */
+export function loadSeries(dimension: string) {
+  if (!seriesCache.has(dimension))
+    seriesCache.set(
+      dimension,
+      readJSON<Series>(`series/${dimension}.json`).catch((e) => {
+        seriesCache.delete(dimension);
+        throw e;
+      }),
+    );
+  return seriesCache.get(dimension)!;
+}
+export const loadSummary = () => readJSON<Summary>("summary.json");

@@ -5,6 +5,8 @@ import "./style.css";
 import "./research.css";
 import "./themes/fonts";
 import Brand from "./Brand";
+import { classColors } from "./stats";
+import { recolor } from "./theme";
 function Research() {
   return (
     <div className="research-page" id="top">
@@ -28,18 +30,24 @@ function Research() {
             src={`${import.meta.env.BASE_URL}logo.png`}
             alt="U.S. Cultural Scenes logo"
           />
-          <img
-            className="hero-map"
-            src={`${import.meta.env.BASE_URL}figures/hero.jpg`}
-            alt="Map of Neighborliness scores across U.S. ZIP code areas, 2021"
-            width={1100}
-            height={595}
-          />
+          <figure className="hero-figure">
+            <img
+              className="hero-map"
+              src={`${import.meta.env.BASE_URL}figures/hero.jpg`}
+              alt="Map of Neighborliness scores across U.S. ZIP code areas, 2021"
+              width={1100}
+              height={595}
+            />
+            <figcaption>
+              Neighborliness across U.S. ZIP code areas, 2021 · seven quantile
+              classes
+            </figcaption>
+          </figure>
           <div className="eyebrow">
             ABOUT THE RESEARCH · UNITED STATES, 2015–2021
           </div>
           <h1>
-            The cultural character
+            The cultural character{" "}
             <br />
             of everyday places.
           </h1>
@@ -52,12 +60,26 @@ function Research() {
             className="research-button primary"
             href={import.meta.env.BASE_URL}
           >
-            Explore the database <span aria-hidden="true">↗</span>
+            Explore the map <span aria-hidden="true">↗</span>
           </a>
-          <p className="research-dateline">
-            15 dimensions · 7 years, 2015–2021 · 50 states + D.C. · 4.96M
-            source venues
-          </p>
+          <dl className="research-figures">
+            <div>
+              <dt>Cultural dimensions</dt>
+              <dd>15</dd>
+            </div>
+            <div>
+              <dt>Years, 2015–2021</dt>
+              <dd>7</dd>
+            </div>
+            <div>
+              <dt>ZIP areas</dt>
+              <dd>32,083</dd>
+            </div>
+            <div>
+              <dt>Source venues</dt>
+              <dd>4.96M</dd>
+            </div>
+          </dl>
         </section>
         <section className="research-section" id="dataset">
           <div className="section-number">About the dataset</div>
@@ -82,7 +104,7 @@ function Research() {
               <p>
                 H3 hexagons at resolutions 6, 7, and 8; Census ZIP Code
                 Tabulation Areas; and Census tracts. This explorer displays the
-                ZCTA product, with 32,083 distinct areas across the full panel.
+                ZCTA product, with 32,083 distinct areas across all years (31,034 in 2021).
               </p>
             </article>
             <article>
@@ -121,37 +143,49 @@ function Research() {
             observed review years, inclusive. Geographic indicators are based on
             venues, rather than weighted by the number of reviews.
           </p>
-          <div className="method-steps">
-            <div>
-              <b>01</b>
-              <h3>Map categories</h3>
+          <ol className="pipeline" aria-label="Data pipeline">
+            <li>
+              <b>Yelp</b>
+              <h3>Established scene scores</h3>
+              <p>Yelp-based Scenes scores are the starting point.</p>
+            </li>
+            <li>
+              <b>4,569</b>
+              <h3>Google Places categories</h3>
+              <p>Mapped to the cultural dimensions by semantic similarity.</p>
+            </li>
+            <li>
+              <b>4.96M</b>
+              <h3>Venue profiles</h3>
               <p>
-                Connect 4,569 Google Places categories to established cultural
-                dimensions.
+                Category scores averaged per venue; active between first and
+                last review year (658.6M reviews).
               </p>
-            </div>
-            <div>
-              <b>02</b>
-              <h3>Build venue profiles</h3>
+            </li>
+            <li>
+              <b>32,083</b>
+              <h3>ZIP areas</h3>
               <p>
-                Average category scores within each venue and estimate its
-                active years.
+                Active venues averaged by area and year, with venue and
+                category counts retained.
               </p>
-            </div>
-            <div>
-              <b>03</b>
-              <h3>Aggregate by place</h3>
-              <p>
-                Average active venues into geographic profiles, retaining venue
-                and category counts.
-              </p>
-            </div>
-          </div>
+            </li>
+          </ol>
           <h3>Fifteen dimensions, three theoretical families</h3>
-          <div className="shared-ramp" role="img" aria-label="Shared color scale: teal for lower expression, neutral at 3, vermilion for higher expression">
-            <span>Lower expression (≤2)</span>
-            <i />
-            <span>Higher expression (≥4)</span>
+          <div
+            className="shared-ramp"
+            role="img"
+            aria-label="Shared color key: seven classes from teal for lower expression to vermilion for higher expression"
+          >
+            <span>Lower expression</span>
+            {classColors(recolor(dimensions[0])).map((c) => (
+              <i key={c} style={{ background: c }} />
+            ))}
+            <span>Higher expression</span>
+            <em>
+              Each map is cut into seven equally populated classes, so color
+              compares areas within one dimension.
+            </em>
           </div>
           <div className="dimensions-reference">
             {families.map((family, i) => (
@@ -162,12 +196,17 @@ function Research() {
                     .filter((d) => d.family === i)
                     .map((d) => (
                       <figure key={d.name}>
+                        <a
+                          href={`${import.meta.env.BASE_URL}?dimension=${encodeURIComponent(d.name)}`}
+                          aria-label={`Open ${d.name} on the map`}
+                        >
                         <img
                           src={`${import.meta.env.BASE_URL}figures/${d.name.toLowerCase()}.jpg`}
                           alt={`Map of ${d.name} scores across U.S. ZIP code areas, 2021`}
                           width={564}
                           height={305}
                         />
+                        </a>
                         <figcaption>
                           <b>{d.name}</b>
                           <span>{d.description}</span>

@@ -4,12 +4,17 @@ interface Props {
   year: number;
   onChange: (year: number) => void;
   onPrefetch: (year: number) => void;
+  /** National mean score per year (same order as `years`), drawn above the years. */
+  mean?: number[];
+  meanLabel?: string;
 }
 export default function YearTimeline({
   years,
   year,
   onChange,
   onPrefetch,
+  mean,
+  meanLabel,
 }: Props) {
   const host = useRef<HTMLElement>(null);
   const index = years.indexOf(year);
@@ -41,13 +46,50 @@ export default function YearTimeline({
   return (
     <aside ref={host} className="years timeline" aria-label="Reference year">
       <span className="year-label">YEAR</span>
+      {mean && mean.length === years.length && (
+        <svg
+          className="timeline-mean"
+          viewBox={`0 0 ${years.length * 100} 40`}
+          preserveAspectRatio="none"
+          role="img"
+          aria-label={`${meanLabel ?? "National mean"} by year: ${mean.map((v, i) => `${years[i]} ${v.toFixed(2)}`).join(", ")}`}
+        >
+          {(() => {
+            const lo = Math.min(...mean),
+              hi = Math.max(...mean),
+              span = hi - lo || 1,
+              pts = mean.map(
+                (v, i) =>
+                  [i * 100 + 50, 34 - ((v - lo) / span) * 28] as const,
+              );
+            return (
+              <>
+                <polyline
+                  points={pts.map((q) => q.join(",")).join(" ")}
+                  vectorEffect="non-scaling-stroke"
+                />
+                {pts.map(([x, yy], i) => (
+                  <circle
+                    key={i}
+                    cx={x}
+                    cy={yy}
+                    r={i === index ? 5 : 3}
+                    className={i === index ? "now" : ""}
+                    vectorEffect="non-scaling-stroke"
+                  />
+                ))}
+              </>
+            );
+          })()}
+        </svg>
+      )}
       <button
         className="timeline-arrow"
         aria-label="Previous year"
         disabled={index <= 0}
         onClick={() => move(-1)}
       >
-        ↑
+        ‹
       </button>
       <div className="timeline-steps">
         <input
@@ -58,7 +100,6 @@ export default function YearTimeline({
           step={1}
           value={index}
           aria-label="Year timeline"
-          aria-orientation="vertical"
           aria-valuetext={String(year)}
           onChange={(e) => onChange(years[Number(e.target.value)])}
           onKeyDown={(e) => {
@@ -90,7 +131,7 @@ export default function YearTimeline({
         disabled={index >= years.length - 1}
         onClick={() => move(1)}
       >
-        ↓
+        ›
       </button>
       <span className="timeline-hint">Drag or scroll</span>
     </aside>
