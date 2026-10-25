@@ -258,9 +258,12 @@ function Research() {
             <h3>Reading the map</h3>
             <p>
               Scores use the original 1–5 framework, with 3 as the neutral
-              midpoint. For the chosen dimension and year, the map splits all
-              areas into seven equally populated classes and colors them
-              relative to each other: the pale middle class holds the median
+              midpoint. The map opens on a fixed scale (Absolute): seven
+              equal-width classes between 2 and 4, so pale means close to
+              neutral and the true size of differences is visible. A Relative
+              view splits all areas for the chosen dimension and year into
+              seven equally populated classes and colors them against each
+              other: the pale middle class holds the median
               area, teal classes fall below it and vermilion classes above it.
               The legend gives the class boundaries, the selection panel
               states each area&rsquo;s distance from the theoretical neutral of

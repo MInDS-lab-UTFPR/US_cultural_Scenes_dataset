@@ -2827,3 +2827,79 @@
     margin-left: 6px;
   }
 }
+
+@media (max-width: 860px) {
+  :root[data-theme="paper"] {
+    .rail-note,
+    .legend,
+    .years.timeline,
+    .dimension-menu,
+    .info-card {
+      flex: none;
+    }
+    .rail-note {
+      overflow: visible;
+      height: auto;
+      padding-bottom: 6px;
+    }
+    .years.timeline,
+    .map-caption {
+      transform: none;
+      top: auto;
+      left: auto;
+      right: auto;
+      bottom: auto;
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  :root[data-theme="paper"] {
+    .research-header {
+      height: auto;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      padding-block: 10px;
+    }
+    .research-header nav {
+      order: 3;
+      width: 100%;
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .dimensions-reference {
+      display: block;
+    }
+    .dimension-figures {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+    }
+    .dimension-figures figcaption {
+      min-height: 0;
+    }
+    .shared-ramp {
+      flex-wrap: wrap;
+    }
+    .shared-ramp em {
+      flex: 1 1 100%;
+      margin-left: 0;
+    }
+    .pipeline li {
+      padding-right: 12px;
+    }
+    .research-section {
+      display: block;
+    }
+    .research-section > h2 {
+      margin-bottom: 12px;
+    }
+    .reading-note {
+      display: block;
+    }
+    .family-spot {
+      max-width: 200px;
+    }
+  }
+}

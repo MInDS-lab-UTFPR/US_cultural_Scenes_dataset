@@ -14,7 +14,7 @@ export const useNarrow = () =>
   );
 
 /** Paper & Ink: faded teal -> unbleached stock -> vermilion, two overprinted inks. */
-const scale = { low: "#12707a", neutral: "#d7d9c9", high: "#cf2f14" };
+const scale = { low: "#12707a", neutral: "#c8ccb9", high: "#cf2f14" };
 export const recolor = (d: Dimension): Dimension => ({ ...d, ...scale });
 
 const map: Partial<MapTheme> = {

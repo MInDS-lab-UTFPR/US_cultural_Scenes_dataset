@@ -389,6 +389,29 @@ export default function MapView(p: Props) {
             .addTo(m);
           stateLabels.push(el);
         }
+      /** Greedy label placement: city labels first, then state names; overlaps are hidden. */
+      const declutter = () => {
+        const candidates: { el: HTMLElement; prio: number }[] = [];
+        for (const el of stateLabels)
+          if (el.style.visibility !== "hidden") candidates.push({ el, prio: 1.5 });
+        for (const l of labels)
+          if (l.element.style.visibility === "visible")
+            candidates.push({ el: l.element, prio: l.rank });
+        candidates.sort((x, y) => x.prio - y.prio);
+        const placed: DOMRect[] = [];
+        for (const { el } of candidates) {
+          const r = el.getBoundingClientRect(),
+            clash = placed.some(
+              (q) =>
+                r.left < q.right + 3 &&
+                r.right > q.left - 3 &&
+                r.top < q.bottom + 2 &&
+                r.bottom > q.top - 2,
+            );
+          if (clash) el.style.visibility = "hidden";
+          else placed.push(r);
+        }
+      };
       const updateLabels = () => {
         for (const el of stateLabels)
           el.style.visibility = m.getZoom() < 4.4 ? "visible" : "hidden";
@@ -396,8 +419,10 @@ export default function MapView(p: Props) {
         for (const label of labels)
           label.element.style.visibility =
             label.rank <= rank ? "visible" : "hidden";
+        declutter();
       };
       m.on("zoom", updateLabels);
+      m.on("moveend", updateLabels);
       reset();
       updateLabels();
       setReady(true);

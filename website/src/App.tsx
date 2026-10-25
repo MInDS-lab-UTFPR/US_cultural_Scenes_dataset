@@ -29,7 +29,7 @@ export default function App() {
     [data, setData] = useState<YearData>({}),
     [hexData, setHexData] = useState<YearData>({}),
     [generalized, setGeneralized] = useState(true),
-    [absolute, setAbsolute] = useState(false),
+    [absolute, setAbsolute] = useState(true),
     [year, setYear] = useState(2021),
     [dimensionName, setDimension] = useState(() => {
       const wanted = new URLSearchParams(location.search).get("dimension");
@@ -261,9 +261,12 @@ export default function App() {
         />
         {!selected && (
           <p className="rail-note">
-            Each color is one seventh of the areas on the map, ranked on the
-            chosen dimension for the chosen year. Select an area to see its
-            score, where it ranks nationally, and how it has moved since 2015.
+            {absolute
+              ? "Colors sit on a fixed 2–4 scale centered on the neutral score of 3, so pale means close to neutral. "
+              : "Each color is one seventh of the areas on the map, ranked on the chosen dimension for the chosen year. "}
+            Select an area to see its score, where it ranks nationally, and
+            how it has moved since 2015. Switch to Relative to bring out
+            regional differences.
           </p>
         )}
         {!selected && (
