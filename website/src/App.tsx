@@ -261,6 +261,15 @@ export default function App() {
             score, where it ranks nationally, and how it has moved since 2015.
           </p>
         )}
+        {!selected && (
+          <img
+            className="rail-vignette"
+            src={`${import.meta.env.BASE_URL}art/rail-vignette.png`}
+            alt=""
+            width={680}
+            height={460}
+          />
+        )}
         {selected && (
           <section className="selection-card" aria-label="Selected area">
             <button

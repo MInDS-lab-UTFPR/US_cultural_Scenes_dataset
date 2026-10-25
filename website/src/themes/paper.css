@@ -2172,6 +2172,34 @@
     }
   }
 }
+/* ——— artwork: paper grain overlay and rail vignette ——— */
+:root[data-theme="paper"] {
+  .atlas::after,
+  .research-page::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    background: url("/art/paper-grain.png") 0 0 / 512px 512px;
+    mix-blend-mode: multiply;
+    opacity: 0.55;
+  }
+  .rail-vignette {
+    display: none;
+  }
+}
+@media (min-width: 861px) {
+  :root[data-theme="paper"] .rail-vignette {
+    display: block;
+    flex: none;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    margin: auto auto 0;
+    mix-blend-mode: multiply;
+  }
+}
 /* ——— round 12 ——— */
 :root[data-theme="paper"] {
   .rail-note {
