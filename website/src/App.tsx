@@ -260,14 +260,29 @@ export default function App() {
           }
         />
         {!selected && (
-          <p className="rail-note">
-            {absolute
-              ? "Colors sit on a fixed 2–4 scale centered on the neutral score of 3, so pale means close to neutral. "
-              : "Each color is one seventh of the areas on the map, ranked on the chosen dimension for the chosen year. "}
-            Select an area to see its score, where it ranks nationally, and
-            how it has moved since 2015. Switch to Relative to bring out
-            regional differences.
-          </p>
+          <section className="rail-guide" aria-label="What you can do">
+            <h2>What you can do</h2>
+            <ul>
+              <li>
+                <b>Pick a dimension</b> above to recolor the map.
+              </li>
+              <li>
+                <b>Click any area</b> for its score, national rank and trend
+                since 2015.
+              </li>
+              <li>
+                <b>Scroll or zoom</b> to move from regional hexagons to ZIP
+                code areas.
+              </li>
+              <li>
+                <b>Scrub or play the years</b> along the ruler below the map.
+              </li>
+              <li>
+                <b>Switch Absolute / Relative</b> to compare against the
+                neutral score of 3 or against the other areas.
+              </li>
+            </ul>
+          </section>
         )}
         {!selected && (
           <img
