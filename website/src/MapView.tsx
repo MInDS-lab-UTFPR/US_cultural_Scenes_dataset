@@ -182,7 +182,7 @@ export default function MapView(p: Props) {
       closeButton: false,
       closeOnClick: false,
       offset: 12,
-      maxWidth: "250px",
+      maxWidth: "340px",
     });
     m.on("load", () => {
       m.addSource("states", { type: "geojson", data: p.assets.states });
@@ -451,10 +451,19 @@ export default function MapView(p: Props) {
         title.textContent = `ZIP code area ${id} · ${v.year}`;
         el.append(title);
         const body = document.createElement("div");
-        body.textContent =
-          score == null
-            ? "No data"
-            : `${v.dimension.name}: ${score.toFixed(2)} (${score >= 3 ? "+" : ""}${(score - 3).toFixed(2)} from neutral) · ${record.n_venues.toLocaleString()} venues${record.n_venues < 10 ? " · Small sample" : ""}`;
+        if (score == null) body.textContent = "No data";
+        else {
+          const big = document.createElement("span");
+          big.className = "tooltip-score";
+          big.textContent = score.toFixed(2);
+          const name = document.createElement("span");
+          name.className = "tooltip-name";
+          name.textContent = v.dimension.name;
+          const meta = document.createElement("div");
+          meta.className = "tooltip-meta";
+          meta.textContent = `${score >= 3 ? "+" : ""}${(score - 3).toFixed(2)} from neutral · ${record.n_venues.toLocaleString()} venues${record.n_venues < 10 ? " · Small sample" : ""}`;
+          body.append(big, name, meta);
+        }
         el.append(body);
         popup.setLngLat(e.lngLat).setDOMContent(el).addTo(m);
         hovered = hoverKey;
