@@ -2174,6 +2174,9 @@
 }
 /* ——— artwork: paper grain overlay and rail vignette ——— */
 :root[data-theme="paper"] {
+  .research-page {
+    position: relative;
+  }
   .atlas::after,
   .research-page::after {
     content: "";
@@ -2184,6 +2187,9 @@
     background: url("/art/paper-grain.png") 0 0 / 512px 512px;
     mix-blend-mode: multiply;
     opacity: 0.55;
+  }
+  .research-page::after {
+    position: absolute;
   }
   .rail-vignette {
     display: none;
@@ -2197,6 +2203,53 @@
     max-width: 320px;
     height: auto;
     margin: auto auto 0;
+    mix-blend-mode: multiply;
+  }
+}
+/* ——— character pass: a few purposeful devices ——— */
+:root[data-theme="paper"] {
+  /* second ink, mis-registered by 0.7–1.5px: wordmark and About headline only */
+  .wordmark span {
+    text-shadow:
+      1.2px 1.2px 0 rgb(221 68 32 / 0.55),
+      0 0 0.4px currentColor;
+  }
+  .research-hero h1 {
+    text-shadow:
+      2px 2px 0 rgb(221 68 32 / 0.5),
+      0 0 1px currentColor;
+  }
+  /* a stamped confirmation when an area is selected */
+  .selection-card {
+    animation: stamp 0.3s steps(3, end);
+  }
+  /* one drop cap and one fleuron: the start of the essay */
+  #dataset > p:first-of-type::first-letter {
+    float: left;
+    font: 700 4.4em/0.8 var(--font-body);
+    padding: 6px 10px 0 0;
+    color: var(--vermilion);
+    text-shadow: 1px 1px 0 var(--ink);
+  }
+  #dataset {
+    position: relative;
+  }
+  #dataset::before {
+    content: "❦";
+    position: absolute;
+    top: -14px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--accent-text);
+    background:
+      linear-gradient(var(--ink), var(--ink)) left 50% / calc(50% - 30px) 1px no-repeat,
+      linear-gradient(var(--ink), var(--ink)) right 50% / calc(50% - 30px) 1px no-repeat;
+  }
+  /* overprint: the figure's ink multiplies into the paper */
+  .hero-figure img {
     mix-blend-mode: multiply;
   }
 }
