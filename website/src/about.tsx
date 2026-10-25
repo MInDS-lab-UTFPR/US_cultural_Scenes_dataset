@@ -28,6 +28,13 @@ function Research() {
             src={`${import.meta.env.BASE_URL}logo.png`}
             alt="U.S. Cultural Scenes logo"
           />
+          <img
+            className="hero-map"
+            src={`${import.meta.env.BASE_URL}figures/hero.jpg`}
+            alt="Map of Neighborliness scores across U.S. ZIP code areas, 2021"
+            width={1100}
+            height={595}
+          />
           <div className="eyebrow">
             ABOUT THE RESEARCH · UNITED STATES, 2015–2021
           </div>
@@ -47,27 +54,13 @@ function Research() {
           >
             Explore the database <span aria-hidden="true">↗</span>
           </a>
-          <div className="research-stats">
-            <div>
-              <strong>15</strong>
-              <span>Cultural dimensions</span>
-            </div>
-            <div>
-              <strong>7</strong>
-              <span>Years of observations</span>
-            </div>
-            <div>
-              <strong>50 + D.C.</strong>
-              <span>Nationwide coverage</span>
-            </div>
-            <div>
-              <strong>4.96M</strong>
-              <span>Source venues</span>
-            </div>
-          </div>
+          <p className="research-dateline">
+            15 dimensions · 7 years, 2015–2021 · 50 states + D.C. · 4.96M
+            source venues
+          </p>
         </section>
         <section className="research-section" id="dataset">
-          <div className="section-number">§ About the dataset</div>
+          <div className="section-number">About the dataset</div>
           <h2>A different lens on neighborhoods.</h2>
           <p>
             Demographic and economic statistics describe important aspects of a
@@ -113,7 +106,7 @@ function Research() {
           </div>
         </section>
         <section className="research-section" id="methodology">
-          <div className="section-number">§ From amenities to scenes</div>
+          <div className="section-number">From amenities to scenes</div>
           <h2>How the database is built.</h2>
           <p>
             The pipeline transfers established Yelp-based Scenes scores to
@@ -155,21 +148,34 @@ function Research() {
             </div>
           </div>
           <h3>Fifteen dimensions, three theoretical families</h3>
-          <div className="research-grid dimensions-reference">
+          <div className="shared-ramp" role="img" aria-label="Shared color scale: teal for lower expression, neutral at 3, vermilion for higher expression">
+            <span>Lower expression (≤2)</span>
+            <i />
+            <span>Higher expression (≥4)</span>
+          </div>
+          <div className="dimensions-reference">
             {families.map((family, i) => (
-              <article key={family}>
+              <section key={family}>
                 <h3>{family}</h3>
-                <dl>
+                <div className="dimension-figures">
                   {dimensions
                     .filter((d) => d.family === i)
                     .map((d) => (
-                      <React.Fragment key={d.name}>
-                        <dt>{d.name}</dt>
-                        <dd>{d.description}</dd>
-                      </React.Fragment>
+                      <figure key={d.name}>
+                        <img
+                          src={`${import.meta.env.BASE_URL}figures/${d.name.toLowerCase()}.jpg`}
+                          alt={`Map of ${d.name} scores across U.S. ZIP code areas, 2021`}
+                          width={564}
+                          height={305}
+                        />
+                        <figcaption>
+                          <b>{d.name}</b>
+                          <span>{d.description}</span>
+                        </figcaption>
+                      </figure>
                     ))}
-                </dl>
-              </article>
+                </div>
+              </section>
             ))}
           </div>
           <div className="reading-note">
@@ -192,7 +198,7 @@ function Research() {
           </div>
         </section>
         <section className="research-section" id="citation">
-          <div className="section-number">§ Paper &amp; release</div>
+          <div className="section-number">Paper &amp; release</div>
           <h2>The research behind the database.</h2>
           <div className="citation-card">
             <span className="eyebrow">MANUSCRIPT</span>
@@ -225,7 +231,7 @@ function Research() {
         </section>
         <section className="research-section research-contact" id="contact">
           <div>
-            <div className="section-number">§ Contact</div>
+            <div className="section-number">Contact</div>
             <h2>Questions about the research?</h2>
             <p>Contact the corresponding author, Gustavo H. Santos.</p>
             <a
@@ -235,13 +241,13 @@ function Research() {
               Email the corresponding author <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <a className="research-button" href={import.meta.env.BASE_URL}>
-            Return to the map <span aria-hidden="true">↗</span>
-          </a>
         </section>
       </main>
       <footer className="research-footer">
-        <span>Cultural Scenes Database · 2015–2021</span>
+        <span>
+          Cultural Scenes Database · 2015–2021 · Boundaries: U.S. Census
+          TIGER/Line ZCTA520 · Set in Anton and Source Serif 4
+        </span>
         <a href="#top">Back to top ↑</a>
       </footer>
     </div>

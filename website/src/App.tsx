@@ -123,6 +123,7 @@ export default function App() {
               />
             ))}
         </div>
+        <div className="rail">
         <aside className="info-card">
           <div className="eyebrow">A DATABASE OF EVERYDAY PLACES</div>
           <h1>
@@ -135,7 +136,6 @@ export default function App() {
             States.
           </p>
           <div className="dimension-description">
-            <span className="section-number">01 — EXPLORING</span>
             <h2>{dimension.name}</h2>
             <p>{dimension.description}</p>
           </div>
@@ -148,9 +148,6 @@ export default function App() {
             About the research <span aria-hidden="true">↗</span>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
-          <div className="card-footer">
-            50 STATES + D.C. <span>2015—2021</span>
-          </div>
         </aside>
         <section className="legend" aria-label="Score color legend">
           <div className="legend-heading">
@@ -162,7 +159,16 @@ export default function App() {
             style={{
               background: `linear-gradient(to right,${dimension.low},${dimension.neutral},${dimension.high})`,
             }}
-          />
+          >
+            {score != null && !loading && (
+              <i
+                className="gradient-mark"
+                style={{
+                  left: `${Math.max(0, Math.min(1, (score - 2) / 2)) * 100}%`,
+                }}
+              />
+            )}
+          </div>
           <div className="legend-ticks">
             <span>≤2</span>
             <span>2.5</span>
@@ -179,23 +185,6 @@ export default function App() {
             <i /> No data <span>Colors saturate beyond 2–4.</span>
           </p>
         </section>
-        <YearTimeline
-          years={assets?.manifest.years ?? defaultYears}
-          year={year}
-          onChange={setYear}
-          onPrefetch={(y) => {
-            if (assets) void loadYear(y, assets.manifest).catch(() => {});
-          }}
-        />
-        <div className="map-caption">
-          UNITED STATES{" "}
-          <span>
-            ZIP CODE AREAS · {year} ·{" "}
-            {loading
-              ? "LOADING…"
-              : `${Object.keys(data).length.toLocaleString()} AREAS`}
-          </span>
-        </div>
         {selected && (
           <section className="selection-card" aria-label="Selected area">
             <button
@@ -205,7 +194,7 @@ export default function App() {
             >
               ×
             </button>
-            <div className="eyebrow">SELECTED ZIP CODE AREA · {year}</div>
+            <div className="eyebrow">SELECTED AREA · {year}</div>
             <h2>{selected}</h2>
             <div className="selected-score">
               <span>{dimension.name}</span>
@@ -231,6 +220,24 @@ export default function App() {
             )}
           </section>
         )}
+        </div>
+        <YearTimeline
+          years={assets?.manifest.years ?? defaultYears}
+          year={year}
+          onChange={setYear}
+          onPrefetch={(y) => {
+            if (assets) void loadYear(y, assets.manifest).catch(() => {});
+          }}
+        />
+        <div className="map-caption">
+          UNITED STATES{" "}
+          <span>
+            ZIP CODE AREAS · {year} ·{" "}
+            {loading
+              ? "LOADING…"
+              : `${Object.keys(data).length.toLocaleString()} AREAS`}
+          </span>
+        </div>
         <div className="status" role="status" aria-live="polite">
           {loading && !error && (
             <span>Loading {assets ? year : "the database"}…</span>

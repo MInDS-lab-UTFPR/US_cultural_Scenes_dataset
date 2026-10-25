@@ -14,15 +14,15 @@ export const useNarrow = () =>
   );
 
 /** Paper & Ink: faded teal -> unbleached stock -> vermilion, two overprinted inks. */
-const scale = { low: "#1f7a80", neutral: "#cdd2c6", high: "#d8321a" };
+const scale = { low: "#12707a", neutral: "#e9e6d2", high: "#cf2f14" };
 export const recolor = (d: Dimension): Dimension => ({ ...d, ...scale });
 
 const map: Partial<MapTheme> = {
-  background: "#faf6ea",
-  land: "#faf6ea",
-  noData: "#e2d7ba",
+  background: "#f5eedb",
+  land: "#f5eedb",
+  noData: "#b9b8b0",
   edge: "#f3ead3",
-  stateEdge: "#4a4c68",
+  stateEdge: "#8c8794",
   selection: "#1b1f45",
   basemapOpacity: 0.16,
 };

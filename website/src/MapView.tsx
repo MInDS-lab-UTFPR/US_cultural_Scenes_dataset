@@ -196,9 +196,9 @@ export default function MapView(p: Props) {
             ["linear"],
             ["zoom"],
             3,
-            0.8,
+            0.97,
             10,
-            0.65,
+            0.85,
           ],
         },
       });
@@ -229,6 +229,17 @@ export default function MapView(p: Props) {
           "line-opacity": 0.55,
           "line-width": 0.8,
         },
+      });
+      m.addLayer({
+        id: "selection-halo",
+        type: "line",
+        source: "areas",
+        paint: {
+          "line-color": theme.background,
+          "line-width": 8,
+          "line-opacity": 0.9,
+        },
+        filter: ["==", ["get", "geo_id"], ""],
       });
       m.addLayer({
         id: "selection",
@@ -363,11 +374,8 @@ export default function MapView(p: Props) {
   }, [ready, p.data, p.dimension, p.dimensionIndex, geometry]);
   useEffect(() => {
     if (ready)
-      map.current?.setFilter("selection", [
-        "==",
-        ["get", "geo_id"],
-        p.selected ?? "",
-      ]);
+      for (const id of ["selection-halo", "selection"])
+        map.current?.setFilter(id, ["==", ["get", "geo_id"], p.selected ?? ""]);
   }, [ready, p.selected]);
   return (
     <div className={`map map-${p.region}`}>
