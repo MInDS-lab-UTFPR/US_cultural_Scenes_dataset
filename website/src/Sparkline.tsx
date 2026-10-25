@@ -20,7 +20,10 @@ export default function Sparkline({ years, values, year, mean }: Props) {
         .map((v, i) => (v == null ? null : `${x(i)},${y(v)}`))
         .filter(Boolean)
         .join(" ");
-  const i = years.indexOf(year);
+  const i = years.indexOf(year),
+    present = values.map((v, k) => (v == null ? -1 : k)).filter((k) => k >= 0),
+    firstIdx = present.length ? present[0] : 0,
+    lastIdx = present.length ? present[present.length - 1] : years.length - 1;
   return (
     <figure className="sparkline">
       <svg
@@ -34,9 +37,15 @@ export default function Sparkline({ years, values, year, mean }: Props) {
         {values[i] != null && <circle cx={x(i)} cy={y(values[i]!)} r="3.5" />}
       </svg>
       <figcaption>
-        <span>{years[0]}</span>
-        <span>area · national mean</span>
-        <span>{years[years.length - 1]}</span>
+        <span>
+          {years[firstIdx]} · {values[firstIdx]?.toFixed(2) ?? "—"}
+        </span>
+        <span className="spark-key">
+          <i className="solid" /> area <i className="dashed" /> national mean
+        </span>
+        <span>
+          {years[lastIdx]} · {values[lastIdx]?.toFixed(2) ?? "—"}
+        </span>
       </figcaption>
     </figure>
   );

@@ -311,21 +311,7 @@ function Research() {
             <em>Scenescapes: How Qualities of Place Shape Social Life.</em>
           </p>
         </section>
-        <img
-          className="ornaments"
-          src={`${import.meta.env.BASE_URL}art/ornaments.png`}
-          alt=""
-          width={1200}
-          height={160}
-        />
         <section className="research-section research-contact" id="contact">
-          <img
-            className="postmark"
-            src={`${import.meta.env.BASE_URL}art/postmark.png`}
-            alt=""
-            width={300}
-            height={300}
-          />
           <div>
             <div className="section-number">Contact</div>
             <h2>Contact</h2>

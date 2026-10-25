@@ -380,7 +380,7 @@ export default function MapView(p: Props) {
               best = box;
             }
           }
-          if (!best) continue;
+          if (!best || bestArea < 16) continue;
           const el = document.createElement("span");
           el.className = "state-label";
           el.textContent = name;
@@ -391,7 +391,7 @@ export default function MapView(p: Props) {
         }
       const updateLabels = () => {
         for (const el of stateLabels)
-          el.style.visibility = m.getZoom() < 5.4 ? "visible" : "hidden";
+          el.style.visibility = m.getZoom() < 4.4 ? "visible" : "hidden";
         const rank = m.getZoom() < 4.2 ? 1 : m.getZoom() < 5 ? 2 : m.getZoom() < 7 ? 3 : 4;
         for (const label of labels)
           label.element.style.visibility =

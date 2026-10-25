@@ -29,6 +29,7 @@ export default function App() {
     [data, setData] = useState<YearData>({}),
     [hexData, setHexData] = useState<YearData>({}),
     [generalized, setGeneralized] = useState(true),
+    [absolute, setAbsolute] = useState(false),
     [year, setYear] = useState(2021),
     [dimensionName, setDimension] = useState(() => {
       const wanted = new URLSearchParams(location.search).get("dimension");
@@ -135,16 +136,18 @@ export default function App() {
       buildClasses(
         Object.values(data).map((r) => r.scores[dimensionIndex]),
         dimension,
+        absolute,
       ),
-    [data, dimensionIndex, dimension],
+    [data, dimensionIndex, dimension, absolute],
   );
   const hex = useMemo(
     () =>
       buildClasses(
         Object.values(hexData).map((r) => r.scores[dimensionIndex]),
         dimension,
+        absolute,
       ),
-    [hexData, dimensionIndex, dimension],
+    [hexData, dimensionIndex, dimension, absolute],
   );
   const { sorted, classes } = zip;
   const showHex = generalized && !!assets?.hexes && !!hex.classes;
@@ -242,6 +245,8 @@ export default function App() {
           sorted={legendLayer.sorted}
           breaks={legendLayer.classes?.breaks ?? []}
           colors={legendLayer.classes?.colors ?? []}
+          absolute={absolute}
+          onMode={setAbsolute}
           scope={
             showHex
               ? "Hexagons of about 1,800 km²; zoom in for ZIP areas"

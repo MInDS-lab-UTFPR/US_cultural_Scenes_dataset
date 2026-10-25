@@ -2770,3 +2770,60 @@
       0 0 5px #f3e9cf;
   }
 }
+
+/* ——— round 23 ——— */
+:root[data-theme="paper"] {
+  .has-selection .map-alaska,
+  .has-selection .map-hawaii {
+    display: block;
+  }
+  .state-label {
+    color: #1b1f45d9;
+    text-shadow:
+      -1.5px 0 0 #f3e9cf,
+      1.5px 0 0 #f3e9cf,
+      0 -1.5px 0 #f3e9cf,
+      0 1.5px 0 #f3e9cf,
+      0 0 5px #f3e9cf;
+  }
+  .research-contact .section-number {
+    display: none;
+  }
+  .dimension-description h2 {
+    text-shadow: none;
+  }
+  .legend-mode {
+    display: inline-flex;
+    margin: 6px 0 0;
+    border: 1px solid var(--ink);
+  }
+  .legend-mode button {
+    min-height: 0;
+    padding: 3px 10px;
+    border: 0;
+    border-radius: 0;
+    font: 600 11px/1.2 var(--font-body);
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    background: transparent;
+  }
+  .legend-mode button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--surface);
+  }
+  .spark-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .spark-key i {
+    display: inline-block;
+    width: 14px;
+    height: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .spark-key i.dashed {
+    border-top: 2px dashed var(--ochre);
+    margin-left: 6px;
+  }
+}

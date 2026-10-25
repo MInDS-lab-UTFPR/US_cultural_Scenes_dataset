@@ -52,10 +52,16 @@ export function percentileOf(score: number, sorted: number[]) {
   }
   return sorted.length ? (100 * lo) / sorted.length : 0;
 }
-export function histogram(sorted: number[], bins = 36) {
+export function histogram(
+  sorted: number[],
+  bins = 36,
+  range?: [number, number],
+) {
   if (!sorted.length) return { min: 0, max: 1, counts: [] as number[] };
-  const min = sorted[Math.floor(sorted.length * 0.01)],
-    max = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.99))],
+  const min = range ? range[0] : sorted[Math.floor(sorted.length * 0.01)],
+    max = range
+      ? range[1]
+      : sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.99))],
     span = max - min || 1,
     counts = new Array<number>(bins).fill(0);
   for (const v of sorted) {
@@ -64,13 +70,21 @@ export function histogram(sorted: number[], bins = 36) {
   }
   return { min, max, counts };
 }
+/** Equal-width classes over the full 2–4 range, centered on the theoretical neutral 3. */
+export const ABSOLUTE_RANGE: [number, number] = [2, 4];
+export const absoluteBreaks = (n = CLASS_COUNT) =>
+  Array.from({ length: n - 1 }, (_, i) => 2 + (2 * (i + 1)) / n);
 /** Sorted values, quantile classes, and diverging colors for one layer. */
-export function buildClasses(values: (number | null | undefined)[], d: Dimension) {
+export function buildClasses(
+  values: (number | null | undefined)[],
+  d: Dimension,
+  absolute = false,
+) {
   const sorted = values
     .filter((v): v is number => v != null && Number.isFinite(v))
     .sort((a, b) => a - b);
   if (!sorted.length) return { sorted, classes: undefined };
-  const breaks = quantileBreaks(sorted),
+  const breaks = absolute ? absoluteBreaks() : quantileBreaks(sorted),
     _unused = histogram(sorted);
   return {
     sorted,
