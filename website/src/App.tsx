@@ -338,8 +338,7 @@ export default function App() {
         <YearTimeline
           years={assets?.manifest.years ?? defaultYears}
           year={year}
-          mean={meanSeries}
-          meanLabel={`National mean ${dimension.name}`}
+          busy={loading}
           onChange={setYear}
           onPrefetch={(y) => {
             if (assets) void loadYear(y, assets.manifest).catch(() => {});

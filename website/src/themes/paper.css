@@ -2479,8 +2479,7 @@
 /* ——— round 11 ——— */
 :root[data-theme="paper"] {
   .legend-bar {
-    fill: var(--ink-2);
-    opacity: 0.55;
+    opacity: 0.92;
   }
   .legend-break {
     stroke: var(--ink);
@@ -2560,4 +2559,214 @@
 }
 :root[data-theme="paper"] .timeline-mean {
   margin-top: 14px;
+}
+
+/* ——— timeline v2: ruler with ticks, vermilion marker, play ——— */
+@media (min-width: 861px) {
+  :root[data-theme="paper"] .years.timeline {
+    position: absolute;
+    top: auto;
+    bottom: 36px;
+    left: calc(var(--card-w) + var(--gutter) * 3 + 460px);
+    right: 84px;
+    width: auto;
+    transform: none;
+    display: grid;
+    grid-template-columns: 30px 24px minmax(0, 1fr) 24px;
+    column-gap: 6px;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  :root[data-theme="paper"] .years.timeline .timeline-mean,
+  :root[data-theme="paper"] .years.timeline .timeline-mean-label {
+    display: none;
+  }
+  :root[data-theme="paper"] .timeline .timeline-play,
+  :root[data-theme="paper"] .timeline .timeline-arrow {
+    grid-row: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+  }
+  :root[data-theme="paper"] .years.timeline .timeline-play {
+    grid-column: 1;
+    min-width: 0;
+    width: 30px;
+    font-size: 11px;
+    padding-left: 2px;
+  }
+  :root[data-theme="paper"] .timeline .timeline-play[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 9px;
+    padding-left: 0;
+  }
+  :root[data-theme="paper"] .timeline .timeline-arrow {
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    line-height: 1;
+    border-color: var(--rule-strong);
+  }
+  :root[data-theme="paper"] .years.timeline .timeline-prev {
+    grid-column: 2;
+  }
+  :root[data-theme="paper"] .years.timeline .timeline-next {
+    grid-column: 4;
+  }
+  :root[data-theme="paper"] .timeline .timeline-play:hover,
+  :root[data-theme="paper"] .timeline .timeline-arrow:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--surface);
+  }
+  :root[data-theme="paper"] .timeline-steps {
+    grid-column: 3;
+    grid-row: 1;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: 22px 22px;
+    height: 44px;
+    padding: 0;
+    gap: 0;
+  }
+  /* ruler: a hairline with a tick under every year, ink up to the chosen year */
+  :root[data-theme="paper"] .timeline-rule {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    align-items: center;
+    pointer-events: none;
+  }
+  :root[data-theme="paper"] .timeline-rule::before {
+    content: "";
+    position: absolute;
+    left: calc(100% / 14);
+    right: calc(100% / 14);
+    top: 50%;
+    height: 1px;
+    background: var(--ink-2);
+    opacity: 0.55;
+  }
+  :root[data-theme="paper"] .timeline-rule i {
+    position: relative;
+    justify-self: center;
+    width: 1px;
+    height: 9px;
+    background: var(--ink-2);
+  }
+  :root[data-theme="paper"] .timeline-rule i.passed {
+    background: var(--ink);
+    width: 2px;
+  }
+  :root[data-theme="paper"] .timeline .timeline-range {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    position: absolute;
+    top: 0;
+    left: calc(100% / 14 - 8px);
+    width: calc(100% - 100% / 7 + 16px);
+    height: 22px;
+    margin: 0;
+    writing-mode: horizontal-tb;
+    direction: ltr;
+    cursor: ew-resize;
+    z-index: 2;
+    background: none;
+  }
+  :root[data-theme="paper"] .timeline .timeline-range::-webkit-slider-runnable-track {
+    height: 22px;
+    background: transparent;
+  }
+  :root[data-theme="paper"] .timeline .timeline-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    margin-left: 0;
+    border-radius: 50%;
+    background: var(--vermilion);
+    border: 2px solid var(--ink);
+    box-shadow: 0 0 0 3px var(--bg);
+  }
+  :root[data-theme="paper"] .timeline .timeline-range::-moz-range-track {
+    height: 22px;
+    background: transparent;
+  }
+  :root[data-theme="paper"] .timeline .timeline-range::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--vermilion);
+    border: 2px solid var(--ink);
+  }
+  :root[data-theme="paper"] .timeline .timeline-year,
+  :root[data-theme="paper"] .timeline .timeline-year.active {
+    grid-row: 2;
+    width: auto;
+    min-width: 0;
+    height: 22px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    font: 500 13px/1 var(--font-body);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+    text-align: center;
+  }
+  :root[data-theme="paper"] .timeline .timeline-year.active {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  :root[data-theme="paper"] .timeline .timeline-year:hover:not(.active) {
+    color: var(--accent-text);
+  }
+  :root[data-theme="paper"] .timeline-hint {
+    display: none;
+  }
+}
+@media (max-width: 860px) {
+  :root[data-theme="paper"] .timeline .timeline-play,
+  :root[data-theme="paper"] .timeline-rule {
+    display: none;
+  }
+}
+/* ——— critic round 20 fixes ——— */
+:root[data-theme="paper"] {
+  .wordmark span {
+    text-shadow: none;
+  }
+  .selection-card .swatch {
+    border-radius: 50%;
+  }
+  .ornaments {
+    width: min(360px, 60%);
+    opacity: 0.85;
+  }
+  .state-label {
+    color: #1b1f4670;
+  }
+  .city-label {
+    text-shadow:
+      -1.5px 0 0 #f3e9cf,
+      1.5px 0 0 #f3e9cf,
+      0 -1.5px 0 #f3e9cf,
+      0 1.5px 0 #f3e9cf,
+      0 0 5px #f3e9cf,
+      0 0 5px #f3e9cf;
+  }
 }

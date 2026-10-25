@@ -48,7 +48,7 @@ export default function Legend({ name, sorted, breaks, colors, score, note, scop
             y={H - 2 - (c / top) * (H - 4)}
             width={bw - 1}
             height={(c / top) * (H - 4)}
-            className="legend-bar"
+            className="legend-bar" fill={colors[classIndex(min + ((i + 0.5) / counts.length) * (max - min), breaks)]}
           />
         ))}
         {breaks.map((b, i) => (
@@ -83,6 +83,9 @@ export default function Legend({ name, sorted, breaks, colors, score, note, scop
         <span>Median {median.toFixed(2)}</span>
         <span>Higher expression</span>
       </div>
+      <p className="legend-note">
+        On the 1–5 scale the class boundaries span only {fmt(breaks[0] ?? 3)}–{fmt(breaks[breaks.length - 1] ?? 3)}; the outer classes hold everything beyond.
+      </p>
       {scope && <p className="legend-note">{scope}</p>}
       {note && <p className="legend-note">{note}</p>}
       <p>
