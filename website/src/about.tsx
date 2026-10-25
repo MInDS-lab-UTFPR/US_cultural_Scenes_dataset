@@ -67,7 +67,7 @@ function Research() {
           </div>
         </section>
         <section className="research-section" id="dataset">
-          <div className="section-number">01 — ABOUT THE DATASET</div>
+          <div className="section-number">§ About the dataset</div>
           <h2>A different lens on neighborhoods.</h2>
           <p>
             Demographic and economic statistics describe important aspects of a
@@ -113,7 +113,7 @@ function Research() {
           </div>
         </section>
         <section className="research-section" id="methodology">
-          <div className="section-number">02 — FROM AMENITIES TO SCENES</div>
+          <div className="section-number">§ From amenities to scenes</div>
           <h2>How the database is built.</h2>
           <p>
             The pipeline transfers established Yelp-based Scenes scores to
@@ -192,7 +192,7 @@ function Research() {
           </div>
         </section>
         <section className="research-section" id="citation">
-          <div className="section-number">03 — PAPER &amp; RELEASE</div>
+          <div className="section-number">§ Paper &amp; release</div>
           <h2>The research behind the database.</h2>
           <div className="citation-card">
             <span className="eyebrow">MANUSCRIPT</span>
@@ -225,7 +225,7 @@ function Research() {
         </section>
         <section className="research-section research-contact" id="contact">
           <div>
-            <div className="section-number">04 — CONTACT</div>
+            <div className="section-number">§ Contact</div>
             <h2>Questions about the research?</h2>
             <p>Contact the corresponding author, Gustavo H. Santos.</p>
             <a

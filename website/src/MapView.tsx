@@ -234,7 +234,7 @@ export default function MapView(p: Props) {
         id: "selection",
         type: "line",
         source: "areas",
-        paint: { "line-color": theme.selection, "line-width": 2 },
+        paint: { "line-color": theme.selection, "line-width": 3 },
         filter: ["==", ["get", "geo_id"], ""],
       });
       // DOM labels avoid remote glyph/font requests and remain legible over polygons.

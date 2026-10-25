@@ -25,14 +25,14 @@
   --teal: #3a8486;
   --pencil: #5b5a55;
   /* type */
-  --font-display: "Alfa Slab One", "Rockwell", Georgia, serif;
+  --font-display: "Source Serif 4 Variable", Georgia, serif;
   --font-wood: "Anton", Impact, "Arial Narrow", sans-serif;
   --font-body: "Source Serif 4 Variable", Georgia, serif;
   --font-label: "Source Serif 4 Variable", Georgia, serif;
-  --fw-display: 400;
+  --fw-display: 700;
   --fw-label: 650;
   --fw-btn: 520;
-  --ls-display: 0.005em;
+  --ls-display: -0.012em;
   --ls-label: 0.16em;
   --tt-display: none;
   --fs-body: 16px;
@@ -50,7 +50,7 @@
   --lh-hero: 0.9;
   /* shape, depth, motion */
   --r: 0;
-  --shadow: 5px 5px 0 #dd442030;
+  --shadow: none;
   --gutter: 24px;
   --card-w: 310px;
   --bar-border: 3px double #1b1f45;
@@ -68,22 +68,14 @@
 
 :root[data-theme="paper"] {
   /* ink spread + intentional mis-registration of the second ink (0.7px) */
-  :is(
-    h1,
-    h2,
-    h3,
-    .legend-heading strong,
-    .selected-score strong,
-    .research-stats strong
-  ) {
+  :is(.wordmark span) {
     text-shadow:
       0.7px 0.7px 0 rgb(221 68 32 / 0.5),
       0 0 0.5px currentColor;
   }
   .info-card h1,
   .selection-card h2,
-  .research-hero h1,
-  .research-stats strong {
+  .research-hero h1 {
     font-family: var(--font-wood);
     text-transform: uppercase;
     letter-spacing: 0.012em;
@@ -93,10 +85,6 @@
     text-shadow:
       2px 2px 0 rgb(221 68 32 / 0.55),
       0 0 1px currentColor;
-  }
-  .research-stats strong {
-    font-size: 50px;
-    white-space: nowrap;
   }
   .selection-card h2 {
     font-size: 58px;
@@ -393,6 +381,369 @@
     .info-card,
     .years.timeline {
       outline: 0;
+    }
+  }
+}
+/* ——— refinement round 1: one ink language, less ornament ——— */
+:root[data-theme="paper"] {
+  --card-w: 300px;
+  /* masthead: type-only wordmark in the two inks */
+  .brand-logo,
+  .research-logo,
+  .topbar::after {
+    display: none;
+  }
+  .wordmark span {
+    font: 400 26px/0.95 var(--font-wood);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-shadow: 0.7px 0.7px 0 rgb(221 68 32 / 0.5);
+    padding-right: 6px;
+  }
+  .wordmark span br {
+    display: block;
+  }
+  .topbar {
+    min-height: 96px;
+  }
+  .dimension-menu {
+    flex: 1;
+    gap: 0;
+    justify-content: flex-end;
+  }
+  .family {
+    flex: 1 1 0;
+    max-width: 360px;
+  }
+  .family-options {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+    gap: 2px 6px;
+  }
+  .dimension-menu button {
+    padding: 6px 8px;
+    white-space: nowrap;
+  }
+  .dimension-menu button.active {
+    transform: none;
+    box-shadow: none;
+    animation: none;
+  }
+  /* flat hairline furniture instead of boxed cards */
+  .info-card,
+  .legend,
+  .years.timeline {
+    outline: 0;
+    background-image: none;
+    box-shadow: none;
+    border-color: var(--rule);
+    border-width: 0 0 0 0;
+    background-color: transparent;
+  }
+  .info-card {
+    border-top: 3px solid var(--ink);
+    padding: 14px 0 0;
+    left: calc(var(--gutter));
+    max-height: none;
+  }
+  .info-card h1 {
+    font-size: 44px;
+    margin: 10px 0 12px;
+  }
+  .legend {
+    border-top: 1px solid var(--ink);
+    padding: 12px 0 0;
+  }
+  .dimension-description::after {
+    display: none;
+  }
+  .dimension-description h2 {
+    font-style: italic;
+    font-size: 26px;
+    margin: 6px 0;
+    color: var(--accent-text);
+  }
+  .about-link {
+    min-height: 40px;
+  }
+  .info-card .card-footer {
+    margin-top: 12px;
+  }
+  /* year: bare numerals, ink-filled current year */
+  .timeline .timeline-arrow,
+  .timeline .timeline-hint,
+  .timeline .timeline-range {
+    display: none;
+  }
+  .years.timeline {
+    right: var(--gutter);
+    top: 50%;
+    transform: translateY(-50%);
+    gap: 6px;
+  }
+  .timeline .timeline-year {
+    border-color: transparent;
+    min-height: 28px;
+    height: 28px;
+    width: 58px;
+    font: 500 14px var(--font-body);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+  }
+  .timeline .timeline-year::before {
+    display: none;
+  }
+  .timeline .timeline-year.active {
+    font-weight: 700;
+    color: var(--on-text);
+  }
+  .timeline-steps {
+    padding: 0;
+    gap: 2px;
+  }
+  .map-alaska,
+  .map-hawaii {
+    outline: 0;
+    border-color: var(--rule);
+  }
+  .selection-card {
+    transform: none;
+    animation: none;
+    border: 0;
+    border-top: 3px solid var(--ink);
+    box-shadow: 0 10px 30px #1b1f4522;
+  }
+  /* About: calmer hero, one column, no repeated card shadows */
+  .research-hero::before,
+  .research-hero::after {
+    display: none;
+  }
+  .research-hero h1 {
+    text-shadow: 1.5px 1.5px 0 rgb(221 68 32 / 0.5);
+  }
+  .research-section > p {
+    columns: auto;
+    max-width: 66ch;
+  }
+  #dataset > p:first-of-type::first-letter,
+  #methodology > p:first-of-type::first-letter {
+    all: unset;
+  }
+  .research-grid article,
+  .citation-card {
+    box-shadow: none;
+    outline: 0;
+    border: 0;
+    border-top: 2px solid var(--ink);
+    background: transparent;
+    padding-inline: 0;
+  }
+  .research-grid article:nth-child(3n + 2) {
+    box-shadow: none;
+  }
+  .reading-note {
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    border-left: 0;
+  }
+  .research-section::after {
+    display: none;
+  }
+  .research-section {
+    padding-bottom: 56px;
+    border-top: 1px solid var(--rule-strong);
+  }
+}
+@media (min-width: 861px) {
+  :root[data-theme="paper"] {
+    .dimension-menu button {
+      text-align: left;
+    }
+    .map-canvas {
+      background: #f7f1df var(--tex);
+    }
+    .selection-card {
+      right: var(--gutter);
+      top: 56px;
+      width: 236px;
+      padding: 18px 20px;
+    }
+    .selection-card .eyebrow {
+      padding-right: 40px;
+    }
+    .selection-card h2 {
+      font-size: 54px;
+    }
+    .years.timeline {
+      top: auto;
+      bottom: 150px;
+      transform: none;
+    }
+  }
+}
+@media (min-width: 1000px) {
+  :root[data-theme="paper"] .research-section > p {
+    columns: auto;
+  }
+}
+/* ——— refinement round 2 ——— */
+:root[data-theme="paper"] {
+  .research-hero h1 {
+    text-shadow: none;
+    font-size: clamp(48px, 7vw, 96px);
+  }
+  .research-stats strong {
+    font: 700 30px/1 var(--font-body);
+    text-shadow: none;
+  }
+  .info-card h1 {
+    font-size: 30px;
+    margin: 8px 0 8px;
+    text-shadow: none;
+  }
+  .selection-card h2 {
+    text-shadow: none;
+  }
+  .selected-score strong {
+    text-shadow: none;
+  }
+  .dimension-menu {
+    gap: 0;
+  }
+  .family {
+    flex: 1 1 0;
+    max-width: none;
+    min-width: 0;
+  }
+  .family-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 0;
+  }
+  .dimension-menu button {
+    padding: 6px 4px;
+    text-align: left;
+  }
+  .dimension-menu button.active {
+    background: transparent;
+    color: var(--ink);
+    border-color: transparent;
+    font-weight: 700;
+    box-shadow: inset 0 -3px 0 var(--vermilion);
+  }
+  .dimension-menu button.active:hover {
+    color: var(--ink);
+  }
+  .years.timeline {
+    border-left: 1px solid var(--ink);
+    padding-left: 10px;
+  }
+  .timeline .timeline-year {
+    text-align: left;
+    padding: 0 6px;
+  }
+  .timeline .timeline-year.active {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: inset 3px 0 0 var(--vermilion);
+    border-color: transparent;
+    padding-left: 10px;
+    margin-left: -11px;
+    width: 69px;
+  }
+  .map-alaska,
+  .map-hawaii {
+    border: 1px solid var(--ink);
+    background: #faf6ea;
+  }
+  .inset-name {
+    background: transparent;
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .city-label {
+    text-shadow:
+      0 0 2px #faf6ea,
+      0 0 2px #faf6ea,
+      0 0 4px #faf6ea,
+      0 0 4px #faf6ea,
+      0 0 6px #faf6ea;
+  }
+  .map-main .maplibregl-ctrl.maplibregl-ctrl-attrib {
+    background: transparent !important;
+    border-radius: 0;
+    font-style: italic;
+    color: var(--ink-2);
+  }
+  .maplibregl-ctrl-attrib-button {
+    display: none !important;
+  }
+  .maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner {
+    display: block !important;
+  }
+}
+@media (min-width: 861px) {
+  :root[data-theme="paper"] {
+    .selection-card {
+      left: var(--gutter);
+      right: auto;
+      top: auto;
+      bottom: 188px;
+      width: var(--card-w);
+      padding: 16px 18px 14px;
+      border-top: 3px solid var(--vermilion);
+    }
+    .selection-card h2 {
+      font-size: 38px;
+      margin: 4px 0;
+    }
+    .selection-card p {
+      margin: 2px 0;
+    }
+    .selection-card .selected-score {
+      padding: 6px 0;
+      margin: 0;
+    }
+    .research-section > a.research-button {
+      grid-column: 2;
+      justify-self: start;
+    }
+    .years.timeline {
+      top: 56px;
+      bottom: auto;
+    }
+    /* About reads as an essay: heading in the margin, text in the measure */
+    .research-section {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      column-gap: 56px;
+      padding-top: 56px;
+      position: relative;
+    }
+    .research-section > .section-number {
+      position: absolute;
+      top: 22px;
+      left: 0;
+    }
+    .research-section > h2 {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: start;
+      font-size: 34px;
+      margin: 0;
+    }
+    .research-section > p {
+      grid-column: 2;
+      max-width: 62ch;
+    }
+    .research-section > :not(h2):not(p):not(.section-number) {
+      grid-column: 1 / -1;
     }
   }
 }
