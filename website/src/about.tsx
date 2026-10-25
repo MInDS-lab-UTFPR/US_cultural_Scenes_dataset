@@ -245,9 +245,12 @@ function Research() {
             <p>
               Scores use the original 1–5 framework, with 3 as the neutral
               midpoint. For the chosen dimension and year, the map splits all
-              areas into seven equally populated classes, so colors rank areas
-              against each other; the legend gives the class boundaries, and
-              scores keep their original numerical values. Gray areas have no
+              areas into seven equally populated classes and colors them
+              relative to each other: the pale middle class holds the median
+              area, teal classes fall below it and vermilion classes above it.
+              The legend gives the class boundaries, the selection panel
+              states each area&rsquo;s distance from the theoretical neutral of
+              3, and scores keep their original numerical values. Gray areas have no
               data for the selected year, and hatched areas rest on fewer than
               ten venues.
             </p>

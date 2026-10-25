@@ -18,8 +18,8 @@ const scale = { low: "#12707a", neutral: "#d7d9c9", high: "#cf2f14" };
 export const recolor = (d: Dimension): Dimension => ({ ...d, ...scale });
 
 const map: Partial<MapTheme> = {
-  background: "#f5eedb",
-  land: "#f5eedb",
+  background: "#f3e9cf",
+  land: "#f3e9cf",
   noData: "#b9b8b0",
   edge: "#f3ead3",
   stateEdge: "#8c8794",
@@ -31,6 +31,6 @@ export function mapThemeFor(narrow: boolean): Partial<MapTheme> {
     ...map,
     padding: narrow
       ? { top: 24, bottom: 24, left: 16, right: 16 }
-      : { top: 80, bottom: 120, left: 440, right: 50 },
+      : { top: 20, bottom: 20, left: 440, right: 40 },
   };
 }

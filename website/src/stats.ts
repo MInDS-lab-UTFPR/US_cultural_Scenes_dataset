@@ -71,11 +71,9 @@ export function buildClasses(values: (number | null | undefined)[], d: Dimension
     .sort((a, b) => a - b);
   if (!sorted.length) return { sorted, classes: undefined };
   const breaks = quantileBreaks(sorted),
-    { min, max } = histogram(sorted),
-    dev = sorted.map((v) => Math.abs(v - 3)).sort((a, b) => a - b),
-    reach = dev[Math.floor(dev.length * 0.9)];
+    _unused = histogram(sorted);
   return {
     sorted,
-    classes: { breaks, colors: classColors(d, breaks, min, max, CLASS_COUNT, reach) },
+    classes: { breaks, colors: classColors(d) },
   };
 }

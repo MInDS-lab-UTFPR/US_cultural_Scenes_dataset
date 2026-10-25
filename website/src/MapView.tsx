@@ -349,14 +349,49 @@ export default function MapView(p: Props) {
               : "main";
         if (region !== p.region) continue;
         const label = document.createElement("span");
-        label.className = "city-label";
+        label.className = `city-label city-rank-${Math.min(f.properties?.rank ?? 4, 3)}`;
         label.textContent = f.properties?.name;
         new maplibregl.Marker({ element: label, anchor: "center" })
           .setLngLat([lon, lat])
           .addTo(m);
         labels.push({ element: label, rank: f.properties?.rank ?? 4 });
       }
+      const stateLabels: HTMLElement[] = [];
+      if (p.region === "main")
+        for (const f of p.assets.states.features) {
+          const name = String(f.properties?.name ?? "");
+          if (!f.geometry || ["Alaska", "Hawaii", "District of Columbia", "Rhode Island", "Delaware", "Puerto Rico", "Vermont", "New Hampshire", "Massachusetts", "Connecticut", "New Jersey", "Maryland", "West Virginia"].includes(name))
+            continue;
+          const parts: number[][][][] =
+            f.geometry.type === "Polygon"
+              ? [f.geometry.coordinates as number[][][]]
+              : f.geometry.type === "MultiPolygon"
+                ? (f.geometry.coordinates as number[][][][])
+                : [];
+          let best: number[] | null = null,
+            bestArea = 0;
+          for (const part of parts) {
+            const xs = part[0].map((q) => q[0]),
+              ys = part[0].map((q) => q[1]),
+              box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)],
+              area = (box[2] - box[0]) * (box[3] - box[1]);
+            if (area > bestArea) {
+              bestArea = area;
+              best = box;
+            }
+          }
+          if (!best) continue;
+          const el = document.createElement("span");
+          el.className = "state-label";
+          el.textContent = name;
+          new maplibregl.Marker({ element: el, anchor: "center" })
+            .setLngLat([(best[0] + best[2]) / 2, (best[1] + best[3]) / 2])
+            .addTo(m);
+          stateLabels.push(el);
+        }
       const updateLabels = () => {
+        for (const el of stateLabels)
+          el.style.visibility = m.getZoom() < 5.4 ? "visible" : "hidden";
         const rank = m.getZoom() < 5 ? 2 : m.getZoom() < 7 ? 3 : 4;
         for (const label of labels)
           label.element.style.visibility =

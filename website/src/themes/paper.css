@@ -5,8 +5,8 @@
 :root[data-theme="paper"] {
   --scheme: light;
   /* stock + inks */
-  --bg: #f5eedb;
-  --surface: #f8f2e2;
+  --bg: #f3e9cf;
+  --surface: #f7efd9;
   --hover: #e5d8b6;
   --ink: #1b1f45;
   --ink-2: #4a4c68;
@@ -567,7 +567,7 @@
       text-align: left;
     }
     .map-canvas {
-      background: #f5eedb;
+      background: #f3e9cf;
     }
     .selection-card {
       right: var(--gutter);
@@ -1462,7 +1462,7 @@
       overflow-y: auto;
       scrollbar-width: thin;
       padding: 0 10px 10px 0;
-      background: #f5eedb;
+      background: #f3e9cf;
     }
     .rail > .info-card {
       flex: none;
@@ -1666,7 +1666,7 @@
     .map-alaska,
     .map-hawaii {
       border: 1px solid var(--ink);
-      background: #f5eedb;
+      background: #f3e9cf;
       bottom: var(--gutter);
     }
     .map-alaska {
@@ -1804,7 +1804,7 @@
     }
     .years.timeline,
     .map-caption {
-      background: #f5eedbf2;
+      background: #f3e9cff2;
     }
     .years.timeline {
       padding: 6px 10px 2px;
@@ -2026,7 +2026,7 @@
       width: calc(var(--card-w) + var(--gutter) * 2);
       box-sizing: border-box;
       border-right: 1px solid var(--rule);
-      background: #f5eedb;
+      background: #f3e9cf;
       z-index: 3;
     }
     .family-title {
@@ -2043,7 +2043,7 @@
       display: none;
     }
     .map-main .maplibregl-ctrl.maplibregl-ctrl-attrib {
-      background: #f5eedbd9 !important;
+      background: #f3e9cfd9 !important;
       padding: 2px 6px;
     }
     .years.timeline,
@@ -2164,7 +2164,7 @@
   :root[data-theme="paper"] {
     .years.timeline,
     .map-caption {
-      background: #f5eedbe6;
+      background: #f3e9cfe6;
       padding: 8px 12px 4px;
     }
     .map-caption {
@@ -2253,6 +2253,78 @@
     mix-blend-mode: multiply;
   }
 }
+/* ——— round 17: margins, slab name, double-rule insets, labels ——— */
+:root[data-theme="paper"] {
+  .city-rank-0,
+  .city-rank-1 {
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .city-rank-3 {
+    font-size: 10.5px;
+    opacity: 0.85;
+  }
+  .state-label {
+    pointer-events: none;
+    font: 600 9px/1 var(--font-body);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #1b1f4680;
+    text-shadow:
+      0 0 3px #f3e9cf,
+      0 0 3px #f3e9cf;
+    white-space: nowrap;
+  }
+  .dimension-description h2 {
+    font-family: "Alfa Slab One", var(--font-display);
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0;
+    font-size: 25px;
+    text-shadow: 0.7px 0.7px 0 rgb(221 68 32 / 0.35);
+  }
+  .inset-name {
+    font: 600 10px/1 var(--font-body);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-style: normal;
+  }
+  .hero-figure img {
+    mix-blend-mode: darken;
+  }
+}
+@media (min-width: 861px) {
+  :root[data-theme="paper"] {
+    .maps .map-main,
+    .map-main {
+      inset: 84px 0 164px 0;
+    }
+    .map-alaska,
+    .map-hawaii {
+      border: 1px solid var(--ink);
+      outline: 1px solid var(--ink);
+      outline-offset: 3px;
+      bottom: 28px;
+    }
+    .map-alaska {
+      left: calc(var(--card-w) + var(--gutter) * 3 + 8px);
+    }
+    .map-hawaii {
+      left: calc(var(--card-w) + var(--gutter) * 3 + 8px + 214px);
+    }
+    .years.timeline,
+    .map-caption {
+      background: none;
+      padding: 0;
+    }
+    .map-caption {
+      top: 28px;
+    }
+    .years.timeline {
+      bottom: 40px;
+    }
+  }
+}
 /* ——— round 12 ——— */
 :root[data-theme="paper"] {
   .rail-note {
@@ -2272,12 +2344,12 @@
   }
   .city-label {
     text-shadow:
-      -1px -1px 0 #f5eedb,
-      1px -1px 0 #f5eedb,
-      -1px 1px 0 #f5eedb,
-      1px 1px 0 #f5eedb,
-      0 0 4px #f5eedb,
-      0 0 4px #f5eedb;
+      -1px -1px 0 #f3e9cf,
+      1px -1px 0 #f3e9cf,
+      -1px 1px 0 #f3e9cf,
+      1px 1px 0 #f3e9cf,
+      0 0 4px #f3e9cf,
+      0 0 4px #f3e9cf;
   }
   .callout-label {
     border: 0;
@@ -2286,11 +2358,11 @@
     left: 22px;
     top: -9px;
     text-shadow:
-      -1px -1px 0 #f5eedb,
-      1px -1px 0 #f5eedb,
-      -1px 1px 0 #f5eedb,
-      1px 1px 0 #f5eedb,
-      0 0 5px #f5eedb;
+      -1px -1px 0 #f3e9cf,
+      1px -1px 0 #f3e9cf,
+      -1px 1px 0 #f3e9cf,
+      1px 1px 0 #f3e9cf,
+      0 0 5px #f3e9cf;
   }
   .callout-dot {
     width: 8px;
