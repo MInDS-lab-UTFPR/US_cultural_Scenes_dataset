@@ -312,6 +312,13 @@ function Research() {
           </p>
         </section>
         <section className="research-section research-contact" id="contact">
+          <img
+            className="postmark"
+            src={`${import.meta.env.BASE_URL}art/postmark.png`}
+            alt=""
+            width={300}
+            height={300}
+          />
           <div>
             <div className="section-number">Contact</div>
             <h2>Contact</h2>

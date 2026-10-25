@@ -551,7 +551,6 @@ export default function MapView(p: Props) {
     markerRef.current = null;
     if (!ready || !m) return;
     if (!p.selected) {
-      if (hadSelection.current && p.region === "main") resetRef.current?.();
       hadSelection.current = false;
       return;
     }
@@ -571,20 +570,32 @@ export default function MapView(p: Props) {
       } else for (const part of c as unknown[]) walk(part);
     };
     walk((feature.geometry as { coordinates: unknown }).coordinates);
-    if (p.region === "main")
-      m.fitBounds(
+    // Selecting never zooms out: zoom in to the area if the view is wider than needed,
+    // otherwise keep the current zoom and pan only if the area is off-screen.
+    if (p.region === "main") {
+      const duration = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 700;
+      const target = m.cameraForBounds(
         [
           [w, s],
           [e, n],
         ],
-        {
-          padding: themeRef.current.padding,
-          maxZoom: HEX_ZOOM + 0.8,
-          duration: matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? 0
-            : 700,
-        },
+        { padding: themeRef.current.padding, maxZoom: HEX_ZOOM + 0.8 },
       );
+      if (target?.center && target.zoom != null && target.zoom > m.getZoom())
+        m.easeTo({ center: target.center, zoom: target.zoom, duration });
+      else {
+        const point = m.project([(w + e) / 2, (s + n) / 2]),
+          box = m.getContainer().getBoundingClientRect(),
+          pad = themeRef.current.padding;
+        const visible =
+          point.x > pad.left &&
+          point.x < box.width - pad.right &&
+          point.y > pad.top &&
+          point.y < box.height - pad.bottom;
+        if (!visible)
+          m.easeTo({ center: [(w + e) / 2, (s + n) / 2], duration });
+      }
+    }
     const el = document.createElement("div");
     el.className = "callout";
     el.innerHTML =
