@@ -47,6 +47,11 @@ export default function YearTimeline({
     <aside ref={host} className="years timeline" aria-label="Reference year">
       <span className="year-label">YEAR</span>
       {mean && mean.length === years.length && (
+        <span className="timeline-mean-label" aria-hidden="true">
+          {meanLabel ?? "National mean"}
+        </span>
+      )}
+      {mean && mean.length === years.length && (
         <svg
           className="timeline-mean"
           viewBox={`0 0 ${years.length * 100} 40`}
@@ -55,9 +60,10 @@ export default function YearTimeline({
           aria-label={`${meanLabel ?? "National mean"} by year: ${mean.map((v, i) => `${years[i]} ${v.toFixed(2)}`).join(", ")}`}
         >
           {(() => {
-            const lo = Math.min(...mean),
-              hi = Math.max(...mean),
-              span = hi - lo || 1,
+            const mid = (Math.min(...mean) + Math.max(...mean)) / 2,
+              half = Math.max((Math.max(...mean) - Math.min(...mean)) / 2, 0.25),
+              lo = mid - half,
+              span = half * 2,
               pts = mean.map(
                 (v, i) =>
                   [i * 100 + 50, 34 - ((v - lo) / span) * 28] as const,

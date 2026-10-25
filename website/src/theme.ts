@@ -14,7 +14,7 @@ export const useNarrow = () =>
   );
 
 /** Paper & Ink: faded teal -> unbleached stock -> vermilion, two overprinted inks. */
-const scale = { low: "#12707a", neutral: "#e9e6d2", high: "#cf2f14" };
+const scale = { low: "#12707a", neutral: "#d7d9c9", high: "#cf2f14" };
 export const recolor = (d: Dimension): Dimension => ({ ...d, ...scale });
 
 const map: Partial<MapTheme> = {
@@ -31,6 +31,6 @@ export function mapThemeFor(narrow: boolean): Partial<MapTheme> {
     ...map,
     padding: narrow
       ? { top: 24, bottom: 24, left: 16, right: 16 }
-      : { top: 160, bottom: 110, left: 420, right: 50 },
+      : { top: 160, bottom: 110, left: 440, right: 50 },
   };
 }

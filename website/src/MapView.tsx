@@ -201,7 +201,7 @@ export default function MapView(p: Props) {
             ["linear"],
             ["zoom"],
             3,
-            ["case", ["==", ["feature-state", "lowN"], true], 0.5, 0.97],
+            ["case", ["==", ["feature-state", "lowN"], true], 0.38, 0.97],
             10,
             ["case", ["==", ["feature-state", "lowN"], true], 0.4, 0.85],
           ],
@@ -219,7 +219,15 @@ export default function MapView(p: Props) {
         source: "areas",
         paint: {
           "fill-pattern": "hatch",
-          "fill-opacity": ["case", ["==", ["feature-state", "lowN"], true], 0.55, 0],
+          "fill-opacity": [
+            "interpolate",
+            ["linear"],
+            ["zoom"],
+            4.2,
+            0,
+            6,
+            ["case", ["==", ["feature-state", "lowN"], true], 0.55, 0],
+          ],
         },
       });
       m.addLayer({

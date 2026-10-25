@@ -17,6 +17,11 @@ import Legend from "./Legend";
 import Sparkline from "./Sparkline";
 import { classColors, percentileOf, quantileBreaks, classIndex } from "./stats";
 import { mapThemeFor, recolor, useNarrow } from "./theme";
+const ordinal = (n: number) => {
+  const s = ["th", "st", "nd", "rd"],
+    v = n % 100;
+  return n + (s[(v - 20) % 10] || s[v] || s[0]);
+};
 const defaultYears = [2015, 2016, 2017, 2018, 2019, 2020, 2021];
 export default function App() {
   const [assets, setAssets] = useState<Assets | null>(null),
@@ -132,12 +137,21 @@ export default function App() {
   const meanSeries = summary?.mean[dimensionName];
   return (
     <div
-      className="atlas"
+      className={`atlas ${selected ? "has-selection" : ""}`}
       style={{ "--accent": dimension.high } as React.CSSProperties}
     >
       <header className="topbar">
         <Brand />
         <p className="masthead-tag">The cultural character of place.</p>
+        <a
+          className="about-link"
+          href={`${import.meta.env.BASE_URL}about.html`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          About the research <span aria-hidden="true">↗</span>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
       </header>
       <main>
         <div className="maps">
@@ -202,15 +216,6 @@ export default function App() {
             <h2>{dimension.name}</h2>
             <p>{dimension.description}</p>
           </div>
-          <a
-            className="about-link"
-            href={`${import.meta.env.BASE_URL}about.html`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            About the research <span aria-hidden="true">↗</span>
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
         </aside>
         <Legend
           name={dimension.name}
@@ -218,7 +223,19 @@ export default function App() {
           breaks={classes?.breaks ?? []}
           colors={classes?.colors ?? classColors(dimension)}
           score={loading || score == null ? null : score}
+          note={
+            meanSeries
+              ? `National mean ${meanSeries[meanSeries.length - 1].toFixed(2)} in ${summary!.years[summary!.years.length - 1]}, ${meanSeries[0].toFixed(2)} in ${summary!.years[0]}.`
+              : undefined
+          }
         />
+        {!selected && (
+          <p className="rail-note">
+            Each color is one seventh of all U.S. ZIP code areas, ranked on the
+            chosen dimension for the chosen year. Select an area to see its
+            score, where it ranks nationally, and how it has moved since 2015.
+          </p>
+        )}
         {selected && (
           <section className="selection-card" aria-label="Selected area">
             <button
@@ -229,7 +246,7 @@ export default function App() {
               ×
             </button>
             <div className="eyebrow">SELECTED AREA · {year}</div>
-            <h2>{selected}</h2>
+            <h2>ZIP {selected}</h2>
             <div className="selected-score">
               <span>
                 {!loading && score != null && classes && (
@@ -248,18 +265,23 @@ export default function App() {
             </div>
             {!loading && score != null && (
               <>
-                <p>
-                  {score >= 3 ? "+" : ""}
-                  {(score - 3).toFixed(2)} from neutral ·{" "}
-                  {row!.n_venues.toLocaleString()} venues
-                </p>
-                {percentile != null && (
-                  <p>
-                    Higher than {Math.round(percentile)}% of U.S. areas in{" "}
-                    {year}
-                  </p>
-                )}
-                <p>{row!.n_categories.toLocaleString()} amenity categories</p>
+                <dl className="selected-facts">
+                  <dt>Difference from neutral</dt>
+                  <dd>
+                    {score >= 3 ? "+" : ""}
+                    {(score - 3).toFixed(2)}
+                  </dd>
+                  {percentile != null && (
+                    <>
+                      <dt>National rank</dt>
+                      <dd>{ordinal(Math.round(percentile))} percentile</dd>
+                    </>
+                  )}
+                  <dt>Venues</dt>
+                  <dd>{row!.n_venues.toLocaleString()}</dd>
+                  <dt>Amenity categories</dt>
+                  <dd>{row!.n_categories.toLocaleString()}</dd>
+                </dl>
                 {series && selected && series.values[selected] && (
                   <Sparkline
                     years={series.years}

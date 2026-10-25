@@ -39,8 +39,8 @@ function Research() {
               height={595}
             />
             <figcaption>
-              Neighborliness across U.S. ZIP code areas, 2021 · seven quantile
-              classes
+              Fig. 1 · Neighborliness across U.S. ZIP code areas, 2021, in
+              seven quantile classes
             </figcaption>
           </figure>
           <div className="eyebrow">
@@ -62,24 +62,6 @@ function Research() {
           >
             Explore the map <span aria-hidden="true">↗</span>
           </a>
-          <dl className="research-figures">
-            <div>
-              <dt>Cultural dimensions</dt>
-              <dd>15</dd>
-            </div>
-            <div>
-              <dt>Years, 2015–2021</dt>
-              <dd>7</dd>
-            </div>
-            <div>
-              <dt>ZIP areas</dt>
-              <dd>32,083</dd>
-            </div>
-            <div>
-              <dt>Source venues</dt>
-              <dd>4.96M</dd>
-            </div>
-          </dl>
         </section>
         <section className="research-section" id="dataset">
           <div className="section-number">About the dataset</div>
@@ -145,7 +127,7 @@ function Research() {
           </p>
           <ol className="pipeline" aria-label="Data pipeline">
             <li>
-              <b>Yelp</b>
+              <b className="word">Source</b>
               <h3>Established scene scores</h3>
               <p>Yelp-based Scenes scores are the starting point.</p>
             </li>
@@ -221,9 +203,12 @@ function Research() {
             <h3>Reading the map</h3>
             <p>
               Scores use the original 1–5 framework, with 3 as the neutral
-              midpoint. The map emphasizes deviations through a fixed 2–4 color
-              range; scores outside that range retain their original numerical
-              values. Gray areas have no data for the selected year.
+              midpoint. For the chosen dimension and year, the map splits all
+              areas into seven equally populated classes, so colors rank areas
+              against each other; the legend gives the class boundaries, and
+              scores keep their original numerical values. Gray areas have no
+              data for the selected year, and hatched areas rest on fewer than
+              ten venues.
             </p>
             <p>
               These indicators describe the observed amenity environment. They
@@ -271,7 +256,7 @@ function Research() {
         <section className="research-section research-contact" id="contact">
           <div>
             <div className="section-number">Contact</div>
-            <h2>Questions about the research?</h2>
+            <h2>Contact</h2>
             <p>Contact the corresponding author, Gustavo H. Santos.</p>
             <a
               className="research-button"
@@ -285,7 +270,7 @@ function Research() {
       <footer className="research-footer">
         <span>
           Cultural Scenes Database · 2015–2021 · Boundaries: U.S. Census
-          TIGER/Line ZCTA520 · Set in Anton and Source Serif 4
+          TIGER/Line ZCTA520
         </span>
         <a href="#top">Back to top ↑</a>
       </footer>

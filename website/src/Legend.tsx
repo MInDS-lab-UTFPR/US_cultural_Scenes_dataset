@@ -5,17 +5,17 @@ interface Props {
   breaks: number[];
   colors: string[];
   score: number | null;
+  note?: string;
 }
 const W = 300,
   H = 46;
 /** Distribution of the national scores, colored by quantile class, above the class key. */
-export default function Legend({ name, sorted, breaks, colors, score }: Props) {
+export default function Legend({ name, sorted, breaks, colors, score, note }: Props) {
   const { min, max, counts } = histogram(sorted),
     top = Math.max(1, ...counts),
     bw = W / (counts.length || 1),
-    xOf = (v: number) => ((Math.min(max, Math.max(min, v)) - min) / (max - min || 1)) * W,
-    cls = score == null ? -1 : classIndex(score, breaks),
     seg = W / CLASS_COUNT,
+    cls = score == null ? -1 : classIndex(score, breaks),
     markX =
       score == null || cls < 0
         ? null
@@ -24,8 +24,10 @@ export default function Legend({ name, sorted, breaks, colors, score }: Props) {
               hi = cls === CLASS_COUNT - 1 ? max : breaks[cls],
               t = hi > lo ? Math.min(1, Math.max(0, (score - lo) / (hi - lo))) : 0.5;
             return (cls + t) * seg;
-          })();
-  const fmt = (v: number) => v.toFixed(2);
+          })(),
+    xOf = (v: number) => ((Math.min(max, Math.max(min, v)) - min) / (max - min || 1)) * W;
+  const fmt = (v: number) => v.toFixed(2),
+    median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : 3;
   return (
     <section className="legend" aria-label="Score color legend">
       <div className="legend-heading">
@@ -45,20 +47,20 @@ export default function Legend({ name, sorted, breaks, colors, score }: Props) {
             y={H - 2 - (c / top) * (H - 4)}
             width={bw - 1}
             height={(c / top) * (H - 4)}
-            fill={colors[classIndex(min + ((i + 0.5) / counts.length) * (max - min), breaks)]}
+            className="legend-bar"
+          />
+        ))}
+        {breaks.map((b, i) => (
+          <line
+            key={i}
+            className="legend-break"
+            x1={xOf(b)}
+            x2={xOf(b)}
+            y1="0"
+            y2={H}
           />
         ))}
         <line x1="0" x2={W} y1={H - 1} y2={H - 1} stroke="currentColor" strokeWidth="1" />
-        {3 >= min && 3 <= max && (
-          <line
-            className="legend-neutral"
-            x1={xOf(3)}
-            x2={xOf(3)}
-            y1="0"
-            y2={H}
-            strokeDasharray="2 2"
-          />
-        )}
         {score != null && (
           <line
             className="gradient-mark-line"
@@ -74,7 +76,9 @@ export default function Legend({ name, sorted, breaks, colors, score }: Props) {
         {colors.map((c, i) => (
           <i key={i} style={{ background: c }} />
         ))}
-        {markX != null && <b className="gradient-mark" style={{ left: `${(markX / W) * 100}%` }} />}
+        {markX != null && (
+          <b className="gradient-mark" style={{ left: `${(markX / W) * 100}%` }} />
+        )}
       </div>
       <div className="legend-ticks" aria-hidden="true">
         {breaks.map((b, i) => (
@@ -85,9 +89,10 @@ export default function Legend({ name, sorted, breaks, colors, score }: Props) {
       </div>
       <div className="legend-captions">
         <span>Lower expression</span>
-        <span>3 = neutral (dashed)</span>
+        <span>Median {median.toFixed(2)}</span>
         <span>Higher expression</span>
       </div>
+      {note && <p className="legend-note">{note}</p>}
       <p>
         <i /> No data <i className="hatched" /> Fewer than 10 venues
       </p>
