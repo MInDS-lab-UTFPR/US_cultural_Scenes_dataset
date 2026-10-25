@@ -2325,6 +2325,73 @@
     }
   }
 }
+/* ——— About artwork placement ——— */
+:root[data-theme="paper"] {
+  .hero-desk,
+  .family-spot,
+  .ornaments,
+  .postmark {
+    display: block;
+    height: auto;
+  }
+  .fig-wide {
+    margin: 8px 0 56px;
+  }
+  .fig-wide img {
+    display: block;
+    width: 100%;
+    height: auto;
+    mix-blend-mode: darken;
+  }
+  .fig-wide figcaption {
+    margin-top: 8px;
+    font: italic 500 13px/1.4 var(--font-body);
+    color: var(--ink-2);
+    text-align: center;
+  }
+  .family-spot {
+    width: 100%;
+    max-width: 260px;
+    margin: 0 0 8px;
+  }
+  .ornaments {
+    width: min(620px, 80%);
+    margin: 24px auto 0;
+  }
+  .research-contact {
+    position: relative;
+  }
+  .postmark {
+    position: absolute;
+    right: 8px;
+    top: 36px;
+    width: 150px;
+    opacity: 0.95;
+  }
+}
+@media (min-width: 861px) {
+  :root[data-theme="paper"] {
+    .research-hero > .hero-desk {
+      grid-column: 2;
+      grid-row: 1 / span 4;
+      align-self: center;
+      justify-self: end;
+      width: min(100%, 520px);
+    }
+  }
+}
+@media (max-width: 860px) {
+  :root[data-theme="paper"] {
+    .hero-desk {
+      width: 78%;
+      margin: 8px 0 0 auto;
+    }
+    .postmark {
+      width: 96px;
+      top: 24px;
+    }
+  }
+}
 /* ——— round 12 ——— */
 :root[data-theme="paper"] {
   .rail-note {

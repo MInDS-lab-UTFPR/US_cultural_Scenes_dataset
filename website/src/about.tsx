@@ -66,19 +66,13 @@ function Research() {
             src={`${import.meta.env.BASE_URL}logo.png`}
             alt="U.S. Cultural Scenes logo"
           />
-          <figure className="hero-figure">
-            <img
-              className="hero-map"
-              src={`${import.meta.env.BASE_URL}figures/hero.jpg`}
-              alt="Map of Neighborliness scores across U.S. ZIP code areas, 2021"
-              width={1100}
-              height={595}
-            />
-            <figcaption>
-              Fig. 1 · Neighborliness across U.S. ZIP code areas, 2021, in
-              seven quantile classes
-            </figcaption>
-          </figure>
+          <img
+            className="hero-desk"
+            src={`${import.meta.env.BASE_URL}art/hero-desk.png`}
+            alt=""
+            width={720}
+            height={520}
+          />
           <div className="eyebrow">
             ABOUT THE RESEARCH · UNITED STATES, 2015–2021
           </div>
@@ -99,6 +93,19 @@ function Research() {
             Explore the map <span aria-hidden="true">↗</span>
           </a>
         </section>
+          <figure className="fig-wide">
+            <img
+              className="fig-map"
+              src={`${import.meta.env.BASE_URL}figures/hero.jpg`}
+              alt="Map of Neighborliness scores across U.S. ZIP code areas, 2021"
+              width={1100}
+              height={595}
+            />
+            <figcaption>
+              Fig. 1 · Neighborliness across U.S. ZIP code areas, 2021, in
+              seven quantile classes
+            </figcaption>
+          </figure>
         <section className="research-section" id="dataset">
           <div className="section-number">About the dataset</div>
           <h2>A different lens on neighborhoods.</h2>
@@ -208,6 +215,13 @@ function Research() {
           <div className="dimensions-reference">
             {families.map((family, i) => (
               <section key={family}>
+                <img
+                  className="family-spot"
+                  src={`${import.meta.env.BASE_URL}art/family-${family.toLowerCase()}.png`}
+                  alt=""
+                  width={360}
+                  height={240}
+                />
                 <h3>{family}</h3>
                 <div className="dimension-figures">
                   {dimensions
@@ -297,7 +311,21 @@ function Research() {
             <em>Scenescapes: How Qualities of Place Shape Social Life.</em>
           </p>
         </section>
+        <img
+          className="ornaments"
+          src={`${import.meta.env.BASE_URL}art/ornaments.png`}
+          alt=""
+          width={1200}
+          height={160}
+        />
         <section className="research-section research-contact" id="contact">
+          <img
+            className="postmark"
+            src={`${import.meta.env.BASE_URL}art/postmark.png`}
+            alt=""
+            width={300}
+            height={300}
+          />
           <div>
             <div className="section-number">Contact</div>
             <h2>Contact</h2>
