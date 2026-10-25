@@ -12,8 +12,30 @@ export function quantileBreaks(sorted: number[], n = CLASS_COUNT): number[] {
   }
   return breaks;
 }
-export const classColors = (d: Dimension, n = CLASS_COUNT) =>
-  Array.from({ length: n }, (_, i) => colorFor(2 + (2 * i) / (n - 1), d));
+/**
+ * Diverging colors centered on the theoretical neutral (3): each class takes the
+ * color for its midpoint's distance from 3, scaled by `reach` (the deviation that
+ * counts as fully saturated) with a mild gamma so mid classes stay distinguishable.
+ */
+export function classColors(
+  d: Dimension,
+  breaks: number[] = [],
+  min = 2,
+  max = 4,
+  n = CLASS_COUNT,
+  reach?: number,
+) {
+  if (breaks.length !== n - 1)
+    return Array.from({ length: n }, (_, i) => colorFor(2 + (2 * i) / (n - 1), d));
+  const scale = Math.max(reach ?? Math.max(Math.abs(min - 3), Math.abs(max - 3)), 0.05);
+  return Array.from({ length: n }, (_, i) => {
+    const lo = i === 0 ? min : breaks[i - 1],
+      hi = i === n - 1 ? max : breaks[i],
+      x = ((lo + hi) / 2 - 3) / scale,
+      t = Math.sign(x) * Math.min(1, Math.abs(x)) ** 0.8;
+    return colorFor(3 + t, d);
+  });
+}
 export const classIndex = (score: number, breaks: number[]) => {
   let i = 0;
   while (i < breaks.length && score >= breaks[i]) i++;
@@ -41,4 +63,19 @@ export function histogram(sorted: number[], bins = 36) {
     counts[Math.min(bins - 1, Math.floor(((v - min) / span) * bins))]++;
   }
   return { min, max, counts };
+}
+/** Sorted values, quantile classes, and diverging colors for one layer. */
+export function buildClasses(values: (number | null | undefined)[], d: Dimension) {
+  const sorted = values
+    .filter((v): v is number => v != null && Number.isFinite(v))
+    .sort((a, b) => a - b);
+  if (!sorted.length) return { sorted, classes: undefined };
+  const breaks = quantileBreaks(sorted),
+    { min, max } = histogram(sorted),
+    dev = sorted.map((v) => Math.abs(v - 3)).sort((a, b) => a - b),
+    reach = dev[Math.floor(dev.length * 0.9)];
+  return {
+    sorted,
+    classes: { breaks, colors: classColors(d, breaks, min, max, CLASS_COUNT, reach) },
+  };
 }

@@ -18,7 +18,25 @@ interface Props {
   onError: (message: string) => void;
   theme?: Partial<MapTheme>;
   classes?: { breaks: number[]; colors: string[] };
+  hexData?: YearData;
+  hexClasses?: { breaks: number[]; colors: string[] };
+  onZoomMode?: (generalized: boolean) => void;
 }
+/** Zoom below which the hexagon overview is drawn instead of ZIP areas. */
+export const HEX_ZOOM = 4.8;
+const regionOf = (f: { geometry: { type: string; coordinates: unknown } | null }) => {
+  const g = f.geometry;
+  if (!g || (g.type !== "Polygon" && g.type !== "MultiPolygon")) return null;
+  const c = g.coordinates as number[][][] | number[][][][];
+  const point = g.type === "Polygon" ? (c as number[][][])[0]?.[0] : (c as number[][][][])[0]?.[0]?.[0];
+  if (!point) return null;
+  const [lon, lat] = point;
+  return lat > 50 && (lon < -130 || lon > 170)
+    ? "alaska"
+    : lat < 30 && lon < -140
+      ? "hawaii"
+      : "main";
+};
 export interface MapTheme {
   background: string;
   land: string;
@@ -92,6 +110,18 @@ export default function MapView(p: Props) {
         return region === p.region;
       }),
     }),
+    [p.assets, p.region],
+  );
+  const hexGeometry = useMemo(
+    () =>
+      p.assets.hexes
+        ? {
+            ...p.assets.hexes,
+            features: p.assets.hexes.features.filter(
+              (f) => regionOf(f as never) === p.region,
+            ),
+          }
+        : undefined,
     [p.assets, p.region],
   );
   useEffect(() => {
@@ -190,6 +220,32 @@ export default function MapView(p: Props) {
         promoteId: "geo_id",
         tolerance: 0.5,
       });
+      if (hexGeometry) {
+        m.addSource("hexes", {
+          type: "geojson",
+          data: hexGeometry,
+          promoteId: "geo_id",
+        });
+        m.addLayer({
+          id: "hexes",
+          type: "fill",
+          source: "hexes",
+          paint: {
+            "fill-color": theme.noData,
+            "fill-opacity": [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              3,
+              0.97,
+              HEX_ZOOM - 0.4,
+              0.97,
+              HEX_ZOOM + 0.4,
+              0,
+            ],
+          },
+        });
+      }
       m.addLayer({
         id: "areas",
         type: "fill",
@@ -201,6 +257,10 @@ export default function MapView(p: Props) {
             ["linear"],
             ["zoom"],
             3,
+            hexGeometry ? 0.004 : 0.97,
+            HEX_ZOOM - 0.4,
+            hexGeometry ? 0.004 : 0.97,
+            HEX_ZOOM + 0.4,
             ["case", ["==", ["feature-state", "lowN"], true], 0.38, 0.97],
             10,
             ["case", ["==", ["feature-state", "lowN"], true], 0.4, 0.85],
@@ -347,6 +407,12 @@ export default function MapView(p: Props) {
       const f = m.queryRenderedFeatures(e.point, { layers: ["areas"] })[0];
       if (f) latest.current.onSelect(String(f.properties.geo_id));
     });
+    const zoomMode = () =>
+      latest.current.onZoomMode?.(m.getZoom() < HEX_ZOOM);
+    if (p.region === "main") {
+      m.on("zoom", zoomMode);
+      m.on("load", zoomMode);
+    }
     m.on("error", (e) => {
       if ("sourceId" in e && e.sourceId === "basemap") {
         basemapFailed = true;
@@ -419,6 +485,33 @@ export default function MapView(p: Props) {
   }, [ready, p.selected]);
   useEffect(() => {
     const m = map.current;
+    if (!ready || !m || !hexGeometry || !m.getLayer("hexes")) return;
+    for (const f of hexGeometry.features) {
+      const id = String(f.properties?.geo_id),
+        row = p.hexData?.[id];
+      m.setFeatureState(
+        { source: "hexes", id },
+        { score: row?.scores[p.dimensionIndex] ?? null },
+      );
+    }
+    const score: ExpressionSpecification = ["number", ["feature-state", "score"], 3];
+    const c = p.hexClasses;
+    m.setPaintProperty("hexes", "fill-color", [
+      "case",
+      ["==", ["feature-state", "score"], null],
+      themeRef.current.noData,
+      c
+        ? ([
+            "step",
+            score,
+            c.colors[0],
+            ...c.breaks.flatMap((b, k) => [b, c.colors[k + 1]]),
+          ] as ExpressionSpecification)
+        : themeRef.current.noData,
+    ] as ExpressionSpecification);
+  }, [ready, p.hexData, p.hexClasses, p.dimensionIndex, hexGeometry]);
+  useEffect(() => {
+    const m = map.current;
     markerRef.current?.remove();
     markerRef.current = null;
     if (!ready || !m) return;
@@ -451,7 +544,7 @@ export default function MapView(p: Props) {
         ],
         {
           padding: themeRef.current.padding,
-          maxZoom: 4.8,
+          maxZoom: HEX_ZOOM + 0.8,
           duration: matchMedia("(prefers-reduced-motion: reduce)").matches
             ? 0
             : 700,

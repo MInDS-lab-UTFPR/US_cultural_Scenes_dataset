@@ -49,6 +49,20 @@ export interface Assets {
   geometry: FeatureCollection;
   states: FeatureCollection;
   cities: FeatureCollection;
+  /** Optional national-overview hexagons (see scripts/prepare_hex.py). */
+  hexes?: FeatureCollection;
+}
+const hexCache = new Map<number, Promise<YearData>>();
+export function loadHexYear(year: number) {
+  if (!hexCache.has(year))
+    hexCache.set(
+      year,
+      readJSON<YearData>(`hex4-${year}.json`).catch((e) => {
+        hexCache.delete(year);
+        throw e;
+      }),
+    );
+  return hexCache.get(year)!;
 }
 export async function loadAssets(): Promise<Assets> {
   const manifest = await readJSON<Manifest>("manifest.json");
@@ -57,7 +71,10 @@ export async function loadAssets(): Promise<Assets> {
     readJSON<FeatureCollection>(manifest.states),
     readJSON<FeatureCollection>(manifest.cities),
   ]);
-  return { manifest, geometry, states, cities };
+  const hexes = await readJSON<FeatureCollection>("hex4.geojson").catch(
+    () => undefined,
+  );
+  return { manifest, geometry, states, cities, hexes };
 }
 export interface Series {
   years: number[];
@@ -66,6 +83,8 @@ export interface Series {
 export interface Summary {
   years: number[];
   mean: Record<string, number[]>;
+  /** Latest-year mean and area count by ZIP-code first digit, per dimension. */
+  zones?: Record<string, Record<string, [number, number]>>;
 }
 const seriesCache = new Map<string, Promise<Series>>();
 /** Per-dimension area x year scores; optional, used only for the selection sparkline. */

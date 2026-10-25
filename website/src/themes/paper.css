@@ -1696,8 +1696,12 @@
 @media (max-width: 860px) {
   :root[data-theme="paper"] {
     .masthead-tag,
-    .timeline-mean {
+    .timeline-mean,
+    .timeline-mean-label {
       display: none;
+    }
+    .rail-note {
+      margin: 0 var(--gutter);
     }
     .topbar {
       height: auto;
@@ -2060,6 +2064,111 @@
     }
     .timeline .timeline-year.active {
       box-shadow: none;
+    }
+  }
+}
+/* ——— round 14: bottom scrubber ——— */
+@media (min-width: 861px) {
+  :root[data-theme="paper"] {
+    .years.timeline {
+      top: auto;
+      bottom: 52px;
+      left: calc(var(--card-w) + var(--gutter) * 3 + 420px);
+      right: 90px;
+      width: auto;
+      transform: none;
+      background: none;
+      padding: 0;
+    }
+    .timeline-mean-label {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .map-caption {
+      background: none;
+      padding: 0;
+      left: calc(50% + 220px);
+      width: auto;
+    }
+  }
+}
+/* ——— round 14: About plate and flow ——— */
+:root[data-theme="paper"] {
+  .zone-note {
+    display: block;
+    margin-top: 4px;
+    font: italic 500 12.5px/1.4 var(--font-body);
+    color: var(--ink-2);
+  }
+  .dimensions-reference > section > h3 {
+    color: var(--ink);
+  }
+  .dimension-figures figcaption {
+    min-height: 118px;
+  }
+  .pipeline {
+    position: relative;
+    margin-top: 28px;
+  }
+  .pipeline::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 4px;
+    height: 1px;
+    background: var(--ink);
+  }
+  .pipeline li::before {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--vermilion);
+    margin-bottom: 18px;
+  }
+  .pipeline li:not(:last-child)::after {
+    display: none;
+  }
+  .pipeline b,
+  .pipeline b.word {
+    font: 700 22px/1.1 var(--font-body);
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-transform: none;
+    margin: 0 0 4px;
+    padding: 0;
+  }
+  .pipeline h3 {
+    font: var(--fw-label) 11px/1.3 var(--font-label);
+    letter-spacing: var(--ls-label);
+    text-transform: uppercase;
+    color: var(--ochre);
+    margin: 0 0 6px;
+  }
+}
+@media (min-width: 861px) {
+  :root[data-theme="paper"] {
+    .dimensions-reference {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 36px;
+    }
+    .dimension-figures {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 26px 0;
+    }
+  }
+}
+/* ——— round 14 backing ——— */
+@media (min-width: 861px) {
+  :root[data-theme="paper"] {
+    .years.timeline,
+    .map-caption {
+      background: #f5eedbe6;
+      padding: 8px 12px 4px;
+    }
+    .map-caption {
+      padding: 6px 16px;
     }
   }
 }

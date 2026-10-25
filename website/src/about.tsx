@@ -6,8 +6,44 @@ import "./research.css";
 import "./themes/fonts";
 import Brand from "./Brand";
 import { classColors } from "./stats";
+import { loadSummary, type Summary } from "./data";
 import { recolor } from "./theme";
+const zoneGroups = [
+  { name: "the Northeast", digits: "01" },
+  { name: "the Southeast", digits: "23" },
+  { name: "the Midwest", digits: "456" },
+  { name: "the South Central states", digits: "7" },
+  { name: "the West", digits: "89" },
+];
+/** Highest and lowest regional means for one dimension, grouped by ZIP-code first digit. */
+function regionNote(summary: Summary | null, dimension: string) {
+  const zones = summary?.zones?.[dimension];
+  if (!zones) return null;
+  const means = zoneGroups.map((g) => {
+    let sum = 0,
+      n = 0;
+    for (const digit of g.digits) {
+      const z = zones[digit];
+      if (z) {
+        sum += z[0] * z[1];
+        n += z[1];
+      }
+    }
+    return { name: g.name, mean: n ? sum / n : NaN };
+  });
+  const ranked = means.filter((m) => Number.isFinite(m.mean)).sort((x, y) => y.mean - x.mean);
+  if (ranked.length < 2) return null;
+  const hi = ranked[0],
+    lo = ranked[ranked.length - 1];
+  return `Highest in ${hi.name} (${hi.mean.toFixed(2)}), lowest in ${lo.name} (${lo.mean.toFixed(2)}); a gap of ${(hi.mean - lo.mean).toFixed(2)} points on a 1–5 scale.`;
+}
 function Research() {
+  const [summary, setSummary] = React.useState<Summary | null>(null);
+  React.useEffect(() => {
+    loadSummary()
+      .then(setSummary)
+      .catch(() => {});
+  }, []);
   return (
     <div className="research-page" id="top">
       <header className="research-header">
@@ -127,7 +163,7 @@ function Research() {
           </p>
           <ol className="pipeline" aria-label="Data pipeline">
             <li>
-              <b className="word">Source</b>
+              <b className="word">Yelp</b>
               <h3>Established scene scores</h3>
               <p>Yelp-based Scenes scores are the starting point.</p>
             </li>
@@ -192,6 +228,11 @@ function Research() {
                         <figcaption>
                           <b>{d.name}</b>
                           <span>{d.description}</span>
+                          {regionNote(summary, d.name) && (
+                            <em className="zone-note">
+                              {regionNote(summary, d.name)}
+                            </em>
+                          )}
                         </figcaption>
                       </figure>
                     ))}

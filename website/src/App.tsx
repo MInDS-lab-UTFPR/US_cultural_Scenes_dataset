@@ -4,6 +4,7 @@ import {
   loadAssets,
   loadSeries,
   loadSummary,
+  loadHexYear,
   loadYear,
   type Assets,
   type Series,
@@ -15,7 +16,7 @@ import Brand from "./Brand";
 import YearTimeline from "./YearTimeline";
 import Legend from "./Legend";
 import Sparkline from "./Sparkline";
-import { classColors, percentileOf, quantileBreaks, classIndex } from "./stats";
+import { buildClasses, percentileOf, classIndex } from "./stats";
 import { mapThemeFor, recolor, useNarrow } from "./theme";
 const ordinal = (n: number) => {
   const s = ["th", "st", "nd", "rd"],
@@ -26,6 +27,8 @@ const defaultYears = [2015, 2016, 2017, 2018, 2019, 2020, 2021];
 export default function App() {
   const [assets, setAssets] = useState<Assets | null>(null),
     [data, setData] = useState<YearData>({}),
+    [hexData, setHexData] = useState<YearData>({}),
+    [generalized, setGeneralized] = useState(true),
     [year, setYear] = useState(2021),
     [dimensionName, setDimension] = useState(() => {
       const wanted = new URLSearchParams(location.search).get("dimension");
@@ -98,6 +101,16 @@ export default function App() {
     };
   }, []);
   useEffect(() => {
+    if (!assets?.hexes) return;
+    let active = true;
+    loadHexYear(year)
+      .then((rows) => active && setHexData(rows))
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [assets, year]);
+  useEffect(() => {
     let active = true;
     setSeries(null);
     if (selected)
@@ -117,21 +130,25 @@ export default function App() {
   }, []);
   const row = selected ? data[selected] : undefined,
     score = row?.scores[dimensionIndex];
-  const sorted = useMemo(
+  const zip = useMemo(
     () =>
-      Object.values(data)
-        .map((r) => r.scores[dimensionIndex])
-        .filter((v) => v != null && Number.isFinite(v))
-        .sort((a, b) => a - b),
-    [data, dimensionIndex],
+      buildClasses(
+        Object.values(data).map((r) => r.scores[dimensionIndex]),
+        dimension,
+      ),
+    [data, dimensionIndex, dimension],
   );
-  const classes = useMemo(
+  const hex = useMemo(
     () =>
-      sorted.length
-        ? { breaks: quantileBreaks(sorted), colors: classColors(dimension) }
-        : undefined,
-    [sorted, dimension.name],
+      buildClasses(
+        Object.values(hexData).map((r) => r.scores[dimensionIndex]),
+        dimension,
+      ),
+    [hexData, dimensionIndex, dimension],
   );
+  const { sorted, classes } = zip;
+  const showHex = generalized && !!assets?.hexes && !!hex.classes;
+  const legendLayer = showHex ? hex : zip;
   const percentile =
     score != null && sorted.length ? percentileOf(score, sorted) : null;
   const meanSeries = summary?.mean[dimensionName];
@@ -165,6 +182,9 @@ export default function App() {
                 data={data}
                 dimension={dimension}
                 classes={classes}
+                hexData={hexData}
+                hexClasses={hex.classes}
+                onZoomMode={setGeneralized}
                 dimensionIndex={dimensionIndex}
                 year={year}
                 selected={selected}
@@ -219,9 +239,14 @@ export default function App() {
         </aside>
         <Legend
           name={dimension.name}
-          sorted={sorted}
-          breaks={classes?.breaks ?? []}
-          colors={classes?.colors ?? classColors(dimension)}
+          sorted={legendLayer.sorted}
+          breaks={legendLayer.classes?.breaks ?? []}
+          colors={legendLayer.classes?.colors ?? []}
+          scope={
+            showHex
+              ? "Hexagons of about 1,800 km²; zoom in for ZIP areas"
+              : "ZIP code areas"
+          }
           score={loading || score == null ? null : score}
           note={
             meanSeries
@@ -231,7 +256,7 @@ export default function App() {
         />
         {!selected && (
           <p className="rail-note">
-            Each color is one seventh of all U.S. ZIP code areas, ranked on the
+            Each color is one seventh of the areas on the map, ranked on the
             chosen dimension for the chosen year. Select an area to see its
             score, where it ranks nationally, and how it has moved since 2015.
           </p>
@@ -314,10 +339,10 @@ export default function App() {
         <div className="map-caption">
           UNITED STATES{" "}
           <span>
-            ZIP CODE AREAS · {year} ·{" "}
+            {showHex ? "HEXAGON OVERVIEW" : "ZIP CODE AREAS"} · {year} ·{" "}
             {loading
               ? "LOADING…"
-              : `${Object.keys(data).length.toLocaleString()} AREAS`}
+              : `${Object.keys(data).length.toLocaleString()} ZIP AREAS`}
           </span>
         </div>
         <div className="status" role="status" aria-live="polite">

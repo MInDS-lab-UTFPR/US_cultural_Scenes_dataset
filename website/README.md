@@ -80,3 +80,14 @@ The default raster tile URL is `https://tile.openstreetmap.org/{z}/{x}/{y}.png`,
 The app uses a single visual theme, **Paper & Ink**: blue-black, vermilion, and faded teal inks on unbleached stock, with Anton/Alfa Slab One headlines and Source Serif 4 text. Design tokens (color, type, spacing, radius, shadow, motion) are CSS variables in `src/themes/paper.css`; shared component rules are in `src/themes/themed.css`; score and map colors are in `src/theme.ts`. Layout is single-column below 860px.
 
 Alternative themes (Classic, Art Deco) with a theme switcher, and the Almanac / Signal / Placard variants, live on the `templates` branch.
+
+## Hexagon overview and series data
+
+Two extra preparation steps feed the national overview and the selection sparkline (both read the same released panels as `prepare:data`):
+
+```
+python website/scripts/prepare_hex.py      # hex4.geojson + hex4-<year>.json (H3 r6 aggregated to r4, venue-weighted)
+python website/scripts/prepare_series.py   # summary.json + series/<dimension>.json
+```
+
+Below zoom 4.8 the map draws the hexagons so area does not dominate; zooming in switches to ZIP code areas. Both steps are optional: without them the app falls back to ZIP areas and omits the sparkline.

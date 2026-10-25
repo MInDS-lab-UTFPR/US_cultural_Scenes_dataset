@@ -88,7 +88,7 @@ test("real nationwide map, synchronized controls, details, and desktop layout", 
       ),
     ).length;
     await expect(page.locator(".map-caption")).toContainText(
-      `${expectedCount.toLocaleString("en-US")} AREAS`,
+      `${expectedCount.toLocaleString("en-US")} ZIP AREAS`,
     );
   }
   await expect(page.locator(".status")).toHaveText("", { timeout: 60000 });

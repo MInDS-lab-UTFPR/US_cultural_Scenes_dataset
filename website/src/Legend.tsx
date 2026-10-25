@@ -6,11 +6,12 @@ interface Props {
   colors: string[];
   score: number | null;
   note?: string;
+  scope?: string;
 }
 const W = 300,
   H = 46;
 /** Distribution of the national scores, colored by quantile class, above the class key. */
-export default function Legend({ name, sorted, breaks, colors, score, note }: Props) {
+export default function Legend({ name, sorted, breaks, colors, score, note, scope }: Props) {
   const { min, max, counts } = histogram(sorted),
     top = Math.max(1, ...counts),
     bw = W / (counts.length || 1),
@@ -61,16 +62,6 @@ export default function Legend({ name, sorted, breaks, colors, score, note }: Pr
           />
         ))}
         <line x1="0" x2={W} y1={H - 1} y2={H - 1} stroke="currentColor" strokeWidth="1" />
-        {score != null && (
-          <line
-            className="gradient-mark-line"
-            x1={xOf(score)}
-            x2={xOf(score)}
-            y1="0"
-            y2={H}
-            strokeWidth="2"
-          />
-        )}
       </svg>
       <div className="legend-classes" aria-hidden="true">
         {colors.map((c, i) => (
@@ -92,6 +83,7 @@ export default function Legend({ name, sorted, breaks, colors, score, note }: Pr
         <span>Median {median.toFixed(2)}</span>
         <span>Higher expression</span>
       </div>
+      {scope && <p className="legend-note">{scope}</p>}
       {note && <p className="legend-note">{note}</p>}
       <p>
         <i /> No data <i className="hatched" /> Fewer than 10 venues
