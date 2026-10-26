@@ -17,3 +17,4 @@ geopandas>=0.14.0
 h3>=3.7.0,<5
 pyproj>=3.4.0
 contextily>=1.6.0
+wordcloud>=1.9.0

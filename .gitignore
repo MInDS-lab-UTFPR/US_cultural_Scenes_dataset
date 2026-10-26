@@ -34,3 +34,13 @@ website/test-results/
 website/playwright-report/
 website/*.tsbuildinfo
 website/dist-variants/
+website/.vite/
+
+# Large Zenodo deposit bundle and generated release artifacts
+release/zenodo/
+
+# Overleaf working copy
+overleaf/
+
+# Pages upload bundle
+website/*.zip
