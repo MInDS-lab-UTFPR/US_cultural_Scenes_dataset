@@ -4,6 +4,7 @@ import {
   loadAssets,
   loadSeries,
   loadSummary,
+  loadGeometry,
   loadHexYear,
   loadYear,
   type Assets,
@@ -69,6 +70,24 @@ export default function App() {
       active = false;
     };
   }, [retry]);
+  const manifest = assets?.manifest;
+  useEffect(() => {
+    if (!manifest) return;
+    let active = true;
+    loadGeometry(manifest)
+      .then(
+        (geometry) => active && setAssets((a) => (a ? { ...a, geometry } : a)),
+      )
+      .catch((e) => {
+        if (active) {
+          setError(e.message);
+          setLoading(false);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [manifest, retry]);
   useEffect(() => {
     if (!assets) return;
     let active = true;

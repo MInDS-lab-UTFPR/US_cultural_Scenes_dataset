@@ -32,7 +32,7 @@ jobs:
       - run: npm run build
         env:
           SITE_BASE: /US_cultural_Scenes_atlas/
-          VITE_DATA_BASE_URL: https://pub-87cd0d0e58ed42158aa51f3f839c312e.r2.dev/atlas/v1/
+          VITE_DATA_BASE_URL: https://pub-87cd0d0e58ed42158aa51f3f839c312e.r2.dev/atlas/v2/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: website/dist

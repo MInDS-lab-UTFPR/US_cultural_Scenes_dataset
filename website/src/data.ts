@@ -64,18 +64,24 @@ export function loadHexYear(year: number) {
     );
   return hexCache.get(year)!;
 }
+/** Fast first paint: basemap context and the hexagon overview. ZIP geometry follows via loadGeometry. */
 export async function loadAssets(): Promise<Assets> {
   const manifest = await readJSON<Manifest>("manifest.json");
-  const [geometry, states, cities] = await Promise.all([
-    readJSON<FeatureCollection>(manifest.geometry),
+  const [states, cities, hexes] = await Promise.all([
     readJSON<FeatureCollection>(manifest.states),
     readJSON<FeatureCollection>(manifest.cities),
+    readJSON<FeatureCollection>("hex4.geojson").catch(() => undefined),
   ]);
-  const hexes = await readJSON<FeatureCollection>("hex4.geojson").catch(
-    () => undefined,
-  );
-  return { manifest, geometry, states, cities, hexes };
+  return {
+    manifest,
+    geometry: { type: "FeatureCollection", features: [] },
+    states,
+    cities,
+    hexes,
+  };
 }
+export const loadGeometry = (manifest: Manifest) =>
+  readJSON<FeatureCollection>(manifest.geometry);
 export interface Series {
   years: number[];
   values: Record<string, (number | null)[]>;

@@ -110,7 +110,7 @@ export default function MapView(p: Props) {
         return region === p.region;
       }),
     }),
-    [p.assets, p.region],
+    [p.assets.geometry, p.region],
   );
   const hexGeometry = useMemo(
     () =>
@@ -122,7 +122,7 @@ export default function MapView(p: Props) {
             ),
           }
         : undefined,
-    [p.assets, p.region],
+    [p.assets.hexes, p.region],
   );
   useEffect(() => {
     setReady(false);
@@ -505,7 +505,12 @@ export default function MapView(p: Props) {
       m.remove();
       map.current = null;
     };
-  }, [p.assets, p.region, geometry]);
+  }, [p.assets.manifest, p.region]);
+  useEffect(() => {
+    const m = map.current;
+    if (!ready || !m) return;
+    (m.getSource("areas") as maplibregl.GeoJSONSource | undefined)?.setData(geometry);
+  }, [ready, geometry]);
   useEffect(() => {
     const m = map.current;
     if (!ready || !m) return;
