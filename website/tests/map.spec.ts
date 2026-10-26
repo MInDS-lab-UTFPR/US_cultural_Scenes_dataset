@@ -126,7 +126,7 @@ test("real nationwide map, synchronized controls, details, and desktop layout", 
   ]);
   await expect(research).toHaveURL(/about\.html$/);
   await expect(research.getByRole("heading", { level: 1 })).toContainText(
-    "everyday places",
+    "Cultural Scenes Database",
   );
   await expect(
     research.getByRole("heading", { name: "How the database is built." }),
@@ -228,7 +228,7 @@ test("research page loads directly and links back to the database", async ({
     "About the research — Cultural Scenes Database",
   );
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "everyday places",
+    "Cultural Scenes Database",
   );
   for (const id of [
     "overview",

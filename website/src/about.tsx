@@ -37,6 +37,16 @@ function regionNote(summary: Summary | null, dimension: string) {
     lo = ranked[ranked.length - 1];
   return `Highest in ${hi.name} (${hi.mean.toFixed(2)}), lowest in ${lo.name} (${lo.mean.toFixed(2)}); a gap of ${(hi.mean - lo.mean).toFixed(2)} points on a 1–5 scale.`;
 }
+const Art = ({ name, w, h }: { name: string; w: number; h: number }) => (
+  <img
+    className="card-art"
+    src={`${import.meta.env.BASE_URL}art/${name}.png`}
+    alt=""
+    width={w}
+    height={h}
+    onError={(e) => (e.currentTarget.style.display = "none")}
+  />
+);
 function Research() {
   const [summary, setSummary] = React.useState<Summary | null>(null);
   React.useEffect(() => {
@@ -77,14 +87,12 @@ function Research() {
             ABOUT THE RESEARCH · UNITED STATES, 2015–2021
           </div>
           <h1>
-            The cultural character{" "}
-            <br />
-            of everyday places.
+            <em className="brand-us">U.S.</em> Cultural Scenes Database
           </h1>
           <p className="research-lead">
-            A nationwide database of the cultural signals expressed by
-            restaurants, shops, cultural venues, services, and other local
-            amenities.
+            The cultural character of everyday places: a nationwide database of
+            the signals expressed by restaurants, shops, cultural venues,
+            services, and other local amenities.
           </p>
           <a
             className="research-button primary"
@@ -124,6 +132,7 @@ function Research() {
           </p>
           <div className="research-grid">
             <article>
+              <Art name="card-geographic" w={480} h={300} />
               <span className="section-number">NATIONWIDE</span>
               <h3>Five geographic products</h3>
               <p>
@@ -133,6 +142,7 @@ function Research() {
               </p>
             </article>
             <article>
+              <Art name="card-observations" w={480} h={300} />
               <span className="section-number">LONGITUDINAL</span>
               <h3>Place × year observations</h3>
               <p>
@@ -142,6 +152,7 @@ function Research() {
               </p>
             </article>
             <article>
+              <Art name="card-methods" w={480} h={300} />
               <span className="section-number">REUSABLE</span>
               <h3>Data and methods</h3>
               <p>
@@ -170,16 +181,19 @@ function Research() {
           </p>
           <ol className="pipeline" aria-label="Data pipeline">
             <li>
+              <Art name="pipe-yelp" w={360} h={240} />
               <b className="word">Yelp</b>
               <h3>Established scene scores</h3>
               <p>Yelp-based Scenes scores are the starting point.</p>
             </li>
             <li>
+              <Art name="pipe-categories" w={360} h={240} />
               <b>4,569</b>
               <h3>Google Places categories</h3>
               <p>Mapped to the cultural dimensions by semantic similarity.</p>
             </li>
             <li>
+              <Art name="pipe-venues" w={360} h={240} />
               <b>4.96M</b>
               <h3>Venue profiles</h3>
               <p>
@@ -188,6 +202,7 @@ function Research() {
               </p>
             </li>
             <li>
+              <Art name="pipe-zip" w={360} h={240} />
               <b>32,083</b>
               <h3>ZIP areas</h3>
               <p>

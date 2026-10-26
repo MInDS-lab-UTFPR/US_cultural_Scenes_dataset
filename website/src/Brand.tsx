@@ -11,8 +11,7 @@ export default function Brand() {
         alt="U.S. Cultural Scenes logo"
       />
       <span>
-        Cultural Scenes <br />
-        Database
+        <em className="brand-us">U.S.</em> Cultural Scenes Database
       </span>
     </a>
   );

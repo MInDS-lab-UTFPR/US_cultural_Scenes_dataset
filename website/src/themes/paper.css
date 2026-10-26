@@ -2998,3 +2998,293 @@
     color: var(--ink-2);
   }
 }
+
+/* ——— round 24: title, caption, larger scrubber, larger About type ——— */
+:root[data-theme="paper"] {
+  .wordmark span {
+    font: 400 31px/1 var(--font-wood);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .brand-us {
+    font-style: normal;
+    color: var(--vermilion);
+    text-shadow: 1px 1px 0 rgb(27 31 69 / 0.35);
+  }
+  .map-caption {
+    text-align: center;
+    line-height: 1;
+  }
+  .map-caption b {
+    display: block;
+    font: 400 26px/1 "Alfa Slab One", var(--font-display);
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--ink);
+    margin-bottom: 9px;
+  }
+  .map-caption span {
+    display: block;
+    font: 600 13.5px/1 var(--font-label);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ochre);
+  }
+  .map-caption span em {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--accent-text);
+  }
+}
+@media (min-width: 861px) {
+  :root[data-theme="paper"] {
+    .map-caption {
+      top: 16px;
+    }
+    .years.timeline {
+      bottom: 28px;
+      left: calc(var(--card-w) + var(--gutter) * 3 + 430px);
+      right: 64px;
+      grid-template-columns: 44px 32px minmax(0, 1fr) 32px;
+      column-gap: 10px;
+    }
+    .timeline .timeline-play {
+      height: 44px;
+      width: 44px;
+      font-size: 14px;
+    }
+    .years.timeline .timeline-play {
+      width: 44px;
+    }
+    .timeline .timeline-arrow {
+      width: 32px;
+      height: 32px;
+      font-size: 20px;
+    }
+    .timeline-steps {
+      grid-template-rows: 32px 28px;
+      height: 60px;
+    }
+    .timeline-rule i {
+      height: 15px;
+    }
+    .timeline-rule i.passed {
+      width: 2px;
+    }
+    .timeline-rule::before {
+      height: 2px;
+    }
+    .timeline .timeline-range {
+      left: calc(100% / 14 - 11px);
+      width: calc(100% - 100% / 7 + 22px);
+      height: 32px;
+    }
+    .timeline .timeline-range::-webkit-slider-runnable-track {
+      height: 32px;
+    }
+    .timeline .timeline-range::-webkit-slider-thumb {
+      width: 22px;
+      height: 22px;
+      margin-top: 5px;
+    }
+    .timeline .timeline-range::-moz-range-track {
+      height: 32px;
+    }
+    .timeline .timeline-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+    }
+    .timeline .timeline-year,
+    .timeline .timeline-year.active {
+      height: 28px;
+      font-size: 16px;
+    }
+    .timeline .timeline-year.active {
+      font-size: 18px;
+      color: var(--accent-text);
+    }
+  }
+}
+@media (max-width: 860px) {
+  :root[data-theme="paper"] .wordmark span {
+    font-size: 22px;
+    white-space: normal;
+  }
+}
+
+/* About: wider page, larger type, the essay devices used throughout */
+:root[data-theme="paper"] {
+  .research-main {
+    max-width: 1260px;
+  }
+  .research-hero h1 .brand-us {
+    text-shadow: 2px 2px 0 rgb(27 31 69 / 0.55);
+  }
+  .research-lead {
+    font-size: 23px;
+    line-height: 1.5;
+    max-width: 30em;
+  }
+  .research-hero .eyebrow {
+    font-size: 12.5px;
+  }
+  .research-header nav a {
+    font-size: 17px;
+  }
+  .research-header .wordmark span {
+    font-size: 28px;
+  }
+  .research-section .section-number {
+    font-size: 13px;
+  }
+  .research-section > h2 {
+    font-size: 40px;
+  }
+  .research-section > p {
+    font-size: 19.5px;
+    line-height: 1.65;
+    max-width: 62ch;
+  }
+  .research-button {
+    font-size: 16px;
+    padding: 13px 24px;
+  }
+  .fig-wide figcaption {
+    font-size: 15px;
+  }
+  .research-grid {
+    gap: 40px;
+  }
+  .research-grid article h3 {
+    font-size: 27px;
+    line-height: 1.15;
+  }
+  .research-grid article p {
+    font-size: 17px;
+    line-height: 1.58;
+  }
+  .card-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+    object-fit: contain;
+    object-position: left bottom;
+    margin: 0 0 16px;
+    mix-blend-mode: multiply;
+  }
+  .pipeline li {
+    padding-right: 22px;
+  }
+  .pipeline li .card-art {
+    aspect-ratio: 3 / 2;
+    margin: 6px 0 14px;
+  }
+  .pipeline b,
+  .pipeline b.word {
+    font-size: 34px;
+    margin-bottom: 8px;
+  }
+  .pipeline h3 {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .pipeline p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .dimensions-reference > section > h3 {
+    font-size: 24px;
+  }
+  .dimension-figures figcaption b {
+    font-size: 16px;
+  }
+  .dimension-figures figcaption span {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .zone-note {
+    font-size: 13.5px;
+  }
+  .shared-ramp span,
+  .shared-ramp em {
+    font-size: 14.5px;
+  }
+  .citation-card p,
+  .research-contact p {
+    font-size: 18.5px;
+    line-height: 1.6;
+  }
+  .citation-card h3 {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+  .theory-credit {
+    font-size: 17px;
+  }
+  .research-footer {
+    font-size: 15px;
+  }
+
+  .reading-note {
+    margin-top: 48px;
+  }
+  .reading-note h3 {
+    font-size: 34px;
+    line-height: 1.1;
+  }
+  .reading-note p {
+    font-size: 19px;
+    line-height: 1.65;
+    max-width: 64ch;
+  }
+}
+@media (min-width: 861px) {
+  :root[data-theme="paper"] {
+    .research-hero {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      column-gap: 24px;
+      align-items: center;
+    }
+    .research-hero h1 {
+      font-size: clamp(52px, 5.6vw, 84px);
+    }
+    .research-hero > .hero-desk {
+      grid-row: 1 / span 4;
+      align-self: center;
+      justify-self: end;
+      width: 124%;
+      max-width: none;
+      margin: -20px 0;
+      transform: translateX(27%);
+    }
+    .research-section {
+      grid-template-columns: 320px minmax(0, 1fr);
+    }
+    .reading-note {
+      grid-template-columns: 320px minmax(0, 1fr);
+    }
+  }
+}
+@media (max-width: 860px) {
+  :root[data-theme="paper"] {
+    .research-section > p,
+    .reading-note p {
+      font-size: 18px;
+    }
+    .research-lead {
+      font-size: 20px;
+    }
+    .research-hero > .hero-desk {
+      width: 100%;
+    }
+  }
+}
+:root[data-theme="paper"] .research-section .research-grid article p {
+  font-size: 17.5px;
+  line-height: 1.58;
+}
+:root[data-theme="paper"] .research-section .pipeline li p {
+  font-size: 16px;
+  line-height: 1.5;
+}

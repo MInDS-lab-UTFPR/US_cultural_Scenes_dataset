@@ -368,9 +368,10 @@ export default function App() {
           }}
         />
         <div className="map-caption">
-          UNITED STATES{" "}
+          <b>United States</b>
           <span>
-            {showHex ? "HEXAGON OVERVIEW" : "ZIP CODE AREAS"} · {year} ·{" "}
+            {showHex ? "HEXAGON OVERVIEW" : "ZIP CODE AREAS"} ·{" "}
+            <em>{year}</em> ·{" "}
             {loading
               ? "LOADING…"
               : `${Object.keys(data).length.toLocaleString()} ZIP AREAS`}
