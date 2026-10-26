@@ -35,6 +35,10 @@ ZCTAs are Census statistical areas, which differ from USPS ZIP codes. All years 
 |---|---:|---:|---:|---:|---:|---:|---:|
 | ZCTAs with data | 27,415 | 29,477 | 31,007 | 31,569 | 31,798 | 31,571 | 31,034 |
 
+![Geographic coverage of Google Places venues](docs/img/01_geographic_coverage_real.png)
+
+*Coverage. (a) Venues per H3 resolution-6 cell. (b) Cumulative distribution of venues per cell. (c) Venues against ACS population (2017–21) for tracts, ZCTAs and counties.*
+
 ## Schema
 
 All area files share one schema, with columns in this order: `geo_id` (string; ZCTA code, 11-digit tract FIPS or H3 index), `year` (int), the 15 scores (float, alphabetical by name; the table below groups them instead), `n_venues` and `n_categories`. The scores fall into three groups of Scenes Theory.
@@ -69,9 +73,11 @@ Filter on `n_venues`: the median ZCTA-year rests on 26 venues, and the `>= 50` f
 
 ## Method
 
+![Pipeline from Google Places venues to yearly area aggregates](docs/img/data_release_diagram.png)
+
 ![Mapping of Google Places categories to Scenes dimensions](docs/img/mapping_process.png)
 
-*Steps 1–3 below. Steps 4–5 aggregate venue profiles by area and year.*
+*Top: the full pipeline. Bottom: the category mapping, steps 1–3 below.*
 
 1. Remove generic Google Places labels such as `point_of_interest`.
 2. Transfer Scenes scores from Yelp categories, which carry coded Scenes scores, to Google Places categories by Sentence-BERT (`all-MiniLM-L6-v2`) similarity of category names. Matching details are in Gubert et al. (2025) and in [`data/README.md`](data/README.md).
@@ -82,6 +88,10 @@ Filter on `n_venues`: the median ZCTA-year rests on 26 venues, and the `>= 50` f
 ## Limitations
 
 Google Places coverage varies by region and venue type, informal activity is under-represented, and venues that closed before collection are absent. First and last review years only approximate opening and closing. Category scores come from name-based matching and carry mapping error. ZCTAs, tracts and H3 cells are not natural neighborhoods. The data support comparison and association, not causal claims.
+
+![Year-to-year change in scene scores](docs/img/03_mean_scene_change_h3_r6_real.png)
+
+*Temporal stability. (a) Mean Euclidean distance between consecutive yearly scene vectors per H3 resolution-6 cell. (b) Active venues per state, 2015–2021. (c) Change against venues per cell: cells with few venues change most.*
 
 ## Citation
 
@@ -138,6 +148,8 @@ Code: MIT ([`LICENSE`](LICENSE)). Released datasets: CC BY 4.0 ([`data/LICENSE`]
 ## Acknowledgements
 
 Venue data come from Google Places. Category scores build on the Scenes coding of Silver & Clark (2016).
+
+This study was supported by the Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq; processes 314603/2023-9, 441444/2023-7 and 444724/2024-9). This research is also part of INCT TILD-IAR, funded by CNPq (process 408490/2024-1).
 
 ## Contact
 
