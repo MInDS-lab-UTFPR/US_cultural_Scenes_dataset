@@ -151,6 +151,20 @@ Venue data come from Google Places. Category scores build on the Scenes coding o
 
 This study was supported by the Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq; processes 314603/2023-9, 441444/2023-7 and 444724/2024-9). This research is also part of INCT TILD-IAR, funded by CNPq (process 408490/2024-1).
 
+## AI assistance
+
+Much of the code, the interactive atlas and its artwork in this repository were produced with AI tools, under the authors' direction: Codex (including its image generation) and Claude. We document this as we document any other method.
+
+**Inputs.** The tools were given the Scenes Theory material: the 15 dimensions and their definitions, the three families (Theatricality, Authenticity, Legitimacy), the *Scenescapes* book (Silver & Clark, 2016) and related papers, and a description of the pipeline (Yelp categories, Google Places categories, venues, ZIP areas).
+
+**Procedure.** The work was iterative and human-directed. The authors described each component; the tools generated candidates; the authors reviewed them, selected what to keep and requested changes, over many rounds.
+
+**What was produced.**
+- *Codex:* parts of the pipeline and analysis code, the atlas in `website/`, and, with its image generation, the engraved artwork on the About page (hero, family, card, pipeline, postmark and ornament images in `website/public/art/`).
+- *Claude:* the embedding-model sensitivity analyses (steps 11-14, notebooks 05-07) and their figures, and checks of reported numbers against the results files.
+
+**Verification.** The authors reviewed the outputs. The analyses were checked against the released data: the re-run baseline reproduces the released category mapping and the released unit tables, and the scripts stop if it does not. The authors take responsibility for the code, data and text.
+
 ## Contact
 
 Open a GitHub issue for problems with the data or documentation. Research questions: gustavohenriquesantos@alunos.utfpr.edu.br
