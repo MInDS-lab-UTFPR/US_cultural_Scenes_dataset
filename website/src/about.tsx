@@ -1,6 +1,6 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { dimensions, families } from "./dimensions";
+import { dimensions, families, familyBlurbs } from "./dimensions";
 import "./style.css";
 import "./research.css";
 import "./themes/fonts";
@@ -90,9 +90,9 @@ function Research() {
             <em className="brand-us">U.S.</em> Cultural Scenes Database
           </h1>
           <p className="research-lead">
-            The cultural character of everyday places: a nationwide database of
-            the signals expressed by restaurants, shops, cultural venues,
-            services, and other local amenities.
+            A national map of what local venues, from tattoo studios to
+            churches, say about the cultural character of a place, scored on
+            the 15 dimensions of Scenes Theory, 2015–2021.
           </p>
           <a
             className="research-button primary"
@@ -105,39 +105,46 @@ function Research() {
             <img
               className="fig-map"
               src={`${import.meta.env.BASE_URL}figures/hero.jpg`}
-              alt="Map of Neighborliness scores across U.S. ZIP code areas, 2021"
+              alt="Map of Neighborliness scores on hexagons covering the United States, 2021"
               width={1100}
               height={595}
             />
             <figcaption>
-              Fig. 1 · Neighborliness across U.S. ZIP code areas, 2021, in
-              seven quantile classes
+              Fig. 1 · Neighborliness, 2021, on the atlas’s overview grid
+              (H3 resolution-4 hexagons, about 1,800 km²)
             </figcaption>
           </figure>
         <section className="research-section" id="dataset">
           <div className="section-number">About the dataset</div>
-          <h2>A different lens on neighborhoods.</h2>
+          <h2>What venues say about a place</h2>
           <p>
-            Demographic and economic statistics describe important aspects of a
-            place. This database adds another perspective: the cultural meanings
-            communicated by the amenities around us. Different combinations of
-            venues can express qualities such as Neighborliness, Glamour,
-            Tradition, or Self-Expression.
+            Scenes Theory holds that culture is a system of symbols and meanings
+            expressed in everyday activities and organizations. A cluster of
+            tattoo parlors and piercing studios suggests a more transgressive
+            place; a cluster of elementary schools, community centers and
+            playgrounds suggests a more neighborly and local one. Demographic
+            and economic statistics describe other important aspects of a
+            place; this database adds the cultural meanings that its venues
+            express.
           </p>
           <p>
-            Grounded in Scenes Theory, the database represents each area through
-            fifteen dimensions rather than assigning it a single cultural type.
-            It covers all fifty U.S. states and the District of Columbia, with
-            annual observations from 2015 through 2021.
+            The theory describes a place on fifteen dimensions, in three
+            families: theatricality, authenticity and legitimacy. Each area gets
+            a score on every dimension rather than a single cultural type. The
+            scores describe the venues of an area, not the people who live
+            there. The database covers the fifty U.S. states and the District
+            of Columbia, with annual scores from 2015 through 2021, drawn from
+            about 5 million venues listed on Google Maps.
           </p>
           <div className="research-grid">
             <article>
               <Art name="card-geographic" w={480} h={300} />
               <span className="section-number">NATIONWIDE</span>
-              <h3>Five geographic products</h3>
+              <h3>Five ways to cut the map</h3>
               <p>
-                H3 hexagons at resolutions 6, 7, and 8; Census ZIP Code
-                Tabulation Areas; and Census tracts. This explorer displays the
+                H3 hexagons (a grid that does not depend on administrative
+                boundaries) at three sizes; Census ZIP Code Tabulation Areas;
+                and Census tracts. This explorer displays the
                 ZCTA product, with 32,083 distinct areas across all years (31,034 in 2021).
               </p>
             </article>
@@ -156,8 +163,8 @@ function Research() {
               <span className="section-number">REUSABLE</span>
               <h3>Data and methods</h3>
               <p>
-                The research release includes aggregated geographic indicators
-                and the category-to-scene mapping. Source establishments, review
+                The release includes scores for each area and year and the
+                table that gives every Google Places category its 15 scores. Source establishments, review
                 text, and user identifiers are not redistributed.
               </p>
             </article>
@@ -165,32 +172,33 @@ function Research() {
         </section>
         <section className="research-section" id="methodology">
           <div className="section-number">From amenities to scenes</div>
-          <h2>How the database is built.</h2>
+          <h2>How the scores are made</h2>
           <p>
-            The pipeline transfers established Yelp-based Scenes scores to
-            Google Places categories using semantic mapping. It derives
-            fifteen-dimensional profiles for venues by averaging their category
-            scores, then averages the profiles of active venues within each
-            geographic area and year.
+            Earlier Scenes work coded venue categories by hand and carried those
+            codes to Yelp’s categories. Google Places names its categories
+            differently, so each Google category takes the 15 scores of the Yelp
+            category whose description is closest in meaning. A venue’s profile
+            is the average over its categories, and an area’s score in a year is
+            the average over its active venues.
           </p>
           <p>
-            Approximately 658.6 million reviews are used to estimate venue
-            activity: a venue is treated as active between its first and last
-            observed review years, inclusive. Geographic indicators are based on
-            venues, rather than weighted by the number of reviews.
+            Review dates are the only evidence of when a venue operated, so a
+            venue counts as active from the year of its first review to the year
+            of its last (about 658.6 million reviews, through September 2021).
+            Scores average venues, not reviews.
           </p>
           <ol className="pipeline" aria-label="Data pipeline">
             <li>
               <Art name="pipe-yelp" w={360} h={240} />
               <b className="word">Yelp</b>
-              <h3>Established scene scores</h3>
-              <p>Yelp-based Scenes scores are the starting point.</p>
+              <h3>Hand-coded Yelp categories</h3>
+              <p>Yelp categories carry scores on the 15 dimensions.</p>
             </li>
             <li>
               <Art name="pipe-categories" w={360} h={240} />
               <b>4,569</b>
               <h3>Google Places categories</h3>
-              <p>Mapped to the cultural dimensions by semantic similarity.</p>
+              <p>Each takes the scores of the Yelp category closest in meaning.</p>
             </li>
             <li>
               <Art name="pipe-venues" w={360} h={240} />
@@ -217,14 +225,14 @@ function Research() {
             role="img"
             aria-label="Shared color key: seven classes from teal for lower expression to vermilion for higher expression"
           >
-            <span>Lower expression</span>
+            <span>Lower</span>
             {classColors(recolor(dimensions[0])).map((c) => (
               <i key={c} style={{ background: c }} />
             ))}
-            <span>Higher expression</span>
+            <span>Higher</span>
             <em>
-              Each map is cut into seven equally populated classes, so color
-              compares areas within one dimension.
+              Color shows how far an area is from the neutral score of 3
+              (Absolute) or from the other areas (Relative).
             </em>
           </div>
           <div className="dimensions-reference">
@@ -238,6 +246,7 @@ function Research() {
                   height={240}
                 />
                 <h3>{family}</h3>
+                <p className="family-blurb">{familyBlurbs[i]}</p>
                 <div className="dimension-figures">
                   {dimensions
                     .filter((d) => d.family === i)
@@ -272,17 +281,16 @@ function Research() {
           <div className="reading-note">
             <h3>Reading the map</h3>
             <p>
-              Scores use the original 1–5 framework, with 3 as the neutral
-              midpoint. The map opens on a fixed scale (Absolute): seven
-              equal-width classes between 2 and 4, so pale means close to
-              neutral and the true size of differences is visible. A Relative
-              view splits all areas for the chosen dimension and year into
-              seven equally populated classes and colors them against each
-              other: the pale middle class holds the median
-              area, teal classes fall below it and vermilion classes above it.
+              Scores run from 1 to 5, with 3 as the neutral midpoint, and most
+              areas lie close to 3. The map opens on a fixed scale (Absolute):
+              seven equal-width classes between 2 and 4, so pale means close to
+              neutral. Because most areas are close to 3, many are pale; the
+              Relative view instead compares areas with each other, with seven
+              bands at 0.5, 1 and 2 standard deviations around the average of
+              the areas shown (teal below, vermilion above).
               The legend gives the class boundaries, the selection panel
-              states each area&rsquo;s distance from the theoretical neutral of
-              3, and scores keep their original numerical values. Gray areas have no
+              states each area&rsquo;s distance from 3, and scores keep their
+              original numerical values. Gray areas have no
               data for the selected year, and hatched areas rest on fewer than
               ten venues.
             </p>
@@ -353,7 +361,11 @@ function Research() {
       <footer className="research-footer">
         <span>
           Cultural Scenes Database · 2015–2021 · Boundaries: U.S. Census
-          TIGER/Line ZCTA520
+          TIGER/Line ZCTA520 · Venue data: Google Places, via the UCSD McAuley
+          Lab Google Local Reviews (2021) · Data: CC BY 4.0 · Funding: CNPq ·
+          Interface, artwork and parts of the code were produced with AI tools
+          (Codex, Claude) under the authors’ direction; the README describes
+          how.
         </span>
         <a href="#top">Back to top ↑</a>
       </footer>

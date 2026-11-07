@@ -74,7 +74,16 @@ export function histogram(
 export const ABSOLUTE_RANGE: [number, number] = [2, 4];
 export const absoluteBreaks = (n = CLASS_COUNT) =>
   Array.from({ length: n - 1 }, (_, i) => 2 + (2 * (i + 1)) / n);
-/** Sorted values, quantile classes, and diverging colors for one layer. */
+/** Fixed standard-deviation bands, expressed in the source score units. */
+export const Z_BREAKS = [-2, -1, -0.5, 0.5, 1, 2];
+export function meanAndSd(values: number[]) {
+  const mean = values.length ? values.reduce((sum, v) => sum + v, 0) / values.length : 0;
+  const variance = values.length
+    ? values.reduce((sum, v) => sum + (v - mean) ** 2, 0) / values.length
+    : 0;
+  return { mean, sd: Math.sqrt(variance) };
+}
+/** Absolute classes retain the neutral score scale; relative classes use z-score bands. */
 export function buildClasses(
   values: (number | null | undefined)[],
   d: Dimension,
@@ -84,10 +93,18 @@ export function buildClasses(
     .filter((v): v is number => v != null && Number.isFinite(v))
     .sort((a, b) => a - b);
   if (!sorted.length) return { sorted, classes: undefined };
-  const breaks = absolute ? absoluteBreaks() : quantileBreaks(sorted),
-    _unused = histogram(sorted);
+  const { mean, sd } = meanAndSd(sorted);
+  const bandScale = sd || 1e-6;
+  const breaks = absolute
+    ? absoluteBreaks()
+    : Z_BREAKS.map((z) => mean + z * bandScale);
   return {
     sorted,
-    classes: { breaks, colors: classColors(d) },
+    classes: {
+      breaks,
+      colors: classColors(d),
+      mean,
+      sd,
+    },
   };
 }

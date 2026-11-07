@@ -1,4 +1,11 @@
-import { histogram, classIndex, CLASS_COUNT, ABSOLUTE_RANGE } from "./stats";
+import {
+  histogram,
+  classIndex,
+  CLASS_COUNT,
+  ABSOLUTE_RANGE,
+  meanAndSd,
+  Z_BREAKS,
+} from "./stats";
 interface Props {
   name: string;
   sorted: number[];
@@ -8,13 +15,16 @@ interface Props {
   note?: string;
   scope?: string;
   absolute?: boolean;
+  lowLabel?: string;
+  highLabel?: string;
   onMode?: (absolute: boolean) => void;
 }
 const W = 300,
   H = 46;
-/** Distribution of the national scores, colored by quantile class, above the class key. */
-export default function Legend({ name, sorted, breaks, colors, score, note, scope, absolute = false, onMode }: Props) {
+/** Distribution of scores with the active classification above the class key. */
+export default function Legend({ name, sorted, breaks, colors, score, note, scope, absolute = false, lowLabel, highLabel, onMode }: Props) {
   const { min, max, counts } = histogram(sorted, 36, absolute ? ABSOLUTE_RANGE : undefined),
+    stats = meanAndSd(sorted),
     top = Math.max(1, ...counts),
     bw = W / (counts.length || 1),
     seg = W / CLASS_COUNT,
@@ -29,13 +39,12 @@ export default function Legend({ name, sorted, breaks, colors, score, note, scop
             return (cls + t) * seg;
           })(),
     xOf = (v: number) => ((Math.min(max, Math.max(min, v)) - min) / (max - min || 1)) * W;
-  const fmt = (v: number) => v.toFixed(2),
-    median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : 3;
+  const fmt = (v: number) => v.toFixed(2);
   return (
     <section className="legend" aria-label="Score color legend">
       <div className="legend-heading">
         <strong>{name}</strong>
-        <span>SCENE SCORE · {absolute ? "FIXED 2–4 SCALE" : "7 QUANTILE CLASSES"}</span>
+        <span>SCENE SCORE · {absolute ? "FIXED 2–4 SCALE" : "COMPARED WITH OTHER AREAS"}</span>
       </div>
       {onMode && (
         <div className="legend-mode" role="group" aria-label="Color scale">
@@ -85,20 +94,22 @@ export default function Legend({ name, sorted, breaks, colors, score, note, scop
       </div>
       <div className="legend-ticks" aria-hidden="true">
         {breaks.map((b, i) => (
-          <span key={i} style={{ left: `${((i + 1) * 100) / CLASS_COUNT}%` }}>
-            {fmt(b)}
+          <span key={i} style={{ left: `${(xOf(b) / W) * 100}%` }}>
+            {absolute
+              ? fmt(b)
+              : `${Z_BREAKS[i] > 0 ? "+" : ""}${Z_BREAKS[i].toFixed(1)}σ`}
           </span>
         ))}
       </div>
       <div className="legend-captions">
-        <span>Lower expression</span>
-        <span>{absolute ? "Neutral 3" : `Median ${median.toFixed(2)}`}</span>
-        <span>Higher expression</span>
+        <span>{absolute ? (lowLabel ?? "Lower") : "Lower than other areas"}</span>
+        <span>{absolute ? "Neutral 3" : `Mean ${stats.mean.toFixed(2)}`}</span>
+        <span>{absolute ? (highLabel ?? "Higher") : "Higher than other areas"}</span>
       </div>
       <p className="legend-note">
         {absolute
-          ? "Equal-width classes on the full 2–4 range, centered on the theoretical neutral 3."
-          : `Class boundaries span only ${fmt(breaks[0] ?? 3)}–${fmt(breaks[breaks.length - 1] ?? 3)} on the 1–5 scale.`}
+          ? "Scores run from 1 to 5 and most areas lie close to the neutral 3. Seven equal-width classes from 2 to 4: pale means near neutral."
+          : `Compared with the other areas shown: bands mark 0.5, 1 and 2 standard deviations (SD ${stats.sd.toFixed(2)}) from their average (${stats.mean.toFixed(2)}).`}
         {scope ? ` ${scope}.` : ""}
         {note ? ` ${note}` : ""}
       </p>

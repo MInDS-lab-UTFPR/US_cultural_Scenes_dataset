@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { dimensions, families } from "./dimensions";
+import { dimensions, families, familyBlurbs } from "./dimensions";
 import {
   loadAssets,
   loadSeries,
@@ -17,7 +17,7 @@ import Brand from "./Brand";
 import YearTimeline from "./YearTimeline";
 import Legend from "./Legend";
 import Sparkline from "./Sparkline";
-import { buildClasses, percentileOf, classIndex } from "./stats";
+import { buildClasses, percentileOf, classIndex, meanAndSd } from "./stats";
 import { mapThemeFor, recolor, useNarrow } from "./theme";
 const ordinal = (n: number) => {
   const s = ["th", "st", "nd", "rd"],
@@ -169,6 +169,7 @@ export default function App() {
     [hexData, dimensionIndex, dimension, absolute],
   );
   const { sorted, classes } = zip;
+  const zipStats = useMemo(() => meanAndSd(sorted), [sorted]);
   const showHex = generalized && !!assets?.hexes && !!hex.classes;
   const legendLayer = showHex ? hex : zip;
   const percentile =
@@ -181,7 +182,7 @@ export default function App() {
     >
       <header className="topbar">
         <Brand />
-        <p className="masthead-tag">The cultural character of place.</p>
+        <p className="masthead-tag">Scenes Theory scores for U.S. places, 2015–2021</p>
         <a
           className="about-link"
           href={`${import.meta.env.BASE_URL}about.html`}
@@ -217,15 +218,17 @@ export default function App() {
         </div>
         <div className="rail">
         <aside className="info-card">
-          <div className="eyebrow">A DATABASE OF EVERYDAY PLACES</div>
+          <div className="eyebrow">What venues say about places</div>
           <h1>
             The cultural
             <br />
             character of place.
           </h1>
           <p className="intro">
-            Explore the signals expressed by local amenities across the United
-            States.
+            A cluster of tattoo studios suggests a more transgressive place; a
+            cluster of schools and playgrounds, a more neighborly one. This map
+            scores the venues of about 31,000 U.S. ZIP code areas on the 15
+            dimensions of Scenes Theory. Scores describe venues, not residents.
           </p>
         <nav className="dimension-menu" aria-label="Cultural dimension">
           {families.map((family, i) => (
@@ -236,6 +239,7 @@ export default function App() {
               aria-label={family}
             >
               <div className="family-title">{family}</div>
+              <div className="family-blurb">{familyBlurbs[i]}</div>
               <div className="family-options">
                 {dimensions
                   .filter((d) => d.family === i)
@@ -257,6 +261,9 @@ export default function App() {
           <div className="dimension-description">
             <h2>{dimension.name}</h2>
             <p>{dimension.description}</p>
+            <p className="dimension-ends">
+              Lower: {dimension.lowLabel} · Higher: {dimension.highLabel}
+            </p>
           </div>
         </aside>
         <Legend
@@ -265,6 +272,8 @@ export default function App() {
           breaks={legendLayer.classes?.breaks ?? []}
           colors={legendLayer.classes?.colors ?? []}
           absolute={absolute}
+          lowLabel={dimension.lowLabel}
+          highLabel={dimension.highLabel}
           onMode={setAbsolute}
           scope={
             showHex
@@ -278,6 +287,11 @@ export default function App() {
               : undefined
           }
         />
+        <p className="ai-note">
+          Interface, artwork and parts of the code were produced with AI tools
+          under the authors’ direction; see the README. Venue data: Google
+          Places, via the UCSD McAuley Lab Google Local Reviews (2021).
+        </p>
         {!selected && (
           <section className="rail-guide" aria-label="What you can do">
             <h2>What you can do</h2>
@@ -299,6 +313,11 @@ export default function App() {
               <li>
                 <b>Switch Absolute / Relative</b> to compare against the
                 neutral score of 3 or against the other areas.
+              </li>
+              <li>
+                <b>Read changes over time with care.</b> A venue counts as
+                active from its first to its last review, and 2021 ends in
+                September.
               </li>
             </ul>
           </section>
@@ -351,6 +370,12 @@ export default function App() {
                     <>
                       <dt>National rank</dt>
                       <dd>{ordinal(Math.round(percentile))} percentile</dd>
+                    </>
+                  )}
+                  {!absolute && zipStats.sd > 0 && (
+                    <>
+                      <dt>Relative z-score</dt>
+                      <dd>{((score - zipStats.mean) / zipStats.sd).toFixed(2)} σ</dd>
                     </>
                   )}
                   <dt>Venues</dt>
