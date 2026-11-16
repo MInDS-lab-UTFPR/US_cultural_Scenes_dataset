@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { timeline as t } from "./copy";
 interface Props {
   years: number[];
   year: number;
@@ -60,11 +61,11 @@ export default function YearTimeline({
     return () => clearTimeout(timer);
   }, [playing, busy, index, years, onChange, onPrefetch]);
   return (
-    <aside ref={host} className="years timeline" aria-label="Reference year">
-      <span className="year-label">YEAR</span>
+    <aside ref={host} className="years timeline" aria-label={t.ariaLabel}>
+      <span className="year-label">{t.yearLabel}</span>
       <button
         className="timeline-play"
-        aria-label={playing ? "Pause year playback" : "Play years in sequence"}
+        aria-label={playing ? t.pause : t.play}
         aria-pressed={playing}
         onClick={() => {
           if (!playing && index >= years.length - 1) onChange(years[0]);
@@ -75,7 +76,7 @@ export default function YearTimeline({
       </button>
       <button
         className="timeline-arrow timeline-prev"
-        aria-label="Previous year"
+        aria-label={t.previous}
         disabled={index <= 0}
         onClick={() => {
           setPlaying(false);
@@ -97,7 +98,7 @@ export default function YearTimeline({
           max={years.length - 1}
           step={1}
           value={index}
-          aria-label="Year timeline"
+          aria-label={t.rulerLabel}
           aria-valuetext={String(year)}
           onChange={(e) => choose(years[Number(e.target.value)])}
           onKeyDown={(e) => {
@@ -126,7 +127,7 @@ export default function YearTimeline({
       </div>
       <button
         className="timeline-arrow timeline-next"
-        aria-label="Next year"
+        aria-label={t.next}
         disabled={index >= years.length - 1}
         onClick={() => {
           setPlaying(false);
@@ -135,7 +136,7 @@ export default function YearTimeline({
       >
         ›
       </button>
-      <span className="timeline-hint">Drag or scroll</span>
+      <span className="timeline-hint">{t.hint}</span>
     </aside>
   );
 }

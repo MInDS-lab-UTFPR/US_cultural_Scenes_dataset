@@ -6,6 +6,7 @@ import maplibregl, {
 } from "maplibre-gl";
 import type { Assets, YearData } from "./data";
 import type { Dimension } from "./dimensions";
+import { tooltip as tip } from "./copy";
 interface Props {
   region: "main" | "alaska" | "hawaii";
   assets: Assets;
@@ -150,7 +151,7 @@ export default function MapView(p: Props) {
       });
     } catch (error) {
       latest.current.onError(
-        "Map rendering requires WebGL. Enable hardware acceleration or try another browser.",
+        tip.webglRequired,
       );
       return;
     }
@@ -168,7 +169,7 @@ export default function MapView(p: Props) {
     m.addControl(
       new maplibregl.AttributionControl({
         compact: true,
-        customAttribution: "U.S. Census Bureau · Natural Earth",
+        customAttribution: tip.attribution,
       }),
       "bottom-right",
     );
@@ -448,10 +449,10 @@ export default function MapView(p: Props) {
         const el = document.createElement("div");
         el.className = "tooltip";
         const title = document.createElement("strong");
-        title.textContent = `ZIP code area ${id} · ${v.year}`;
+        title.textContent = tip.title(id, v.year);
         el.append(title);
         const body = document.createElement("div");
-        if (score == null) body.textContent = "No data";
+        if (score == null) body.textContent = tip.noData;
         else {
           const big = document.createElement("span");
           big.className = "tooltip-score";
@@ -461,7 +462,7 @@ export default function MapView(p: Props) {
           name.textContent = v.dimension.name;
           const meta = document.createElement("div");
           meta.className = "tooltip-meta";
-          meta.textContent = `${score >= 3 ? "+" : ""}${(score - 3).toFixed(2)} from neutral · ${record.n_venues.toLocaleString()} venues${record.n_venues < 10 ? " · Small sample" : ""}`;
+          meta.textContent = tip.meta(`${score >= 3 ? "+" : ""}${(score - 3).toFixed(2)}`, record.n_venues.toLocaleString(), record.n_venues < 10);
           body.append(big, name, meta);
         }
         el.append(body);
@@ -650,22 +651,22 @@ export default function MapView(p: Props) {
         ref={host}
         data-ready={ready}
         className="map-canvas"
-        aria-label={`${p.region === "main" ? "Contiguous United States" : p.region} cultural scenes map`}
+        aria-label={tip.mapLabel(p.region === "main" ? tip.contiguous : p.region)}
       />
       {p.region === "main" && basemapUnavailable && (
         <div className="basemap-notice" role="status">
-          Basemap unavailable. Scene data is still available.
+          {tip.basemapUnavailable}
         </div>
       )}
       {p.region !== "main" && (
         <span className="inset-name">
-          {p.region === "alaska" ? "Alaska" : "Hawaii"}
+          {p.region === "alaska" ? tip.alaska : tip.hawaii}
         </span>
       )}
       {p.region === "main" && (
         <button
           className="reset-map"
-          aria-label="Reset national view"
+          aria-label={tip.resetView}
           onClick={() => host.current?.dispatchEvent(new Event("reset-map"))}
         >
           ⌂

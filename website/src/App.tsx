@@ -14,6 +14,7 @@ import {
 } from "./data";
 import MapView from "./MapView";
 import Brand from "./Brand";
+import { app as t } from "./copy";
 import YearTimeline from "./YearTimeline";
 import Legend from "./Legend";
 import Sparkline from "./Sparkline";
@@ -182,15 +183,15 @@ export default function App() {
     >
       <header className="topbar">
         <Brand />
-        <p className="masthead-tag">Scenes Theory scores for U.S. places, 2015–2021</p>
+        <p className="masthead-tag">{t.mastheadTag}</p>
         <a
           className="about-link"
           href={`${import.meta.env.BASE_URL}about.html`}
           target="_blank"
           rel="noopener noreferrer"
         >
-          About the research <span aria-hidden="true">↗</span>
-          <span className="sr-only"> (opens in a new tab)</span>
+          {t.aboutLink} <span aria-hidden="true">↗</span>
+          <span className="sr-only">{t.aboutLinkSr}</span>
         </a>
       </header>
       <main>
@@ -218,19 +219,14 @@ export default function App() {
         </div>
         <div className="rail">
         <aside className="info-card">
-          <div className="eyebrow">What venues say about places</div>
+          <div className="eyebrow">{t.eyebrow}</div>
           <h1>
-            The cultural
+            {t.headlineLines[0]}
             <br />
-            character of place.
+            {t.headlineLines[1]}
           </h1>
-          <p className="intro">
-            A cluster of tattoo studios suggests a more transgressive place; a
-            cluster of schools and playgrounds, a more neighborly one. This map
-            scores the venues of about 31,000 U.S. ZIP code areas on the 15
-            dimensions of Scenes Theory. Scores describe venues, not residents.
-          </p>
-        <nav className="dimension-menu" aria-label="Cultural dimension">
+          <p className="intro">{t.intro}</p>
+        <nav className="dimension-menu" aria-label={t.dimensionMenuLabel}>
           {families.map((family, i) => (
             <div
               className="family"
@@ -239,7 +235,7 @@ export default function App() {
               aria-label={family}
             >
               <div className="family-title">{family}</div>
-              <div className="family-blurb">{familyBlurbs[i]}</div>
+              {/* <div className="family-blurb">{familyBlurbs[i]}</div> */}
               <div className="family-options">
                 {dimensions
                   .filter((d) => d.family === i)
@@ -261,8 +257,10 @@ export default function App() {
           <div className="dimension-description">
             <h2>{dimension.name}</h2>
             <p>{dimension.description}</p>
+            {dimension.note && <p className="dimension-ends">{dimension.note}</p>}
+            <p className="dimension-ends">{t.descriptionSource}</p>
             <p className="dimension-ends">
-              Lower: {dimension.lowLabel} · Higher: {dimension.highLabel}
+              {t.lowerPrefix} {dimension.lowLabel} · {t.higherPrefix} {dimension.highLabel}
             </p>
           </div>
         </aside>
@@ -276,49 +274,26 @@ export default function App() {
           highLabel={dimension.highLabel}
           onMode={setAbsolute}
           scope={
-            showHex
-              ? "Hexagons of about 1,800 km²; zoom in for ZIP areas"
-              : "ZIP code areas"
+            showHex ? t.scopeHexagons : t.scopeZip
           }
           score={loading || score == null ? null : score}
           note={
             meanSeries
-              ? `National mean ${meanSeries[meanSeries.length - 1].toFixed(2)} in ${summary!.years[summary!.years.length - 1]}, ${meanSeries[0].toFixed(2)} in ${summary!.years[0]}.`
+              ? t.nationalMean(meanSeries[meanSeries.length - 1], summary!.years[summary!.years.length - 1], meanSeries[0], summary!.years[0])
               : undefined
           }
         />
-        <p className="ai-note">
-          Interface, artwork and parts of the code were produced with AI tools
-          under the authors’ direction; see the README. Venue data: Google
-          Places, via the UCSD McAuley Lab Google Local Reviews (2021).
-        </p>
+        <p className="ai-note">{t.aiNote}</p>
         {!selected && (
-          <section className="rail-guide" aria-label="What you can do">
-            <h2>What you can do</h2>
+          <section className="rail-guide" aria-label={t.guide.title}>
+            <h2>{t.guide.title}</h2>
             <ul>
-              <li>
-                <b>Pick a dimension</b> above to recolor the map.
-              </li>
-              <li>
-                <b>Click any area</b> for its score, national rank and trend
-                since 2015.
-              </li>
-              <li>
-                <b>Scroll or zoom</b> to move from regional hexagons to ZIP
-                code areas.
-              </li>
-              <li>
-                <b>Scrub or play the years</b> along the ruler below the map.
-              </li>
-              <li>
-                <b>Switch Absolute / Relative</b> to compare against the
-                neutral score of 3 or against the other areas.
-              </li>
-              <li>
-                <b>Read changes over time with care.</b> A venue counts as
-                active from its first to its last review, and 2021 ends in
-                September.
-              </li>
+              {t.guide.items.map((item) => (
+                <li key={item.bold}>
+                  <b>{item.bold}</b>
+                  {item.text}
+                </li>
+              ))}
             </ul>
           </section>
         )}
@@ -332,16 +307,16 @@ export default function App() {
           />
         )}
         {selected && (
-          <section className="selection-card" aria-label="Selected area">
+          <section className="selection-card" aria-label={t.selection.ariaLabel}>
             <button
               className="close"
-              aria-label="Close selected area"
+              aria-label={t.selection.close}
               onClick={() => setSelected(null)}
             >
               ×
             </button>
-            <div className="eyebrow">SELECTED AREA · {year}</div>
-            <h2>ZIP {selected}</h2>
+            <div className="eyebrow">{t.selection.eyebrow(year)}</div>
+            <h2>{t.selection.title(selected)}</h2>
             <div className="selected-score">
               <span>
                 {!loading && score != null && classes && (
@@ -355,32 +330,32 @@ export default function App() {
                 {dimension.name}
               </span>
               <strong>
-                {loading ? "…" : score == null ? "No data" : score.toFixed(2)}
+                {loading ? "…" : score == null ? t.selection.noData : score.toFixed(2)}
               </strong>
             </div>
             {!loading && score != null && (
               <>
                 <dl className="selected-facts">
-                  <dt>Difference from neutral</dt>
+                  <dt>{t.selection.differenceFromNeutral}</dt>
                   <dd>
                     {score >= 3 ? "+" : ""}
                     {(score - 3).toFixed(2)}
                   </dd>
                   {percentile != null && (
                     <>
-                      <dt>National rank</dt>
-                      <dd>{ordinal(Math.round(percentile))} percentile</dd>
+                      <dt>{t.selection.nationalRank}</dt>
+                      <dd>{t.selection.percentile(ordinal(Math.round(percentile)))}</dd>
                     </>
                   )}
                   {!absolute && zipStats.sd > 0 && (
                     <>
-                      <dt>Relative z-score</dt>
+                      <dt>{t.selection.relativeZ}</dt>
                       <dd>{((score - zipStats.mean) / zipStats.sd).toFixed(2)} σ</dd>
                     </>
                   )}
-                  <dt>Venues</dt>
+                  <dt>{t.selection.venues}</dt>
                   <dd>{row!.n_venues.toLocaleString()}</dd>
-                  <dt>Amenity categories</dt>
+                  <dt>{t.selection.categories}</dt>
                   <dd>{row!.n_categories.toLocaleString()}</dd>
                 </dl>
                 {series && selected && series.values[selected] && (
@@ -393,8 +368,7 @@ export default function App() {
                 )}
                 {row!.n_venues < 10 && (
                   <p className="small-sample">
-                    Small sample: fewer than 10 venues. This flag is
-                    informational, not a validated reliability cutoff.
+                    {t.selection.smallSample}
                   </p>
                 )}
               </>
@@ -412,23 +386,23 @@ export default function App() {
           }}
         />
         <div className="map-caption">
-          <b>United States</b>
+          <b>{t.caption.place}</b>
           <span>
-            {showHex ? "HEXAGON OVERVIEW" : "ZIP CODE AREAS"} ·{" "}
+            {showHex ? t.caption.hexagons : t.caption.zip} ·{" "}
             <em>{year}</em> ·{" "}
             {loading
-              ? "LOADING…"
-              : `${Object.keys(data).length.toLocaleString()} ZIP AREAS`}
+              ? t.caption.loading
+              : t.caption.areas(Object.keys(data).length.toLocaleString())}
           </span>
         </div>
         <div className="status" role="status" aria-live="polite">
           {loading && !error && (
-            <span>Loading {assets ? year : "the database"}…</span>
+            <span>{t.status.loading(assets ? String(year) : t.status.theDatabase)}</span>
           )}
         </div>
         {error && (
           <div className="error-panel" role="alert">
-            <strong>Unable to load the database</strong>
+            <strong>{t.error.title}</strong>
             <p>{error}</p>
             <button
               onClick={() => {
@@ -437,7 +411,7 @@ export default function App() {
                 setRetry((n) => n + 1);
               }}
             >
-              Retry
+              {t.error.retry}
             </button>
           </div>
         )}

@@ -6,6 +6,7 @@ import {
   meanAndSd,
   Z_BREAKS,
 } from "./stats";
+import { legend as t } from "./copy";
 interface Props {
   name: string;
   sorted: number[];
@@ -41,18 +42,18 @@ export default function Legend({ name, sorted, breaks, colors, score, note, scop
     xOf = (v: number) => ((Math.min(max, Math.max(min, v)) - min) / (max - min || 1)) * W;
   const fmt = (v: number) => v.toFixed(2);
   return (
-    <section className="legend" aria-label="Score color legend">
+    <section className="legend" aria-label={t.ariaLabel}>
       <div className="legend-heading">
         <strong>{name}</strong>
-        <span>SCENE SCORE · {absolute ? "FIXED 2–4 SCALE" : "COMPARED WITH OTHER AREAS"}</span>
+        <span>{t.heading} · {absolute ? t.headingAbsolute : t.headingRelative}</span>
       </div>
       {onMode && (
-        <div className="legend-mode" role="group" aria-label="Color scale">
+        <div className="legend-mode" role="group" aria-label={t.modeLabel}>
           <button aria-pressed={!absolute} onClick={() => onMode(false)}>
-            Relative
+            {t.relative}
           </button>
           <button aria-pressed={absolute} onClick={() => onMode(true)}>
-            Absolute
+            {t.absolute}
           </button>
         </div>
       )}
@@ -60,7 +61,7 @@ export default function Legend({ name, sorted, breaks, colors, score, note, scop
         className="legend-hist"
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`Distribution of ${name} scores across U.S. areas, from ${fmt(min)} to ${fmt(max)}`}
+        aria-label={t.histogramLabel(name, fmt(min), fmt(max))}
       >
         {counts.map((c, i) => (
           <rect
@@ -102,19 +103,19 @@ export default function Legend({ name, sorted, breaks, colors, score, note, scop
         ))}
       </div>
       <div className="legend-captions">
-        <span>{absolute ? (lowLabel ?? "Lower") : "Lower than other areas"}</span>
-        <span>{absolute ? "Neutral 3" : `Mean ${stats.mean.toFixed(2)}`}</span>
-        <span>{absolute ? (highLabel ?? "Higher") : "Higher than other areas"}</span>
+        <span>{absolute ? (lowLabel ?? t.lowerDefault) : t.lowerRelative}</span>
+        <span>{absolute ? t.neutral : t.mean(stats.mean.toFixed(2))}</span>
+        <span>{absolute ? (highLabel ?? t.higherDefault) : t.higherRelative}</span>
       </div>
       <p className="legend-note">
         {absolute
-          ? "Scores run from 1 to 5 and most areas lie close to the neutral 3. Seven equal-width classes from 2 to 4: pale means near neutral."
-          : `Compared with the other areas shown: bands mark 0.5, 1 and 2 standard deviations (SD ${stats.sd.toFixed(2)}) from their average (${stats.mean.toFixed(2)}).`}
+          ? t.noteAbsolute
+          : t.noteRelative(stats.sd.toFixed(2), stats.mean.toFixed(2))}
         {scope ? ` ${scope}.` : ""}
         {note ? ` ${note}` : ""}
       </p>
       <p>
-        <i /> No data <i className="hatched" /> Fewer than 10 venues
+        <i /> {t.noData} <i className="hatched" /> {t.fewVenues}
       </p>
     </section>
   );

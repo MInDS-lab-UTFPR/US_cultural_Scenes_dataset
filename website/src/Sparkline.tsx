@@ -1,3 +1,4 @@
+import { sparkline as t } from "./copy";
 interface Props {
   years: number[];
   values: (number | null)[];
@@ -29,7 +30,7 @@ export default function Sparkline({ years, values, year, mean }: Props) {
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`Score by year: ${years.map((yr, k) => `${yr} ${values[k] == null ? "no data" : values[k]!.toFixed(2)}`).join(", ")}`}
+        aria-label={t.ariaLabel(years.map((yr, k) => `${yr} ${values[k] == null ? t.noData : values[k]!.toFixed(2)}`).join(", "))}
       >
         <line x1="0" x2={W} y1={y(3)} y2={y(3)} className="spark-neutral" />
         {mean && <polyline points={line(mean)} className="spark-mean" />}
@@ -41,7 +42,7 @@ export default function Sparkline({ years, values, year, mean }: Props) {
           {years[firstIdx]} · {values[firstIdx]?.toFixed(2) ?? "—"}
         </span>
         <span className="spark-key">
-          <i className="solid" /> area <i className="dashed" /> national mean
+          <i className="solid" /> {t.area} <i className="dashed" /> {t.nationalMean}
         </span>
         <span>
           {years[lastIdx]} · {values[lastIdx]?.toFixed(2) ?? "—"}
