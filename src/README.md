@@ -16,11 +16,12 @@ venues + reviews ──01 geography──► 02 categories ──03 scene vector
 ## Quick run on the toy sample
 
 ```bash
-conda env create -f ../environment.yml && conda activate cultural-scenes-atlas
-./run_toy.sh      # steps 00-10; outputs in data/processed/toy/ and results/
+# from the repository root
+conda env create -f environment.yml && conda activate cultural-scenes-atlas
+cd src && ./run_toy.sh      # steps 00-10; outputs in data/processed/toy/ and results/
 ```
 
-Steps 11-14 are not part of `run_toy.sh`; they have their own environment (see [Steps 11-14](#steps-11-14-sensitivity-to-the-embedding-model)).
+Steps 11-14 are not part of `run_toy.sh`; see [Steps 11-14](#steps-11-14-sensitivity-to-the-embedding-model). One environment covers every step and the notebooks.
 
 ## Steps
 
@@ -71,7 +72,7 @@ H3 aggregation uses the DuckDB `h3` community extension, installed on first use.
 
 These steps ask how much the released scores would change if a different sentence-embedding model had been used to match Google Places categories to Yelp categories (the released mapping uses `all-MiniLM-L6-v2`).
 
-- **Environment.** Step 11 needs `sentence-transformers`: use `../environment-validation.yml` or `pip install -r ../requirements-validation.txt`. Steps 12-14 only need the base environment.
+- **Environment.** The same environment as the rest of the project (`environment.yml`, which installs `requirements.txt`). It includes `sentence-transformers` and `torch`, which only step 11 needs.
 - **Yelp side.** Step 11 needs the Yelp categories with their Scenes scores. Point `CULTURAL_SCENES_YELP` at the file (default `data/external/yelp/yelp_categories_scenes.csv`; see `data/external/yelp/README.md`).
 - **GPU.** Step 11 runs on one GPU, set in `config.py` (`CUDA_DEVICE`) or with `CULTURAL_SCENES_CUDA_DEVICE` (a GPU UUID, or an empty value for the CPU). Models are downloaded from Hugging Face on first use.
 - **Gates.** For the real source, steps 12 and 14 first check that the re-run of the original model reproduces the released category mapping and the released area tables, and stop with an error if it does not (`--allow-baseline-mismatch` overrides this).

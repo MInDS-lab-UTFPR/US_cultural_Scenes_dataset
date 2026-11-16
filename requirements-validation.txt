@@ -1,5 +1,0 @@
-# Optional environment for the cross-model mapping robustness analysis (steps 11-13).
-# The main pipeline (requirements.txt) does not need these.
--r requirements.txt
-sentence-transformers>=3.0
-torch

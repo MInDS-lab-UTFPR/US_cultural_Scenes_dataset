@@ -19,7 +19,7 @@ The two notebooks numbered `06` are different analyses; the second one continues
 
 ## Running them
 
-1. Use the environment in [`../environment.yml`](../environment.yml) (`conda env create -f environment.yml`). Notebooks 05, 06 (model sensitivity) and 07 use the same environment as steps 11-14.
+1. Use the project environment: from the repository root, `conda env create -f environment.yml` (or `pip install -r requirements.txt`). It is the same for the pipeline, the notebooks and steps 11-14.
 2. Run the pipeline steps listed above for the source you choose; see [`../src/README.md`](../src/README.md).
 3. Start Jupyter from the repository root or from `notebooks/`; the notebooks find the project root themselves.
 4. Maps in notebooks 02 and 06 (word clouds) draw a basemap and need internet access. Notebook 02 reads a map-tile key from a `.env` file at the repository root (see its first cells). The word-cloud maps still render without the basemap when it cannot be loaded.

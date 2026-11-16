@@ -1,20 +1,28 @@
-# Core pipeline
+# Python packages for the whole project: the pipeline (steps 00-14), the notebooks and
+# the embedding-model analyses. environment.yml installs exactly this file.
+# Also needed at run time, installed by DuckDB on first use: the `h3` and `spatial` extensions.
+
+# Pipeline
 duckdb==1.5.5
-pandas>=2.0.0
-pyarrow>=14.0.0
-numpy>=1.24.0
-tqdm>=4.66.0
+pandas>=2.0
+pyarrow>=14.0
+numpy>=1.24
+tqdm>=4.66
 
-# Category-to-scene mapping extension (only needed if new, unmapped
-# categories appear and must be transferred via SBERT — see 03_map_scenes.py)
-sentence-transformers>=3.0.0
+# Geography and maps (steps 01, notebooks 01, 02 and 06-07)
+geopandas>=1.0
+shapely>=2.0
+pyproj>=3.4
+h3>=4.0
+contextily>=1.6
 
-# Notebooks / validation figures
-matplotlib>=3.7.0
-seaborn>=0.12.0
-jupyter>=1.0.0
-geopandas>=0.14.0
-h3>=3.7.0,<5
-pyproj>=3.4.0
-contextily>=1.6.0
-wordcloud>=1.9.0
+# Figures and notebooks
+matplotlib>=3.7
+seaborn>=0.12
+wordcloud>=1.9
+pillow>=10.0
+jupyter>=1.0
+
+# Category-to-scene matching with sentence embeddings (steps 03 for new categories, 11)
+sentence-transformers>=3.0
+torch>=2.0
