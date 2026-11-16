@@ -101,7 +101,7 @@ df = df[(df.year == 2021) & (df.n_venues >= 50)]
 print(df.nlargest(5, "Neighborliness")[["geo_id", "Neighborliness", "n_venues"]])
 ```
 
-Filter on `n_venues`. A score is an average over the venues of an area, so one with only a few venues can be swung by a single venue. The median ZCTA-year rests on 26 venues, and the `>= 50` filter above keeps about 40% of ZCTA-years. How sampling error falls with venue count is tabulated in [`docs/RELIABILITY.md`](docs/RELIABILITY.md). The release sets no cutoff; report the one you use.
+Filter on `n_venues`. A score is an average over the venues of an area, so one with only a few venues can be swung by a single venue. The median ZCTA-year rests on 26 venues, and the `>= 50` filter above keeps about 40% of ZCTA-years. The release sets no cutoff; report the one you use.
 
 ## Method
 
