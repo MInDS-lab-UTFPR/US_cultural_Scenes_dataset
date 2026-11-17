@@ -16,7 +16,7 @@ export const site = {
   nameRest: "Cultural Scenes Database",
   homeLabel: "Cultural Scenes Database home",
   logoAlt: "U.S. Cultural Scenes logo",
-  repoUrl: "https://github.com/MInDS-lab-UTFPR/US_cultural_Scenes_atlas",
+  repoUrl: "https://github.com/MInDS-lab-UTFPR/US_cultural_Scenes_dataset",
   contactEmail: "gustavohenriquesantos@alunos.utfpr.edu.br",
 };
 
