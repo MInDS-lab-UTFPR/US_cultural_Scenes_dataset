@@ -26,7 +26,7 @@ Researchers on the Scenes project coded venue categories (for example "Coffee sh
 
 ## Status
 
-The repository contains the processing code, a synthetic toy dataset (`data/processed/toy/`) and the validation summaries in `results/`. The toy files use the release filenames, schema and column order, so the code and Quickstart run end to end on them. The files listed under [Data](#data) are the full release; they are not in this repository and are being prepared for deposit in a versioned data repository. Its DOI and download links will be added here and to `CITATION.cff`.
+The repository contains the processing code, a synthetic toy dataset (`data/processed/toy/`) and the validation summaries in `results/`. The toy files use the release filenames, schema and column order, so the code and Quickstart run end to end on them. The files listed under [Data](#data) are the full release; they are not in this repository but are deposited on Zenodo as the record *U.S. Cultural Scenes database* (version 1.0.0). The record is still a draft that has not been published, so it has no public link yet; its DOI and download link will be added here and to `CITATION.cff` when it is.
 
 ## Data
 
@@ -169,7 +169,7 @@ The category mapping follows:
 
 An earlier use of the same venue data is Gubert et al., "Culture Fingerprint: Identification of Culturally Similar Urban Areas Using Google Places Data", ASONAM 2024 (LNCS 15212, doi:10.1007/978-3-031-78538-2_25).
 
-Cite the exact dataset version once a DOI is assigned.
+Cite the Zenodo record and its exact version (currently 1.0.0) once the DOI is public.
 
 ## Reproduce
 

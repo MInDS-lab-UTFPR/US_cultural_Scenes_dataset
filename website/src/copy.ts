@@ -47,7 +47,7 @@ export const dimensionText: Record<
   },
   Neighborliness: {
     description:
-      "Warm, caring members of a community joined with friends and fellows in camaraderie—this is the ideal of neighborliness. Neighborly scenes highlight closeness, personal networks, and the intimacy of face-to-face relations.",
+      "Neighborly scenes highlight closeness, personal networks, and the intimacy of face-to-face relations.",
     low: "More socially distant",
     high: "More neighborly",
   },
@@ -293,8 +293,8 @@ export const about = {
       {
         art: "card-geographic",
         kicker: "NATIONWIDE",
-        title: "What defines a neighboorhood?",
-        text: "What is the limit of a neighboorhood? To address this problem, we release the U.S. Cultural Scenes in 5 different spatial resolutions. Traditional Census Tracts and Zip Codes, and Uber's H3 hierachirgral hexagon spatial grid system in 3 different spatial resolutions (avg. cell areas of 36.13 km², 5.16 km², and 0.737 km², respectively). Our paper dives deep into the consequences of these different area units." 
+        title: "Where does a neighborhood begin and end?",
+        text: "Where we draw neighborhood boundaries can shape how we understand local culture. To account for this, we provide the U.S. Cultural Scenes Database in five spatial representations: Census Tracts, ZIP Code areas, and three resolutions of the H3 hierarchical hexagonal grid (average cell areas of 36.13 km², 5.16 km², and 0.737 km²). Our paper explores how different spatial units influence the analysis of cultural scenes." 
         // "H3 hexagons (a grid that does not depend on administrative boundaries) at three sizes; Census ZIP Code Tabulation Areas; and Census tracts. This explorer displays the ZCTA product, with 32,083 distinct areas across all years (31,034 in 2021).",
       },
       {
@@ -317,8 +317,8 @@ export const about = {
     kicker: "From venues to scenes",
     title: "How the scores are made",
     paragraphs: [
-      "A team of experts manually coded Yelp venue categories according to the 15 Scenes dimensions. As Google Places names its categories differently, we developed a semantic mapping approach so the Google Places categories could inherit the 15 scores from the Yelp category closest in meaning. A venue's profile is the average over its categories, as it can have more than one, and a area's score in a year is the average over its active venues.",
-      "To identify active venues, we use 658.6 million reviews. A venue counts as active from the year of its first review to the year of its last one."
+      "A team of experts originally assigned scores to NAICS and Yellow Pages venue categories across the 15 Scenes dimensions. These scores were then transferred to Yelp categories through semantic matching. Using a similar approach, we mapped Google Places categories to their closest Yelp equivalents. Each venue's cultural profile is the average of its category scores, while an area's annual score is the average across its active venues.",
+      "To identify active venues, we use 658.6 million reviews. A venue is considered active from the year of its first review through the year of its last review."
       // "Earlier Scenes work coded venue categories by hand and carried those codes to Yelp’s categories. Google Places names its categories differently, so each Google category takes the 15 scores of the Yelp category whose description is closest in meaning. A venue’s profile is the average over its categories, and an area’s score in a year is the average over its active venues.",
       // "Review dates are the only evidence of when a venue operated, so a venue counts as active from the year of its first review to the year of its last (about 658.6 million reviews, through September 2021). Scores average venues, not reviews.",
     ],
@@ -328,7 +328,7 @@ export const about = {
         art: "pipe-yelp",
         figure: "Yelp",
         word: true,
-        title: "Hand-coded Yelp categories",
+        title: "Scores mapped from NAICS and Yellow Pages",
         text: "Yelp categories original scores on the 15 dimensions.",
       },
       {
