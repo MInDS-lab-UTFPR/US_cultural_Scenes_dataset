@@ -44,3 +44,6 @@ overleaf/
 
 # Pages upload bundle
 website/*.zip
+
+.hidden/
+website/scripts/_svg/

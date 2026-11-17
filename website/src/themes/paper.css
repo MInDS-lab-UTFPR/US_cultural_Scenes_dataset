@@ -3300,3 +3300,39 @@
   line-height: 1.45;
   color: #525252;
 }
+
+/* ——— Dimensions: one horizontally scrollable row per family, and the source footnote ——— */
+:root[data-theme="paper"] {
+  .dimensions-reference {
+    display: block;
+  }
+  .dimension-figures {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    padding-bottom: 14px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-2) transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+  .dimension-figures figure {
+    flex: 0 0 min(440px, 82vw);
+    scroll-snap-align: start;
+  }
+  .dimension-figures figure:nth-child(n + 4) {
+    grid-column: auto;
+  }
+  .research-section > p.footnote {
+    margin: 18px 0 0;
+    max-width: none;
+    font: italic 500 13px/1.4 var(--font-body);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  @media (max-width: 560px) {
+    .research-section > p.footnote {
+      white-space: normal;
+    }
+  }
+}

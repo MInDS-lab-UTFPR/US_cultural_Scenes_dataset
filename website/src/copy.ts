@@ -136,7 +136,7 @@ export const dimensionText: Record<
 /** The map page (App.tsx). */
 export const app = {
   mastheadTag: "Scenes Theory scores for U.S. places, 2015–2021",
-  aboutLink: "About the research",
+  aboutLink: "Click here to know more",
   aboutLinkSr: " (opens in a new tab)",
   eyebrow: "What venues say about places",
   headlineLines: ["The cultural", "character of place."],
@@ -147,7 +147,7 @@ export const app = {
   lowerPrefix: "Lower:",
   higherPrefix: "Higher:",
   aiNote:
-    "Interface, artwork and parts of the code were produced with AI tools under the authors’ direction; see the README. Venue data: Google Places, via the UCSD McAuley Lab Google Local Reviews (2021).",
+    "Interface, artwork and parts of the code were produced with AI tools under the authors’ direction; Venue data via the UCSD McAuley Lab Google Local Reviews (2021).",
   scopeHexagons: "Hexagons of about 1,800 km²; zoom in for ZIP areas",
   scopeZip: "ZIP code areas",
   /** Note under the legend: the national mean of the chosen dimension. */
@@ -162,11 +162,11 @@ export const app = {
       { bold: "Scrub or play the years", text: " along the ruler below the map." },
       {
         bold: "Switch Absolute / Relative",
-        text: " to compare against the neutral score of 3 or against the other areas.",
+        text: " to compare against the neutral score of 3 or against the other areas with the Z-Score.",
       },
       {
         bold: "Read changes over time with care.",
-        text: " A venue counts as active from its first to its last review, and 2021 ends in September.",
+        text: " A venue counts as active from its first to its last review year.",
       },
     ],
   },
@@ -183,7 +183,7 @@ export const app = {
     venues: "Venues",
     categories: "Amenity categories",
     smallSample:
-      "Small sample: fewer than 10 venues. This flag is informational, not a validated reliability cutoff.",
+      "Small sample: fewer than 10 venues.",
   },
   caption: {
     place: "United States",
@@ -277,47 +277,50 @@ export const about = {
   hero: {
     eyebrow: "ABOUT THE RESEARCH · UNITED STATES, 2015–2021",
     lead:
-      "A national map of what local venues, from tattoo studios to churches, say about the cultural character of a place, scored on the 15 dimensions of Scenes Theory, 2015–2021.",
-  },
-  figure1: {
-    alt: "Map of Neighborliness scores on hexagons covering the United States, 2021",
-    caption:
-      "Fig. 1 · Neighborliness, 2021, on the atlas’s overview grid (H3 resolution-4 hexagons, about 1,800 km²)",
+      "A national map of the cultural character of neighboorhods, based on local venues, scored on the 15 dimensions of Scenes Theory. 2015-2021."
+      // "A national map of what local venues, from tattoo studios to churches, say about the cultural character of a place, scored on the 15 dimensions of Scenes Theory, 2015–2021.",
   },
   dataset: {
     kicker: "About the dataset",
     title: "What venues say about a place",
     paragraphs: [
-      "Scenes Theory holds that culture is a system of symbols and meanings expressed in everyday activities and organizations. A cluster of tattoo parlors and piercing studios suggests a more transgressive place; a cluster of elementary schools, community centers and playgrounds suggests a more neighborly and local one. Demographic and economic statistics describe other important aspects of a place; this database adds the cultural meanings that its venues express.",
-      "The theory describes a place on fifteen dimensions, in three families: theatricality, authenticity and legitimacy. Each area gets a score on every dimension rather than a single cultural type. The scores describe the venues of an area, not the people who live there. The database covers the fifty U.S. states and the District of Columbia, with annual scores from 2015 through 2021, drawn from about 5 million venues listed on Google Maps.",
+      "What tattoo parlors and piercing studios say about the neighborhood you live? What about elementary schools, community centers and playgrounds? Different venues can be combined in different ways to produce unique cultural profiles. Scenes Theory is a sociologic-grounded approach to help us understand these different profiles, what describes then, how they relate and evolve.",
+      "The theory describes different POI categories using 15 dimensions. For example, piercing studio are more transgressive (i.e. breaks conventional styles), while community centers are more neighborly. These dimesions, scored, from 1 to 5, for each POI category by a team of experts, is averaged using all the POIs in a certain place, building up the cultural profile. To better organize the 15 dimensions, explained in more detail below, they are grouped in 3 families: theatricality, authenticity and legitimacy.",
+      // "Scenes Theory holds that culture is a system of symbols and meanings expressed in everyday activities and organizations. A cluster of tattoo parlors and piercing studios suggests a more transgressive place; a cluster of elementary schools, community centers and playgrounds suggests a more neighborly and local one. Demographic and economic statistics describe other important aspects of a place; this database adds the cultural meanings that its venues express.",
+      // "The theory describes a place on fifteen dimensions, in three families: theatricality, authenticity and legitimacy. Each area gets a score on every dimension rather than a single cultural type. The scores describe the venues of an area, not the people who live there. The database covers the fifty U.S. states and the District of Columbia, with annual scores from 2015 through 2021, drawn from about 5 million venues listed on Google Maps.",
     ],
     cards: [
       {
         art: "card-geographic",
         kicker: "NATIONWIDE",
-        title: "Five ways to cut the map",
-        text: "H3 hexagons (a grid that does not depend on administrative boundaries) at three sizes; Census ZIP Code Tabulation Areas; and Census tracts. This explorer displays the ZCTA product, with 32,083 distinct areas across all years (31,034 in 2021).",
+        title: "What defines a neighboorhood?",
+        text: "What is the limit of a neighboorhood? To address this problem, we release the U.S. Cultural Scenes in 5 different spatial resolutions. Traditional Census Tracts and Zip Codes, and Uber's H3 hierachirgral hexagon spatial grid system in 3 different spatial resolutions (avg. cell areas of 36.13 km², 5.16 km², and 0.737 km², respectively). Our paper dives deep into the consequences of these different area units." 
+        // "H3 hexagons (a grid that does not depend on administrative boundaries) at three sizes; Census ZIP Code Tabulation Areas; and Census tracts. This explorer displays the ZCTA product, with 32,083 distinct areas across all years (31,034 in 2021).",
       },
       {
         art: "card-observations",
         kicker: "LONGITUDINAL",
-        title: "Place × year observations",
-        text: "Each record contains fifteen scene scores, the number of active venues, and the number of represented amenity categories. The ZCTA panel contains 213,871 area-year records.",
+        title: "How culture evolves?",
+        text: "The U.S. Cultural Scenes database provides yearly cultural snapshots of the U.S. We use more than 600 millions Google Places reviews to estimate when each venue was active to track the cultural evolution." 
+        // Each record contains fifteen scene scores, the number of active venues, and the number of represented amenity categories. The ZCTA panel contains 213,871 area-year records.",
       },
       {
         art: "card-methods",
         kicker: "REUSABLE",
         title: "Data and methods",
-        text: "The release includes scores for each area and year and the table that gives every Google Places category its 15 scores. Source establishments, review text, and user identifiers are not redistributed.",
+        text: "The U.S. Cultural Scenes database releases the Scenes scores for each area and year; It also provides a table to map every Google Places category to its 15 scenes scores, and the code to apply it to different POI sources.", 
+        // "The release includes scores for each area and year and the table that gives every Google Places category its 15 scores. Source establishments, review text, and user identifiers are not redistributed.",
       },
     ],
   },
   methodology: {
-    kicker: "From amenities to scenes",
+    kicker: "From venues to scenes",
     title: "How the scores are made",
     paragraphs: [
-      "Earlier Scenes work coded venue categories by hand and carried those codes to Yelp’s categories. Google Places names its categories differently, so each Google category takes the 15 scores of the Yelp category whose description is closest in meaning. A venue’s profile is the average over its categories, and an area’s score in a year is the average over its active venues.",
-      "Review dates are the only evidence of when a venue operated, so a venue counts as active from the year of its first review to the year of its last (about 658.6 million reviews, through September 2021). Scores average venues, not reviews.",
+      "A team of experts manually coded Yelp venue categories according to the 15 Scenes dimensions. As Google Places names its categories differently, we developed a semantic mapping approach so the Google Places categories could inherit the 15 scores from the Yelp category closest in meaning. A venue's profile is the average over its categories, as it can have more than one, and a area's score in a year is the average over its active venues.",
+      "To identify active venues, we use 658.6 million reviews. A venue counts as active from the year of its first review to the year of its last one."
+      // "Earlier Scenes work coded venue categories by hand and carried those codes to Yelp’s categories. Google Places names its categories differently, so each Google category takes the 15 scores of the Yelp category whose description is closest in meaning. A venue’s profile is the average over its categories, and an area’s score in a year is the average over its active venues.",
+      // "Review dates are the only evidence of when a venue operated, so a venue counts as active from the year of its first review to the year of its last (about 658.6 million reviews, through September 2021). Scores average venues, not reviews.",
     ],
     pipelineLabel: "Data pipeline",
     pipeline: [
@@ -326,7 +329,7 @@ export const about = {
         figure: "Yelp",
         word: true,
         title: "Hand-coded Yelp categories",
-        text: "Yelp categories carry scores on the 15 dimensions.",
+        text: "Yelp categories original scores on the 15 dimensions.",
       },
       {
         art: "pipe-categories",
@@ -350,15 +353,15 @@ export const about = {
   },
   dimensions: {
     title: "Fifteen dimensions, three theoretical families",
-    source: "The descriptions below are quoted from Silver & Clark (2016), Scenescapes, chapter 2.",
+    source: "The descriptions above are quoted from Silver & Clark (2016), Scenescapes, chapter 2.",
     rampLabel:
       "Shared color key: seven classes from teal for lower expression to vermilion for higher expression",
     rampLow: "Lower",
     rampHigh: "Higher",
     rampNote:
-      "Color shows how far an area is from the neutral score of 3 (Absolute) or from the other areas (Relative).",
+      "Each state is colored by its mean score in 2021, relative to the median state; teal is lower and vermilion higher. The atlas shows the same scores for ZIP code areas.",
     openOnMap: (name: string) => `Open ${name} on the map`,
-    mapAlt: (name: string) => `Map of ${name} scores across U.S. ZIP code areas, 2021`,
+    mapAlt: (name: string) => `Map of ${name} scores by U.S. state, 2021`,
     /** Region note under each dimension, built from the regional means. */
     regionNote: (hi: string, hiMean: string, lo: string, loMean: string, gap: string) =>
       `Highest in ${hi} (${hiMean}), lowest in ${lo} (${loMean}); a gap of ${gap} points on a 1–5 scale.`,
@@ -367,8 +370,10 @@ export const about = {
   reading: {
     title: "Reading the map",
     paragraphs: [
-      "Scores run from 1 to 5, with 3 as the neutral midpoint, and most areas lie close to 3. The map opens on a fixed scale (Absolute): seven equal-width classes between 2 and 4, so pale means close to neutral. Because most areas are close to 3, many are pale; the Relative view instead compares areas with each other, with seven bands at 0.5, 1 and 2 standard deviations around the average of the areas shown (teal below, vermilion above). The legend gives the class boundaries, the selection panel states each area’s distance from 3, and scores keep their original numerical values. Gray areas have no data for the selected year, and hatched areas rest on fewer than ten venues.",
-      "These indicators describe the observed amenity environment. They are not surveys of residents’ beliefs or identities. Small venue counts deserve additional care; the explorer flags fewer than ten venues without treating that value as a validated reliability threshold. ZCTAs are Census statistical areas, not USPS delivery zones; this explorer uses the pipeline’s 2025 TIGER/Line ZCTA520 boundaries.",
+      "The map shows the Scenes scores, for each dimension, in the H3 hexagonal grid cells and zip codes. By default it shows a fixed scale (Absolute), with seven equal-width classes between 2 and 4, with 3 meaning neutral on respect to that scene. To compare between areas, the Relative view shows the z-score on that scenes dimension, with seven bandas at 0.5, 1 and 2 standar deviations around the average of the areas shown (teal below, vermillion above).",
+      "By clicking on the different areas, you can see their scenes scores and how they compare to others, how it evolved over time (2015-2021) and how much venues it has."
+      // "Scores run from 1 to 5, with 3 as the neutral midpoint, and most areas lie close to 3. The map opens on a fixed scale (Absolute): seven equal-width classes between 2 and 4, so pale means close to neutral. Because most areas are close to 3, many are pale; the Relative view instead compares areas with each other, with seven bands at 0.5, 1 and 2 standard deviations around the average of the areas shown (teal below, vermilion above). The legend gives the class boundaries, the selection panel states each area’s distance from 3, and scores keep their original numerical values. Gray areas have no data for the selected year, and hatched areas rest on fewer than ten venues.",
+      // "These indicators describe the observed amenity environment. They are not surveys of residents’ beliefs or identities. Small venue counts deserve additional care; the explorer flags fewer than ten venues without treating that value as a validated reliability threshold. ZCTAs are Census statistical areas, not USPS delivery zones; this explorer uses the pipeline’s 2025 TIGER/Line ZCTA520 boundaries.",
     ],
   },
   citation: {
@@ -378,7 +383,7 @@ export const about = {
     paperTitle:
       "Spatiotemporal cultural scene indicators for the United States from Google Places data",
     authors:
-      "Gustavo H. Santos, Fernanda R. Gubert, Daniel Silver, Terry N. Clark, and Thiago H. Silva.",
+      "Gustavo H. Santos, Daniel Silver, Terry N. Clark, and Thiago H. Silva.",
     release:
       "The versioned research downloads and dataset DOI are being prepared for a Zenodo release. Publication and citation links will be added when available.",
     codeButton: "Source code on GitHub",
@@ -392,6 +397,6 @@ export const about = {
     button: "Email the corresponding author",
   },
   footer:
-    "Cultural Scenes Database · 2015–2021 · Boundaries: U.S. Census TIGER/Line ZCTA520 · Venue data: Google Places, via the UCSD McAuley Lab Google Local Reviews (2021) · Data: CC BY 4.0 · Funding: CNPq · Interface, artwork and parts of the code were produced with AI tools (Codex, Claude) under the authors’ direction; the README describes how.",
+    "Cultural Scenes Database · 2015–2021 · Boundaries: U.S. Census TIGER/Line ZCTA520 · Venue data: Google Places, via the UCSD McAuley Lab Google Local Reviews (2021) · Data: CC BY 4.0 ·\n Interface, artwork and parts of the code were produced with AI tools (Codex, Claude) under the authors’ direction;",
   backToTop: "Back to top ↑",
 };

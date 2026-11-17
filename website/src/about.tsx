@@ -67,7 +67,7 @@ function Research() {
           ))}
         </nav>
         <a className="research-button" href={import.meta.env.BASE_URL}>
-          {t.exploreMap} <span aria-hidden="true">↗</span>
+          {t.exploreMap} <span className="arrow" aria-hidden="true">→</span>
         </a>
       </header>
       <main className="research-main">
@@ -93,19 +93,9 @@ function Research() {
             className="research-button primary"
             href={import.meta.env.BASE_URL}
           >
-            {t.exploreMap} <span aria-hidden="true">↗</span>
+            {t.exploreMap} <span className="arrow" aria-hidden="true">→</span>
           </a>
         </section>
-        <figure className="fig-wide">
-          <img
-            className="fig-map"
-            src={`${import.meta.env.BASE_URL}figures/hero.jpg`}
-            alt={t.figure1.alt}
-            width={1100}
-            height={595}
-          />
-          <figcaption>{t.figure1.caption}</figcaption>
-        </figure>
         <section className="research-section" id="dataset">
           <div className="section-number">{t.dataset.kicker}</div>
           <h2>{t.dataset.title}</h2>
@@ -140,7 +130,6 @@ function Research() {
             ))}
           </ol>
           <h3>{t.dimensions.title}</h3>
-          <p className="family-blurb">{t.dimensions.source}</p>
           <div className="shared-ramp" role="img" aria-label={t.dimensions.rampLabel}>
             <span>{t.dimensions.rampLow}</span>
             {classColors(recolor(dimensions[0])).map((c) => (
@@ -193,6 +182,7 @@ function Research() {
               </section>
             ))}
           </div>
+          <p className="footnote">{t.dimensions.source}</p>
           <div className="reading-note">
             <h3>{t.reading.title}</h3>
             {t.reading.paragraphs.map((p) => (
@@ -241,7 +231,11 @@ function Research() {
         </section>
       </main>
       <footer className="research-footer">
-        <span>{t.footer}</span>
+        <div className="footer-text">
+          {t.footer.split("\n").map((line) => (
+            <span key={line}>{line.trim()}</span>
+          ))}
+        </div>
         <a href="#top">{t.backToTop}</a>
       </footer>
     </div>
