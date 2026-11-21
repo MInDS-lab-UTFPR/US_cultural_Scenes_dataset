@@ -22,7 +22,7 @@ Scenes Theory starts from the idea that culture is a system of symbols and meani
 - **Authenticity**: the grounds on which places and identities are felt to be genuine or fake.
 - **Legitimacy**: the principles by which ways of life are judged right or wrong.
 
-Researchers on the Scenes project coded venue categories (for example "Coffee shop" or "Hotel") by hand from 1 to 5 on each dimension, where 3 means the category says nothing either way. Most codes are 3 (78% in the mapping table). A place's score on a dimension is the average over its venues, so place scores stay close to 3: in ZIP code areas with at least 50 venues, 95% of scores lie between 2.8 and 3.2 ([`results/files/15_readme_statistics_real.csv`](results/files/15_readme_statistics_real.csv)). Read a score as relatively more or less glamorous (or neighborly, and so on) than other places, not as a position on the full 1–5 range. [The table in the Schema section](#schema) says what each dimension means at both ends.
+Researchers on the Scenes project coded venue categories (for example "Coffee shop" or "Hotel") by hand from 1 to 5 on each dimension, where 3 means the category says nothing either way. Most codes are 3 (78% in the mapping table). A place's score on a dimension is the average over its venues, so place scores stay close to 3: in ZIP code areas with at least 50 venues, 95% of scores lie between 2.78 and 3.18 ([`results/files/15_readme_statistics_real.csv`](results/files/15_readme_statistics_real.csv)). Read a score as relatively more or less glamorous (or neighborly, and so on) than other places, not as a position on the full 1–5 range. [The table in the Schema section](#schema) says what each dimension means at both ends.
 
 ## Status
 
@@ -61,9 +61,9 @@ All area files have the same columns, in this order:
 - `year` (integer).
 - The 15 scores (float), listed alphabetically in the files and grouped by theory domain below.
 - `n_venues` (integer): the number of active venues behind the row.
-- `n_categories` (integer): the number of distinct Google Places categories among them. A venue can have several categories, so this usually exceeds `n_venues`.
+- `n_categories` (integer): the number of distinct Google Places categories among them. It can exceed `n_venues` only through the several categories of a venue, and in practice is limited by category diversity.
 
-Scores use the original 1–5 framework, where 3 is the middle, but most lie close to 3 (see above). How far areas spread differs by dimension: across ZIP code areas with at least 50 venues the standard deviation of a single dimension is about 0.05 (0.04 to 0.10 depending on the dimension). Compare areas against that spread, not against the 1–5 range (same file). `Self-Expression` contains a hyphen; use `df["Self-Expression"]`.
+Scores use the original 1–5 framework, where 3 is the middle, but most lie close to 3 (see above). How far areas spread differs by dimension: across ZIP code areas with at least 50 venues the standard deviation of a single dimension, pooled over 2015–2021, is about 0.05 (0.04 to 0.10 depending on the dimension). Compare areas against that spread, not against the 1–5 range (same file). `Self-Expression` contains a hyphen; use `df["Self-Expression"]`.
 
 | Group | Dimension | What it emphasizes | Lower scores | Higher scores |
 |---|---|---|---|---|
@@ -124,7 +124,7 @@ The scores come from earlier Scenes work, which coded venue categories by hand (
 The manuscript reports these checks in full; the code and summaries are in `src/` and `results/`.
 
 - **Coverage.** Venue counts track population closely for ZIP code areas (Spearman correlation 0.92) and counties (0.96), but weakly for census tracts (0.26; computed in `notebooks/01_geographic_coverage.ipynb` with ACS population), which vary widely in land area and land use.
-- **Stability over time.** We measure change as the Euclidean distance between an area's 15 scores in consecutive years. For ZIP code areas with at least 50 venues the median year-to-year change is 0.05, against a median difference of 0.27 between two such areas (`results/files/15_readme_statistics_real.csv`). Areas with fewer than about ten venues change much more, and part of all change reflects how venues are dated (see Limitations).
+- **Stability over time.** We measure change as the Euclidean distance between an area's 15 scores in consecutive years. For ZIP code areas with at least 50 venues the median year-to-year change is 0.05, against a median difference of 0.27 between two such areas (in 2019) (`results/files/15_readme_statistics_real.csv`). Areas with fewer than about ten venues change much more, and part of all change reflects how venues are dated (see Limitations).
 
 ![Year-to-year change in scene scores](docs/img/03_mean_scene_change_h3_r6_real.png)
 
@@ -138,7 +138,7 @@ The manuscript reports these checks in full; the code and summaries are in `src/
 - Google Places covers some regions and venue types better than others. Informal and private activity is under-represented, and venues that closed before the data were collected are missing.
 - First and last review years only approximate when a venue opened and closed. A change from one year to the next can therefore reflect a change in reviewing, or in which venues were observed, and not an opening or closing. 2021 covers about nine months (January to September).
 - Category scores come from matching names by meaning, so some categories are matched wrongly. No human rating of the matches has been completed yet.
-- The venue scores are the plain mean of the scores of a venue's categories. They differ from the venue scores in the source file used in earlier work for venues with several categories (per-dimension correlation 0.78–0.93; single-category venues match exactly), because the rule behind the earlier scores could not be reproduced (`results/files/04b_*`).
+- The venue scores are the plain mean of the scores of a venue's categories. They differ from the venue scores in the source file used in earlier work for venues with several categories (per-dimension correlation 0.78–0.93 over all venues and 0.63–0.84 among multi-category venues; single-category venues agree to r ≥ 0.998), because the rule behind the earlier scores could not be reproduced (`results/files/04b_*`).
 - ZCTAs, tracts and H3 cells are not natural neighborhoods.
 - The scores describe the venues of an area, not its residents. The data support description, comparison and association, not causal claims.
 
@@ -179,7 +179,7 @@ conda env create -f environment.yml && conda activate cultural-scenes-atlas   # 
 ./src/run_toy.sh
 ```
 
-This runs steps 00-10 on the synthetic toy source (steps 11-14, the embedding-model comparison, need the Yelp category table and a GPU; see `src/README.md`). The first run needs internet access to install the DuckDB `h3` extension. Steps, real-source setup and environment notes are in [`src/README.md`](src/README.md).
+This runs steps 00-10 and 15 on the synthetic toy source (steps 11-14, the embedding-model comparison, need the Yelp category table and a GPU; see `src/README.md`). The first run needs internet access to install the DuckDB `h3` extension. Steps, real-source setup and environment notes are in [`src/README.md`](src/README.md).
 
 ## Repository layout
 

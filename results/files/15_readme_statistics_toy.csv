@@ -1,7 +1,7 @@
 statistic,value
-zcta_years,42.0
-median_n_venues,213.0
-share_zcta_years_ge50,1.0
+zcta_years,42
+median_n_venues,213
+share_zcta_years_ge50,1
 score_p2.5,2.3591
 score_p97.5,3.4937
 dim_sd_mean,0.0609

@@ -11,7 +11,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from config import FILES_DIR, SCENE_COLUMNS, get_paths
+from config import FILES_DIR, REAL_PROCESSED_DIR, SCENE_COLUMNS, get_paths
 from utils import ensure_dir, source_arg_parser
 
 MIN_VENUES = 50
@@ -21,8 +21,9 @@ N_PAIRS = 200_000
 
 def main() -> None:
     args = source_arg_parser(__doc__).parse_args()
-    paths = get_paths(args.source)
-    df = pd.read_parquet(paths["processed_dir"] / "urban_scenes_zcta.parquet")
+    # only the released ZCTA panel is needed, so the real raw inputs are not required
+    processed_dir = REAL_PROCESSED_DIR if args.source == "real" else get_paths(args.source)["processed_dir"]
+    df = pd.read_parquet(processed_dir / "urban_scenes_zcta.parquet")
     big = df[df.n_venues >= MIN_VENUES]
     stats: dict[str, float] = {
         "zcta_years": len(df),
@@ -50,7 +51,7 @@ def main() -> None:
     ok = i != j
     stats["median_between_area_distance_ge50"] = float(np.median(np.linalg.norm(m[i[ok]] - m[j[ok]], axis=1)))
     out = ensure_dir(FILES_DIR) / f"15_readme_statistics_{args.source}.csv"
-    pd.Series(stats, name="value").round(4).rename_axis("statistic").to_csv(out)
+    pd.Series(stats, name="value").round(4).rename_axis("statistic").to_csv(out, float_format="%.10g")
     print(pd.Series(stats).round(4))
 
 

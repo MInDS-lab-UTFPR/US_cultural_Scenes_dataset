@@ -19,7 +19,7 @@ The atlas averages these scores across the categories associated with a venue an
 | Variable | Type | Description | Interpretation / caution |
 |---|---|---|---|
 | `geo_id` | string | Geographic identifier | Meaning depends on product: H3 index, ZCTA code, or 11-digit Census tract FIPS. Keep as text so leading zeros are not lost. |
-| `year` | integer | Reference year | 2015–2021. |
+| `year` | integer | Reference year | 2015–2021 (2021 covers January to September only). |
 | `n_venues` | integer | Number of venues considered active in the geography-year | Higher values generally support more stable estimates. |
 | `n_categories` | integer | Number of distinct Google Places categories among active venues | Describes amenity-category diversity, not the number of venues. |
 
@@ -95,11 +95,11 @@ A row that is present has all 15 scene scores: they are averages over at least o
 
 ## Interpretation example
 
-Take ZCTA 28722 in 2016 (73 active venues), whose `Glamour` is 2.91 and whose `Charisma` is 3.08, with 3 as the neutral point. Scores of larger areas lie close to 3, so a small deviation is already informative.
+Take ZCTA 28722 in 2016 (73 active venues), whose `Glamour` is 2.91 and whose `Charisma` is 3.08. Scores lie close to 3 and spread little across areas, so read them against other areas: among the ZCTAs with at least 50 venues in 2016, `Glamour` has median 3.02 and standard deviation 0.06, so 2.91 is about two standard deviations below the median (4th percentile), while `Charisma` 3.08 is close to its median of 3.10.
 
 A defensible interpretation is:
 
-> The observed amenity mix in that area and year expresses a slightly weaker glamorous signal and a slightly stronger charismatic signal than the neutral point.
+> The observed amenity mix in that area and year expresses a clearly weaker glamorous signal than most comparable areas, and an ordinary charismatic signal.
 
 Do **not** interpret this as a statement about the personalities, beliefs, or identities of residents.
 

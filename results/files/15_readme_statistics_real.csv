@@ -1,6 +1,6 @@
 statistic,value
-zcta_years,213871.0
-median_n_venues,26.0
+zcta_years,213871
+median_n_venues,26
 share_zcta_years_ge50,0.4049
 score_p2.5,2.778
 score_p97.5,3.1803
