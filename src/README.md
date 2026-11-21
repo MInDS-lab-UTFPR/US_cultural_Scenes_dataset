@@ -45,6 +45,7 @@ Each script's docstring gives its inputs and outputs in detail. `<proc>` is `dat
 | `12_category_distances.py` | How far each category's scores move under each model | `results/files/12_*` |
 | `13_top5_matches_agreement.py` | Whether the models find the same five best Yelp matches | `results/files/13_*` |
 | `14_spatial_model_sensitivity.py` | Carries the alternative mappings up to venues and areas and compares them with the released scores | `<proc>/14_unit_agreement_*.parquet`, `results/files/14_*` |
+| `15_readme_statistics.py` | Writes the headline ZCTA statistics quoted in the main README (score spread, `>= 50` share, year-to-year change) | `results/files/15_readme_statistics_*.csv` |
 
 A venue counts as active in year Y when its first review year is at most Y and its last review year is at least Y. Review dates only approximate when a venue opened and closed.
 

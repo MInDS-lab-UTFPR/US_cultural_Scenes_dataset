@@ -22,7 +22,7 @@ Scenes Theory starts from the idea that culture is a system of symbols and meani
 - **Authenticity**: the grounds on which places and identities are felt to be genuine or fake.
 - **Legitimacy**: the principles by which ways of life are judged right or wrong.
 
-Researchers on the Scenes project coded venue categories (for example "Coffee shop" or "Hotel") by hand from 1 to 5 on each dimension, where 3 means the category says nothing either way. Most codes are 3 (78% in the mapping table). A place's score on a dimension is the average over its venues, so place scores stay close to 3: in ZIP code areas with at least 50 venues, 95% of scores lie between 2.8 and 3.2. Read a score as relatively more or less glamorous (or neighborly, and so on) than other places, not as a position on the full 1–5 range. [The table in the Schema section](#schema) says what each dimension means at both ends.
+Researchers on the Scenes project coded venue categories (for example "Coffee shop" or "Hotel") by hand from 1 to 5 on each dimension, where 3 means the category says nothing either way. Most codes are 3 (78% in the mapping table). A place's score on a dimension is the average over its venues, so place scores stay close to 3: in ZIP code areas with at least 50 venues, 95% of scores lie between 2.8 and 3.2 ([`results/files/15_readme_statistics_real.csv`](results/files/15_readme_statistics_real.csv)). Read a score as relatively more or less glamorous (or neighborly, and so on) than other places, not as a position on the full 1–5 range. [The table in the Schema section](#schema) says what each dimension means at both ends.
 
 ## Status
 
@@ -63,7 +63,7 @@ All area files have the same columns, in this order:
 - `n_venues` (integer): the number of active venues behind the row.
 - `n_categories` (integer): the number of distinct Google Places categories among them. A venue can have several categories, so this usually exceeds `n_venues`.
 
-Scores use the original 1–5 framework, where 3 is the middle, but most lie close to 3 (see above). How far areas spread differs by dimension: across ZIP code areas with at least 50 venues the standard deviation of a single dimension is about 0.05 (0.04 to 0.10 depending on the dimension). Compare areas against that spread, not against the 1–5 range. `Self-Expression` contains a hyphen; use `df["Self-Expression"]`.
+Scores use the original 1–5 framework, where 3 is the middle, but most lie close to 3 (see above). How far areas spread differs by dimension: across ZIP code areas with at least 50 venues the standard deviation of a single dimension is about 0.05 (0.04 to 0.10 depending on the dimension). Compare areas against that spread, not against the 1–5 range (same file). `Self-Expression` contains a hyphen; use `df["Self-Expression"]`.
 
 | Group | Dimension | What it emphasizes | Lower scores | Higher scores |
 |---|---|---|---|---|
@@ -123,8 +123,8 @@ The scores come from earlier Scenes work, which coded venue categories by hand (
 
 The manuscript reports these checks in full; the code and summaries are in `src/` and `results/`.
 
-- **Coverage.** Venue counts track population closely for ZIP code areas (Spearman correlation 0.92) and counties (0.96), but weakly for census tracts (0.26), which vary widely in land area and land use.
-- **Stability over time.** We measure change as the Euclidean distance between an area's 15 scores in consecutive years. For ZIP code areas with at least 50 venues the median year-to-year change is 0.05, against a median difference of 0.27 between two such areas. Areas with fewer than about ten venues change much more, and part of all change reflects how venues are dated (see Limitations).
+- **Coverage.** Venue counts track population closely for ZIP code areas (Spearman correlation 0.92) and counties (0.96), but weakly for census tracts (0.26; computed in `notebooks/01_geographic_coverage.ipynb` with ACS population), which vary widely in land area and land use.
+- **Stability over time.** We measure change as the Euclidean distance between an area's 15 scores in consecutive years. For ZIP code areas with at least 50 venues the median year-to-year change is 0.05, against a median difference of 0.27 between two such areas (`results/files/15_readme_statistics_real.csv`). Areas with fewer than about ten venues change much more, and part of all change reflects how venues are dated (see Limitations).
 
 ![Year-to-year change in scene scores](docs/img/03_mean_scene_change_h3_r6_real.png)
 

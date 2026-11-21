@@ -1,0 +1,11 @@
+statistic,value
+zcta_years,213871.0
+median_n_venues,26.0
+share_zcta_years_ge50,0.4049
+score_p2.5,2.778
+score_p97.5,3.1803
+dim_sd_mean,0.0524
+dim_sd_min,0.0351
+dim_sd_max,0.1029
+median_year_to_year_change_ge50,0.0515
+median_between_area_distance_ge50,0.2672
