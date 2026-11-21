@@ -178,7 +178,7 @@ conda env create -f environment.yml && conda activate cultural-scenes-atlas   # 
 ./src/run_toy.sh
 ```
 
-This runs the full pipeline on the synthetic toy source. Steps, real-source setup and environment notes are in [`src/README.md`](src/README.md).
+This runs steps 00-10 on the synthetic toy source (steps 11-14, the embedding-model comparison, need the Yelp category table and a GPU; see `src/README.md`). The first run needs internet access to install the DuckDB `h3` extension. Steps, real-source setup and environment notes are in [`src/README.md`](src/README.md).
 
 ## Repository layout
 

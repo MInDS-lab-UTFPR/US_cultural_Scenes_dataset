@@ -277,7 +277,7 @@ export const about = {
   hero: {
     eyebrow: "ABOUT THE RESEARCH · UNITED STATES, 2015–2021",
     lead:
-      "A national map of the cultural character of neighboorhods, based on local venues, scored on the 15 dimensions of Scenes Theory. 2015-2021."
+      "A national map of the cultural character of neighborhoods, based on local venues, scored on the 15 dimensions of Scenes Theory. 2015-2021."
       // "A national map of what local venues, from tattoo studios to churches, say about the cultural character of a place, scored on the 15 dimensions of Scenes Theory, 2015–2021.",
   },
   dataset: {
@@ -301,7 +301,7 @@ export const about = {
         art: "card-observations",
         kicker: "LONGITUDINAL",
         title: "How culture evolves?",
-        text: "The U.S. Cultural Scenes database provides yearly cultural snapshots of the U.S. We use more than 600 millions Google Places reviews to estimate when each venue was active to track the cultural evolution." 
+        text: "The U.S. Cultural Scenes database provides yearly cultural snapshots of the U.S. We use more than 600 million Google Places reviews to estimate when each venue was active to track the cultural evolution." 
         // Each record contains fifteen scene scores, the number of active venues, and the number of represented amenity categories. The ZCTA panel contains 213,871 area-year records.",
       },
       {
@@ -370,8 +370,8 @@ export const about = {
   reading: {
     title: "Reading the map",
     paragraphs: [
-      "The map shows the Scenes scores, for each dimension, in the H3 hexagonal grid cells and zip codes. By default it shows a fixed scale (Absolute), with seven equal-width classes between 2 and 4, with 3 meaning neutral on respect to that scene. To compare between areas, the Relative view shows the z-score on that scenes dimension, with seven bandas at 0.5, 1 and 2 standar deviations around the average of the areas shown (teal below, vermillion above).",
-      "By clicking on the different areas, you can see their scenes scores and how they compare to others, how it evolved over time (2015-2021) and how much venues it has."
+      "The map shows the Scenes scores, for each dimension, in the H3 hexagonal grid cells and zip codes. By default it shows a fixed scale (Absolute), with seven equal-width classes between 2 and 4, with 3 meaning neutral with respect to that scene. To compare between areas, the Relative view shows the z-score on that scenes dimension, with seven bands at 0.5, 1 and 2 standard deviations around the average of the areas shown (teal below, vermilion above).",
+      "By clicking on the different areas, you can see their scenes scores and how they compare to others, how it evolved over time (2015-2021) and how many venues it has."
       // "Scores run from 1 to 5, with 3 as the neutral midpoint, and most areas lie close to 3. The map opens on a fixed scale (Absolute): seven equal-width classes between 2 and 4, so pale means close to neutral. Because most areas are close to 3, many are pale; the Relative view instead compares areas with each other, with seven bands at 0.5, 1 and 2 standard deviations around the average of the areas shown (teal below, vermilion above). The legend gives the class boundaries, the selection panel states each area’s distance from 3, and scores keep their original numerical values. Gray areas have no data for the selected year, and hatched areas rest on fewer than ten venues.",
       // "These indicators describe the observed amenity environment. They are not surveys of residents’ beliefs or identities. Small venue counts deserve additional care; the explorer flags fewer than ten venues without treating that value as a validated reliability threshold. ZCTAs are Census statistical areas, not USPS delivery zones; this explorer uses the pipeline’s 2025 TIGER/Line ZCTA520 boundaries.",
     ],

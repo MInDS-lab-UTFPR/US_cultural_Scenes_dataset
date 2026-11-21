@@ -1,8 +1,7 @@
 # Data
 
 This directory documents the datasets produced by the pipeline in `src/`
-for the **US Cultural Scenes Atlas** Data Descriptor. As with the companion
-mobility paper's repository, **most data files are not included here** —
+for the **US Cultural Scenes Atlas** Data Descriptor. **Most data files are not included here** —
 either because they're small synthetic fixtures used to demonstrate the
 pipeline (`data/raw/toy/`, `data/processed/toy/`, both committed), or because
 they're real release-candidate outputs pending deposit at a data repository
@@ -16,8 +15,7 @@ observed amenity environment** of a place — not the culture of the people
 who live there. A neighborhood's scene profile reflects what kinds of
 venues are present and how those venues have been shown to symbolically
 code (glamorous, traditionalistic, egalitarian, etc.), not a survey of
-residents' values or identity. See *Usage Notes* (to be expanded in the
-manuscript) for the full set of interpretive caveats.
+residents' values or identity. See the Limitations section of the main [`README.md`](../README.md) for the full set of interpretive caveats.
 
 ## Directory structure
 

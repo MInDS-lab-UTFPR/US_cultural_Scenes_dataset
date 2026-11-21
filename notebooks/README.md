@@ -1,6 +1,6 @@
 # Notebooks
 
-Analyses and figures for the technical validation. They read the processed data and the result tables produced by the scripts in [`../src/`](../src/) and write their figures to [`../results/figures/`](../results/figures/) (see the README there). Each notebook has a `SOURCE` setting at the top, `"real"` or `"toy"`; the figures in the repository come from `"real"`.
+Analyses and figures for the technical validation. They read the processed data and the result tables produced by the scripts in [`../src/`](../src/) and write their figures to [`../results/figures/`](../results/figures/) (see the README there). Most notebooks have a `SOURCE` setting at the top, `"real"` or `"toy"` (notebook 06's Loop word-cloud figure reads the real data only); the figures in the repository come from `"real"`.
 
 The real data are not in this repository (see the main README). With `SOURCE = "toy"` the notebooks run on the synthetic sample, but the toy numbers carry no meaning.
 
@@ -27,6 +27,6 @@ The two notebooks numbered `06` are different analyses; the second one continues
 
 ## Notes
 
-- Outputs are stored in the notebooks, so opening one shows its results without rerunning it. They are large for the map notebooks; clear outputs before committing changes if the file size matters.
+- Outputs are stored in most notebooks (01, 02 and 04 are saved without outputs), so opening one shows its results without rerunning it. They are large for the map notebooks; clear outputs before committing changes if the file size matters.
 - The numbers quoted in the manuscript come from the result tables in [`../results/files/`](../results/files/); the notebooks only read and plot them.
 - The `06` and `07` model-sensitivity notebooks quote category names and counts from the real data. They show Google Places categories, not venue names.

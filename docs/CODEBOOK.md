@@ -80,30 +80,28 @@ This means that venues—not individual reviews—are the units averaged when cr
 
 For a straightforward first analysis:
 
-1. Choose and report an explicit `n_venues` threshold (see README, "Data quality").
+1. Choose and report an explicit `n_venues` threshold (the README validation section uses 50 venues per ZCTA-year for the temporal analysis).
 2. Keep `n_venues` and inspect its distribution.
 3. Do not interpret `Ethnicity` as resident ethnic composition or `State` as a geographic state code.
 4. Do not interpret the scene scores as percentages or survey responses.
-5. When comparing years, remember that venue activity is inferred from first/last review years and administrative boundaries are not reconciled across vintages.
-6. When comparing small areas, consider using a stricter `n_venues` threshold than 10 if your conclusions are sensitive to small numerical differences.
+5. When comparing years, remember that venue activity is inferred from first/last review years and all years use the same 2025 TIGER/Line boundaries, so changes between years reflect venues, not boundary changes.
+6. When comparing small areas, consider using a stricter `n_venues` threshold (for example 50 or more) if your conclusions are sensitive to small numerical differences.
 
 ## Missing rows and missing values
 
 A geography-year with no venue classified as active is absent from the table rather than represented by a zero-filled row.
 
-Before public release, document explicitly whether any scene-dimension values can be missing within otherwise present rows and how those cases should be handled.
+A row that is present has all 15 scene scores: they are averages over at least one active venue, so no score is missing within a present row.
 
 ## Interpretation example
 
-Suppose a geography-year has `Glamour = 4.1` and `Corporateness = 2.4`.
+Take ZCTA 28722 in 2016 (73 active venues), whose `Glamour` is 2.91 and whose `Charisma` is 3.08, with 3 as the neutral point. Scores of larger areas lie close to 3, so a small deviation is already informative.
 
 A defensible interpretation is:
 
-> The observed amenity mix in that area and year expresses a stronger glamorous cultural signal and a weaker corporate-oriented cultural signal.
+> The observed amenity mix in that area and year expresses a slightly weaker glamorous signal and a slightly stronger charismatic signal than the neutral point.
 
 Do **not** interpret this as a statement about the personalities, beliefs, or identities of residents.
-
-Before release, replace this generic illustration with a real row from the deposited dataset and provide a small downloadable example.
 
 ## Sources
 

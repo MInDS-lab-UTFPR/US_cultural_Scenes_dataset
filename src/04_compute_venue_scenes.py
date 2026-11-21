@@ -1,5 +1,5 @@
 """Compute venue-level scene vectors (mean over each venue's mapped
-categories, per the outline's Eq. 1: s^v_d = mean_c(seed_c,d)) and venue
+categories, per the README Method, step 3: s^v_d = mean_c(seed_c,d)) and venue
 lifecycle (first/last review year, used downstream as an opening/closing
 proxy: a venue counts as active in year Y iff first_review_year <= Y <=
 last_review_year).
