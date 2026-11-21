@@ -9,7 +9,7 @@ leaf vector, so the hop is a pure nearest-neighbour assignment. Here the
 embedding model is swapped (config.MAPPING_MODELS) and everything else is kept
 fixed: same Yelp leaves, same Yelp scene vectors, same Google category list.
 
-Requires the optional validation environment (requirements-validation.txt) and
+Requires the embedding packages (torch, sentence-transformers; see requirements.txt) and
 runs on a single GPU (config.CUDA_DEVICE).
 
 Input:  <mapping> (csv; supplies the Google category list), Yelp categories csv

@@ -36,7 +36,7 @@ The venues and reviews come from the Google Local Reviews (2021) dataset of the 
 |---|---|---:|---:|---:|---|
 | `urban_scenes_zcta.parquet` | ZIP Code Tabulation Area | 213,871 | 32,083 | 26 | The default. Joins to the American Community Survey and other ZCTA-keyed data |
 | `urban_scenes_tract.parquet` | Census tract | 585,498 | 84,132 | 28 | Joins to census data by 11-digit FIPS code |
-| `urban_scenes_h3_r6.parquet` | H3 resolution 6, about 36 km² | 608,799 | 107,684 | 3 | A uniform grid, the coarsest H3 level; most cells still hold few venues |
+| `urban_scenes_h3_r6.parquet` | H3 resolution 6, about 36 km² | 608,799 | 107,684 | 3 | A uniform grid, the coarsest released H3 level; most cells still hold few venues |
 | `urban_scenes_h3_r7.parquet` | H3 resolution 7, about 5 km² | 1,637,718 | 304,101 | 2 | A uniform grid at intermediate detail |
 | `urban_scenes_h3_r8.parquet` | H3 resolution 8, about 0.7 km² | 3,754,121 | 696,365 | 2 | Fine detail; many cells hold only a few venues |
 | `category_scene_mapping.csv` | 4,569 Google Places categories | 4,569 | n/a | n/a | Scoring your own place data (`category` plus the 15 dimension columns) |
@@ -137,7 +137,8 @@ The manuscript reports these checks in full; the code and summaries are in `src/
 
 - Google Places covers some regions and venue types better than others. Informal and private activity is under-represented, and venues that closed before the data were collected are missing.
 - First and last review years only approximate when a venue opened and closed. A change from one year to the next can therefore reflect a change in reviewing, or in which venues were observed, and not an opening or closing. 2021 covers about nine months (January to September).
-- Category scores come from matching names by meaning, so some categories are matched wrongly.
+- Category scores come from matching names by meaning, so some categories are matched wrongly. No human rating of the matches has been completed yet.
+- The venue scores are the plain mean of the scores of a venue's categories. They differ from the venue scores in the source file used in earlier work for venues with several categories (per-dimension correlation 0.78–0.93; single-category venues match exactly), because the rule behind the earlier scores could not be reproduced (`results/files/04b_*`).
 - ZCTAs, tracts and H3 cells are not natural neighborhoods.
 - The scores describe the venues of an area, not its residents. The data support description, comparison and association, not causal claims.
 

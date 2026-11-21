@@ -1,10 +1,10 @@
 """Join each (venue, category) pair to its 15-dimensional scene score, using
-the category-to-scene seed mapping table (`google_places_categories_scenes_dimensions.csv`
+the category-to-scene seed mapping table (`category_scene_mapping.csv`
 for the real corpus; a synthetic equivalent for the toy sample).
 
 That mapping table is itself the output of the cross-platform SBERT transfer
 pipeline (scenes seed -> Yelp -> Google Places, `all-MiniLM-L6-v2`) described
-in Gubert et al. 2025 and reused from `silvaSilver2024EPB` — it is not
+in Gubert et al. 2025 and reused from earlier work — it is not
 recomputed here. This script documents and validates coverage of that
 existing mapping against the categories actually observed in the corpus; any
 category with no match is reported (not silently dropped) so it can be
