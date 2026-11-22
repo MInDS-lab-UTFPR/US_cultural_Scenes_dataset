@@ -175,7 +175,7 @@ Cite the Zenodo record and its exact version (currently 1.0.0) once the DOI is p
 ## Reproduce
 
 ```bash
-conda env create -f environment.yml && conda activate cultural-scenes-atlas   # or: pip install -r requirements.txt; steps 11-14 also need `requirements-embeddings.txt`
+conda env create -f environment.yml && conda activate cultural-scenes-atlas   # or: pip install -r requirements-lock.txt for the exact versions used (Python 3.11); steps 11-14 also need `requirements-embeddings.txt`
 ./src/run_toy.sh
 ```
 
