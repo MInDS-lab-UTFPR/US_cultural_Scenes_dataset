@@ -3,8 +3,43 @@ message: "If you use this dataset or code, please cite it as below."
 title: "U.S. Cultural Scenes dataset"
 type: dataset
 authors:
-  - family-names: "TODO"
-    given-names: "Gustavo"
+  - family-names: "Santos"
+    given-names: "Gustavo H."
+    orcid: "https://orcid.org/0009-0002-2003-4040"
+    affiliation: "Universidade Tecnológica Federal do Paraná"
+  - family-names: "Gubert"
+    given-names: "Fernanda R."
+    affiliation: "Universidade Tecnológica Federal do Paraná"
+  - family-names: "Silver"
+    given-names: "Daniel"
+    orcid: "https://orcid.org/0000-0002-6242-8235"
+    affiliation: "University of Toronto"
+  - family-names: "Clark"
+    given-names: "Terry Nichols"
+    affiliation: "University of Chicago"
+  - family-names: "Silva"
+    given-names: "Thiago H."
+    orcid: "https://orcid.org/0000-0001-6994-8076"
+    affiliation: "Universidade Tecnológica Federal do Paraná"
+version: "1.0.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/MInDS-lab-UTFPR/US_cultural_Scenes_dataset"
-# TODO: fill in version, doi, date-released, and full author list at deposit time.
+# TODO at deposit time: add `doi` and `date-released` once the Zenodo record is published.
+# TODO: confirm author order and affiliations (taken from release/zenodo/zenodo_creators.json).
+# The code is released under MIT (see LICENSE); the data under CC BY 4.0 (see data/LICENSE).
+references:
+  - type: article
+    title: "Urban Cultural Signature with Web Data: A Case Study with Google Places Venues"
+    authors:
+      - {family-names: "Gubert", given-names: "Fernanda R."}
+      - {family-names: "Santos", given-names: "Gustavo H."}
+      - {family-names: "Delgado", given-names: "Myriam"}
+      - {family-names: "Silver", given-names: "Daniel"}
+      - {family-names: "Silva", given-names: "Thiago H."}
+    journal: "Journal of Internet Services and Applications"
+    volume: 16
+    issue: 1
+    start: 388
+    end: 406
+    year: 2025
+    doi: "10.5753/jisa.2025.5155"

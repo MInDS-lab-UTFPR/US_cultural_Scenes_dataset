@@ -200,6 +200,8 @@ Code: MIT ([`LICENSE`](LICENSE)). Released datasets: CC BY 4.0 ([`data/LICENSE`]
 
 Venue data come from Google Places, as released in the Google Local Reviews (2021) dataset of the UCSD McAuley Lab. Category scores build on the Scenes coding of Silver & Clark (2016).
 
+The Google Local Reviews (2021) dataset (<https://mcauleylab.ucsd.edu/public_datasets/gdrive/googlelocal/>) asks users to cite: Li, J., Shang, J. & McAuley, J. (2022), "UCTopic: Unsupervised Contrastive Learning for Phrase Representations and Topic Mining", ACL 2022; and Yan, A., He, Z., Li, J., Zhang, T. & McAuley, J. (2023), "Personalized Showcases: Generating Multi-Modal Explanations for Recommendations", SIGIR 2023. The page states no licence or terms of use. [TODO authors: add the terms paragraph, see the review notes.]
+
 This study was supported by the Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq; processes 314603/2023-9, 441444/2023-7 and 444724/2024-9). This research is also part of INCT TILD-IAR, funded by CNPq (process 408490/2024-1).
 
 ## AI assistance
