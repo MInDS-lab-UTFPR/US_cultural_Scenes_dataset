@@ -74,7 +74,7 @@ H3 aggregation uses the DuckDB `h3` community extension, installed on first use.
 These steps ask how much the released scores would change if a different sentence-embedding model had been used to match Google Places categories to Yelp categories (the released mapping uses `all-MiniLM-L6-v2`).
 
 - **Environment.** The project environment (`environment.yml`, which installs `requirements.txt`) plus `pip install -r requirements-embeddings.txt` (`sentence-transformers` and `torch`, which only step 11 needs; versions as used for the released comparison).
-- **Yelp side.** Step 11 needs the Yelp categories with their Scenes scores. Point `CULTURAL_SCENES_YELP` at the file (default `data/external/yelp/yelp_categories_scenes.csv`; see `data/external/yelp/README.md`).
+- **Yelp side.** Step 11 needs the Yelp categories with their Scenes scores. Point `CULTURAL_SCENES_YELP` at the file (default `data/external/yelp/yelp_categories_scenes.csv`; provenance in [`data/external/yelp/README.md`](../data/external/yelp/README.md); not redistributed).
 - **GPU.** Step 11 uses the first visible GPU, or the CPU if there is none. To restrict it to one device, set `CULTURAL_SCENES_CUDA_DEVICE` to a GPU index or UUID (an empty value forces the CPU); the released comparison used an RTX A6000. Models are downloaded from Hugging Face on first use.
 - **Gates.** For the real source, steps 12 and 14 first check that the re-run of the original model reproduces the released category mapping and the released area tables, and stop with an error if it does not (`--allow-baseline-mismatch` overrides this).
 - **Order.** Run 11, then 12, 13 and 14 in any order. Step 14 takes `--year` (default 2019) for the venues it treats as active.

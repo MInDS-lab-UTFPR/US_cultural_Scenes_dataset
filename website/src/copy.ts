@@ -397,6 +397,6 @@ export const about = {
     button: "Email the corresponding author",
   },
   footer:
-    "Cultural Scenes Dataset · 2015–2021 · Boundaries: U.S. Census TIGER/Line ZCTA520 · Venue data: Google Places, via the UCSD McAuley Lab Google Local Reviews (2021) · Data: CC BY 4.0 ·\n Interface, artwork and parts of the code were produced with AI tools (Codex, Claude) under the authors’ direction;",
+    "Cultural Scenes Dataset · 2015–2021 · Boundaries: U.S. Census TIGER/Line ZCTA520 · Venue data: Google Places, via the UCSD McAuley Lab Google Local Reviews (2021) · Data: CC BY-NC 4.0 ·\n Interface, artwork and parts of the code were produced with AI tools (Codex, Claude) under the authors’ direction;",
   backToTop: "Back to top ↑",
 };

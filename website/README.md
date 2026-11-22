@@ -49,7 +49,7 @@ Desktop targets are 1440×900 and 1280×720. Narrow screens retain a minimum-wid
 
 ## Provenance and licenses
 
-- Scene data: the local public-release candidate, aggregated ZCTA panel, 2015–2021; CC BY 4.0 as documented in the repository.
+- Scene data: the local public-release candidate, aggregated ZCTA panel, 2015–2021; CC BY-NC 4.0 as documented in the repository.
 - Boundaries: U.S. Census Bureau, 2025 TIGER/Line ZCTA520 and states.
 - Labels: Natural Earth, public-domain populated places; fetched from the Natural Earth vector repository. Only U.S. places with scale rank ≤4 are included.
 - Application code: repository MIT license. Paper metadata comes from the manuscript. Unreleased publication/DOI links are intentionally absent.

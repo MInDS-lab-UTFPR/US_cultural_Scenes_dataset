@@ -9,5 +9,7 @@ Provenance (github.com/diegookawa/google_places_enricher_2.0 @ ed86def454acaef1e
 - scene scores:     `notebooks/data/finalMatchYelp.csv`
 - matching phrases: `google_places_enricher_2_0/static/data/input/yelp_phrases.csv`
 
-Not tracked by git (`data/external/` is ignored). Override the location with
+The code that prepares the other real inputs of the pipeline (`gplaces_pois.parquet`, `review_gplaces.duckdb`) from the UCSD Google Local Reviews files is in the same repository (github.com/diegookawa/google_places_enricher_2.0). This table is not redistributed with the dataset; obtain it from that repository.
+
+The CSV is not tracked by git (`data/external/` is ignored). Override the location with
 the `CULTURAL_SCENES_YELP` environment variable.

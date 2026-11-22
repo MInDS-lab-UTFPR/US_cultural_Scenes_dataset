@@ -7,9 +7,6 @@ authors:
     given-names: "Gustavo H."
     orcid: "https://orcid.org/0009-0002-2003-4040"
     affiliation: "Universidade Tecnológica Federal do Paraná"
-  - family-names: "Gubert"
-    given-names: "Fernanda R."
-    affiliation: "Universidade Tecnológica Federal do Paraná"
   - family-names: "Silver"
     given-names: "Daniel"
     orcid: "https://orcid.org/0000-0002-6242-8235"
@@ -22,11 +19,11 @@ authors:
     orcid: "https://orcid.org/0000-0001-6994-8076"
     affiliation: "Universidade Tecnológica Federal do Paraná"
 version: "1.0.0"
-license: CC-BY-4.0
+license: CC-BY-NC-4.0
 repository-code: "https://github.com/MInDS-lab-UTFPR/US_cultural_Scenes_dataset"
 # TODO at deposit time: add `doi` and `date-released` once the Zenodo record is published.
-# TODO: confirm author order and affiliations (taken from release/zenodo/zenodo_creators.json).
-# The code is released under MIT (see LICENSE); the data under CC BY 4.0 (see data/LICENSE).
+# Authors: Santos, Silver, Clark, Silva (Gubert removed from this list at the authors' request; the README BibTeX and the manuscript still list her: confirm).
+# The code is released under MIT (see LICENSE); the data under CC BY-NC 4.0 (see data/LICENSE).
 references:
   - type: article
     title: "Urban Cultural Signature with Web Data: A Case Study with Google Places Venues"

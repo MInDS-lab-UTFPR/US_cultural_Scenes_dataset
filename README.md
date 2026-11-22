@@ -1,6 +1,6 @@
 # U.S. Cultural Scenes dataset
 
-[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](data/LICENSE)
+[![Data: CC BY-NC 4.0](https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey.svg)](data/LICENSE)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Status: pre-release](https://img.shields.io/badge/status-pre--release-orange.svg)](#status)
 
@@ -194,13 +194,15 @@ This runs steps 00-10 and 15 on the synthetic toy source (steps 11-14, the embed
 
 ## License
 
-Code: MIT ([`LICENSE`](LICENSE)). Released datasets: CC BY 4.0 ([`data/LICENSE`](data/LICENSE)). Source-level Google Places records and review text are not redistributed.
+Code: MIT ([`LICENSE`](LICENSE)). Released datasets: CC BY-NC 4.0 ([`data/LICENSE`](data/LICENSE)). Source-level Google Places records and review text are not redistributed.
+
+**Terms of the source data.** The Google Local Reviews (2021) dataset states no licence or terms of use on its page, only a request to cite two papers (see Acknowledgements). We release only aggregates (area-level scores, venue and category counts, and a category-to-score table), with no venue records, coordinates, review text or user identifiers, and we chose a non-commercial licence for them as a conservative choice. Users are responsible for complying with Google's terms for the underlying content.
 
 ## Acknowledgements
 
 Venue data come from Google Places, as released in the Google Local Reviews (2021) dataset of the UCSD McAuley Lab. Category scores build on the Scenes coding of Silver & Clark (2016).
 
-The Google Local Reviews (2021) dataset (<https://mcauleylab.ucsd.edu/public_datasets/gdrive/googlelocal/>) asks users to cite: Li, J., Shang, J. & McAuley, J. (2022), "UCTopic: Unsupervised Contrastive Learning for Phrase Representations and Topic Mining", ACL 2022; and Yan, A., He, Z., Li, J., Zhang, T. & McAuley, J. (2023), "Personalized Showcases: Generating Multi-Modal Explanations for Recommendations", SIGIR 2023. The page states no licence or terms of use. [TODO authors: add the terms paragraph, see the review notes.]
+The Google Local Reviews (2021) dataset (<https://mcauleylab.ucsd.edu/public_datasets/gdrive/googlelocal/>) asks users to cite: Li, J., Shang, J. & McAuley, J. (2022), "UCTopic: Unsupervised Contrastive Learning for Phrase Representations and Topic Mining", ACL 2022; and Yan, A., He, Z., Li, J., Zhang, T. & McAuley, J. (2023), "Personalized Showcases: Generating Multi-Modal Explanations for Recommendations", SIGIR 2023. The page states no licence or terms of use (see Licence).
 
 This study was supported by the Conselho Nacional de Desenvolvimento Científico e Tecnológico (CNPq; processes 314603/2023-9, 441444/2023-7 and 444724/2024-9). This research is also part of INCT TILD-IAR, funded by CNPq (process 408490/2024-1).
 
