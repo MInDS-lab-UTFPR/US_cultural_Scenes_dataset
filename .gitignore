@@ -23,7 +23,10 @@ examples/
 
 # NHGIS ACS population extract is locally supplied and is not redistributed.
 data/nghis/nghis_population_us_csv.zip
-data/external/
+data/external/*
+!data/external/yelp/
+data/external/yelp/*
+!data/external/yelp/README.md
 
 # Local atlas application and generated research assets
 website/node_modules/
