@@ -1,4 +1,4 @@
-# Cultural Scenes Database — local map
+# Cultural Scenes dataset — local map
 
 Vite + React + TypeScript, with MapLibre GL JS. Defaults to Neighborliness in 2021. No account, map API key, or running application backend is required. No deployment is performed by these commands.
 

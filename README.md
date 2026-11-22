@@ -1,4 +1,4 @@
-# U.S. Cultural Scenes Database
+# U.S. Cultural Scenes dataset
 
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](data/LICENSE)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
@@ -26,7 +26,7 @@ Researchers on the Scenes project coded venue categories (for example "Coffee sh
 
 ## Status
 
-The repository contains the processing code, a synthetic toy dataset (`data/processed/toy/`) and the validation summaries in `results/`. The toy files use the release filenames, schema and column order, so the code and Quickstart run end to end on them. The files listed under [Data](#data) are the full release; they are not in this repository but are deposited on Zenodo as the record *U.S. Cultural Scenes database* (version 1.0.0). The record is still a draft that has not been published, so it has no public link yet; its DOI and download link will be added here and to `CITATION.cff` when it is.
+The repository contains the processing code, a synthetic toy dataset (`data/processed/toy/`) and the validation summaries in `results/`. The toy files use the release filenames, schema and column order, so the code and Quickstart run end to end on them. The files listed under [Data](#data) are the full release; they are not in this repository but are deposited on Zenodo as the record *U.S. Cultural Scenes dataset* (version 1.0.0). The record is still a draft that has not been published, so it has no public link yet; its DOI and download link will be added here and to `CITATION.cff` when it is.
 
 ## Data
 

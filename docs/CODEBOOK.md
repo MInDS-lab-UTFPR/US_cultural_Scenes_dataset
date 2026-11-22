@@ -1,6 +1,6 @@
-# U.S. Cultural Scenes Atlas — Codebook
+# U.S. Cultural Scenes dataset — Codebook
 
-This document explains the variables in the public U.S. Cultural Scenes Atlas in plain language. It is intended for users who want to understand and use the data without reading the processing code.
+This document explains the variables in the public U.S. Cultural Scenes dataset in plain language. It is intended for users who want to understand and use the data without reading the processing code.
 
 ## What the scores measure
 
@@ -106,5 +106,6 @@ Do **not** interpret this as a statement about the personalities, beliefs, or id
 ## Sources
 
 - Silver, D. & Clark, T. N. (2016). *Scenescapes: How Qualities of Place Shape Social Life*. University of Chicago Press.
-- Gubert, F. R., Santos, G. H., Delgado, M., Silver, D., & Silva, T. H. (2025). “Culture Fingerprint: Identification of Culturally Similar Urban Areas Using Google Places Data.” In *Social Networks Analysis and Mining, ASONAM 2024*, LNCS 15212. Springer. https://doi.org/10.1007/978-3-031-78538-2_25
+- Gubert, F. R., Santos, G. H., Delgado, M., Silver, D., & Silva, T. H. (2025). “Urban Cultural Signature with Web Data: A Case Study with Google Places Venues.” *Journal of Internet Services and Applications*, 16(1), 388–406. https://doi.org/10.5753/jisa.2025.5155
+- Earlier use: Gubert, F. R., et al. (2024). “Culture Fingerprint: Identification of Culturally Similar Urban Areas Using Google Places Data.” *ASONAM 2024*, LNCS 15212, Springer. https://doi.org/10.1007/978-3-031-78538-2_25
 

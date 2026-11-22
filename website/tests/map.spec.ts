@@ -126,7 +126,7 @@ test("real nationwide map, synchronized controls, details, and desktop layout", 
   ]);
   await expect(research).toHaveURL(/about\.html$/);
   await expect(research.getByRole("heading", { level: 1 })).toContainText(
-    "Cultural Scenes Database",
+    "Cultural Scenes Dataset",
   );
   await expect(
     research.getByRole("heading", { name: "How the database is built." }),
@@ -138,7 +138,7 @@ test("real nationwide map, synchronized controls, details, and desktop layout", 
     ).toHaveCount(5);
   }
   await expect(
-    page.getByRole("link", { name: "Cultural Scenes Database home" }),
+    page.getByRole("link", { name: "Cultural Scenes Dataset home" }),
   ).toBeVisible();
   expect(
     await page
@@ -225,10 +225,10 @@ test("research page loads directly and links back to the database", async ({
 }) => {
   await page.goto("/about.html");
   await expect(page).toHaveTitle(
-    "About the research — Cultural Scenes Database",
+    "About the research — Cultural Scenes Dataset",
   );
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Cultural Scenes Database",
+    "Cultural Scenes Dataset",
   );
   for (const id of [
     "overview",

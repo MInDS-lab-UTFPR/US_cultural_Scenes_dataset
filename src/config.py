@@ -1,4 +1,4 @@
-"""Central path configuration for the Cultural Scenes Atlas pipeline.
+"""Central path configuration for the U.S. Cultural Scenes dataset pipeline.
 
 Every pipeline script is run with ``--source {toy,real}``. Toy paths point at
 the small, synthetic, no-Google-content sample committed in this repo

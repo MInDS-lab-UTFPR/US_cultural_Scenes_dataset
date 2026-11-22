@@ -13,8 +13,8 @@
 export const site = {
   /** Shown in the wordmark; `us` is set in italics. */
   nameUs: "U.S.",
-  nameRest: "Cultural Scenes Database",
-  homeLabel: "Cultural Scenes Database home",
+  nameRest: "Cultural Scenes Dataset",
+  homeLabel: "Cultural Scenes Dataset home",
   logoAlt: "U.S. Cultural Scenes logo",
   repoUrl: "https://github.com/MInDS-lab-UTFPR/US_cultural_Scenes_dataset",
   contactEmail: "gustavohenriquesantos@alunos.utfpr.edu.br",
@@ -294,21 +294,21 @@ export const about = {
         art: "card-geographic",
         kicker: "NATIONWIDE",
         title: "Where does a neighborhood begin and end?",
-        text: "Where we draw neighborhood boundaries can shape how we understand local culture. To account for this, we provide the U.S. Cultural Scenes Database in five spatial representations: Census Tracts, ZIP Code areas, and three resolutions of the H3 hierarchical hexagonal grid (average cell areas of 36.13 km², 5.16 km², and 0.737 km²). Our paper explores how different spatial units influence the analysis of cultural scenes." 
+        text: "Where we draw neighborhood boundaries can shape how we understand local culture. To account for this, we provide the U.S. Cultural Scenes Dataset in five spatial representations: Census Tracts, ZIP Code areas, and three resolutions of the H3 hierarchical hexagonal grid (average cell areas of 36.13 km², 5.16 km², and 0.737 km²). Our paper explores how different spatial units influence the analysis of cultural scenes." 
         // "H3 hexagons (a grid that does not depend on administrative boundaries) at three sizes; Census ZIP Code Tabulation Areas; and Census tracts. This explorer displays the ZCTA product, with 32,083 distinct areas across all years (31,034 in 2021).",
       },
       {
         art: "card-observations",
         kicker: "LONGITUDINAL",
         title: "How culture evolves?",
-        text: "The U.S. Cultural Scenes database provides yearly cultural snapshots of the U.S. We use more than 600 million Google Places reviews to estimate when each venue was active to track the cultural evolution." 
+        text: "The U.S. Cultural Scenes dataset provides yearly cultural snapshots of the U.S. We use more than 600 million Google Places reviews to estimate when each venue was active to track the cultural evolution." 
         // Each record contains fifteen scene scores, the number of active venues, and the number of represented amenity categories. The ZCTA panel contains 213,871 area-year records.",
       },
       {
         art: "card-methods",
         kicker: "REUSABLE",
         title: "Data and methods",
-        text: "The U.S. Cultural Scenes database releases the Scenes scores for each area and year; It also provides a table to map every Google Places category to its 15 scenes scores, and the code to apply it to different POI sources.", 
+        text: "The U.S. Cultural Scenes dataset releases the Scenes scores for each area and year; It also provides a table to map every Google Places category to its 15 scenes scores, and the code to apply it to different POI sources.", 
         // "The release includes scores for each area and year and the table that gives every Google Places category its 15 scores. Source establishments, review text, and user identifiers are not redistributed.",
       },
     ],
@@ -397,6 +397,6 @@ export const about = {
     button: "Email the corresponding author",
   },
   footer:
-    "Cultural Scenes Database · 2015–2021 · Boundaries: U.S. Census TIGER/Line ZCTA520 · Venue data: Google Places, via the UCSD McAuley Lab Google Local Reviews (2021) · Data: CC BY 4.0 ·\n Interface, artwork and parts of the code were produced with AI tools (Codex, Claude) under the authors’ direction;",
+    "Cultural Scenes Dataset · 2015–2021 · Boundaries: U.S. Census TIGER/Line ZCTA520 · Venue data: Google Places, via the UCSD McAuley Lab Google Local Reviews (2021) · Data: CC BY 4.0 ·\n Interface, artwork and parts of the code were produced with AI tools (Codex, Claude) under the authors’ direction;",
   backToTop: "Back to top ↑",
 };
