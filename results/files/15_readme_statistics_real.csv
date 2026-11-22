@@ -9,3 +9,10 @@ dim_sd_min,0.0351
 dim_sd_max,0.1029
 median_year_to_year_change_ge50,0.0515
 median_between_area_distance_ge50,0.2672
+zcta_years_by_year_min,27415
+zcta_years_by_year_max,31798
+share_codes_equal_3_in_mapping,0.7809
+model_change_median_distance_min,0.0809
+model_change_median_distance_max,0.1088
+model_change_median_r_deviation_min,0.8493
+model_change_median_r_deviation_max,0.9126

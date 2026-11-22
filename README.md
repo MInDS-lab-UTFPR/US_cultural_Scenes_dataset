@@ -4,7 +4,7 @@
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Status: pre-release](https://img.shields.io/badge/status-pre--release-orange.svg)](#status)
 
-How glamorous, neighborly, local or traditional does a place feel, judged by the kinds of venues found there? This database scores U.S. ZIP code areas, census tracts and hexagonal grid cells on the 15 dimensions of Scenes Theory (Silver & Clark, 2016), for each year from 2015 to 2021, using about 5 million venues listed on Google Maps (shops, restaurants, churches, schools, offices and so on). Each score describes the venues of an area in a year; it says nothing directly about the people who live there. **The full data files are not yet public** (see [Status](#status)); this repository holds the code, a synthetic sample and the validation results.
+How glamorous, neighborly, local or traditional does a place feel, judged by the kinds of venues found there? This dataset scores U.S. ZIP code areas, census tracts and hexagonal grid cells on the 15 dimensions of Scenes Theory (Silver & Clark, 2016), for each year from 2015 to 2021, using about 5 million venues listed on Google Maps (shops, restaurants, churches, schools, offices and so on). Each score describes the venues of an area in a year; it says nothing directly about the people who live there. **The full data files are not yet public** (see [Status](#status)); this repository holds the code, a synthetic sample and the validation results.
 
 *Much of the code, the interactive atlas and its artwork, and the wording of this README were produced with AI tools under the authors' direction. See [AI assistance](#ai-assistance).*
 
@@ -22,7 +22,7 @@ Scenes Theory starts from the idea that culture is a system of symbols and meani
 - **Authenticity**: the grounds on which places and identities are felt to be genuine or fake.
 - **Legitimacy**: the principles by which ways of life are judged right or wrong.
 
-Researchers on the Scenes project coded venue categories (for example "Coffee shop" or "Hotel") by hand from 1 to 5 on each dimension, where 3 means the category says nothing either way. Most codes are 3 (78% in the mapping table). A place's score on a dimension is the average over its venues, so place scores stay close to 3: in ZIP code areas with at least 50 venues, 95% of scores lie between 2.78 and 3.18 ([`results/files/15_readme_statistics_real.csv`](results/files/15_readme_statistics_real.csv)). Read a score as relatively more or less glamorous (or neighborly, and so on) than other places, not as a position on the full 1–5 range. [The table in the Schema section](#schema) says what each dimension means at both ends.
+Researchers on the Scenes project coded venue categories (for example "Coffee shop" or "Hotel") by hand from 1 to 5 on each dimension, where 3 means the category says nothing either way. Most codes are 3 (78% in the mapping table; [`results/files/15_readme_statistics_real.csv`](results/files/15_readme_statistics_real.csv)). A place's score on a dimension is the average over its venues, so place scores stay close to 3: in ZIP code areas with at least 50 venues, 95% of scores lie between 2.78 and 3.18 ([`results/files/15_readme_statistics_real.csv`](results/files/15_readme_statistics_real.csv)). Read a score as relatively more or less glamorous (or neighborly, and so on) than other places, not as a position on the full 1–5 range. [The table in the Schema section](#schema) says what each dimension means at both ends.
 
 ## Status
 
@@ -30,7 +30,7 @@ The repository contains the processing code, a synthetic toy dataset (`data/proc
 
 ## Data
 
-The venues and reviews come from the Google Local Reviews (2021) dataset of the UCSD McAuley Lab (4,963,111 venues; reviews through September 2021). Coverage is the 50 states and the District of Columbia, 2015–2021. One row is one area in one year; an area with no active venue in a year has no row for that year.
+The venues and reviews come from the Google Local Reviews (2021) dataset of the UCSD McAuley Lab (4,963,111 venues, of which 4,926,472 lie in the 50 states and the District of Columbia and have scores; reviews through September 2021; stage counts in [`results/files/15_venue_attrition_real.csv`](results/files/15_venue_attrition_real.csv)). Coverage is the 50 states and the District of Columbia, 2015–2021. One row is one area in one year; an area with no active venue in a year has no row for that year.
 
 | File | Geography | Rows | Areas | Median venues per row | When to use it |
 |---|---|---:|---:|---:|---|
@@ -131,7 +131,7 @@ The manuscript reports these checks in full; the code and summaries are in `src/
 *Temporal stability. (a) Mean Euclidean distance between consecutive yearly scene vectors per H3 resolution-6 cell. (b) Active venues per state, 2015–2021. (c) Change against venues per cell: cells with few venues change most.*
 
 - **Spatial resolution.** Finer H3 cells can differ from their parent cell even when the parent has many venues, so coarser units can hide local variation. Check key findings at more than one resolution.
-- **Choice of embedding model.** We re-ran step 2 with five other embedding models. Measured over all venues, 71–81% get exactly the same scores. For ZIP code areas with at least 50 venues, the scores move by a median of 0.08–0.11 (distance over the 15 dimensions), about a third of the median difference between two such areas, and the pattern of what makes each area distinctive stays similar (median correlation 0.85–0.91). Areas with few venues move much more. The change is spread over many categories: the 50 whose reassignment matters most (by venues times distance) account for about half of it. Some frequent categories are matched differently by different models; for example, the released mapping gives "Coffee shop" the scores of Yelp's "Beverage Store", while four of the five alternatives choose "Coffeeshops". These comparisons show how far the models disagree, not which is right. See notebooks `05`, `06_spatial_model_sensitivity` and `07`.
+- **Choice of embedding model.** We re-ran step 2 with five other embedding models. Measured over all venues, 71–81% get exactly the same scores. For ZIP code areas with at least 50 venues (reference year 2019, [`results/files/15_readme_statistics_real.csv`](results/files/15_readme_statistics_real.csv)), the scores move by a median of 0.08–0.11 (distance over the 15 dimensions), about a third of the median difference between two such areas, and the pattern of what makes each area distinctive stays similar (median correlation 0.85–0.91). Areas with few venues move much more. The change is spread over many categories: the 50 whose reassignment matters most (by venues times distance) account for about half of it. Some frequent categories are matched differently by different models; for example, the released mapping gives "Coffee shop" the scores of Yelp's "Beverage Store", while four of the five alternatives choose "Coffeeshops". These comparisons show how far the models disagree, not which is right. See notebooks `05`, `06_spatial_model_sensitivity` and `07`.
 
 ## Limitations
 
@@ -175,7 +175,7 @@ Cite the Zenodo record and its exact version (currently 1.0.0) once the DOI is p
 ## Reproduce
 
 ```bash
-conda env create -f environment.yml && conda activate cultural-scenes-atlas   # or: pip install -r requirements.txt (pandas, pyarrow, duckdb, ...)
+conda env create -f environment.yml && conda activate cultural-scenes-atlas   # or: pip install -r requirements.txt; steps 11-14 also need `requirements-embeddings.txt`
 ./src/run_toy.sh
 ```
 

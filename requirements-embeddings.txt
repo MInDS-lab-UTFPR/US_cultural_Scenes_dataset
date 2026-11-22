@@ -1,0 +1,6 @@
+# Only for step 11 (alternative embedding models) and for matching new categories (step 03 extension).
+# Versions used for the released comparison (results/files/11_models_real.json).
+# Install after requirements.txt:  pip install -r requirements-embeddings.txt
+# torch is large (GPU builds several GB); pick the build for your CUDA version from pytorch.org.
+sentence-transformers==6.1.0
+torch==2.14.1

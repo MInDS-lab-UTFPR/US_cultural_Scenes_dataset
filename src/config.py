@@ -130,11 +130,11 @@ REAL_YELP_CSV = Path(
     )
 )
 
-# Analysis runs on a single GPU. The default is the RTX A6000 of the original
-# development machine (by UUID, which is stable across enumeration orders);
-# override with CULTURAL_SCENES_CUDA_DEVICE (a UUID, or "" for CPU).
+# GPU for step 11. By default the visible GPUs are left as they are (torch uses the first one, or the CPU).
+# Set CULTURAL_SCENES_CUDA_DEVICE to a GPU index or UUID to restrict step 11 to one device, or to an
+# empty value to force the CPU. The released comparison used an RTX A6000.
 ENV_CUDA_DEVICE = "CULTURAL_SCENES_CUDA_DEVICE"
-CUDA_DEVICE = os.environ.get(ENV_CUDA_DEVICE, "GPU-29a455ba-2167-5b0b-1d1d-06a357aeaf70")
+CUDA_DEVICE = os.environ.get(ENV_CUDA_DEVICE)  # None: do not restrict
 
 # Embedding models compared for the Yelp -> Google hop. The first entry is the
 # baseline that produced the released mapping table. `prefix` is prepended to

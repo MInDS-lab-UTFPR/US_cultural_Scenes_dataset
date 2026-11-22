@@ -9,7 +9,7 @@ leaf vector, so the hop is a pure nearest-neighbour assignment. Here the
 embedding model is swapped (config.MAPPING_MODELS) and everything else is kept
 fixed: same Yelp leaves, same Yelp scene vectors, same Google category list.
 
-Requires the embedding packages (torch, sentence-transformers; see requirements.txt) and
+Requires the embedding packages (torch, sentence-transformers; see requirements-embeddings.txt) and
 runs on a single GPU (config.CUDA_DEVICE).
 
 Input:  <mapping> (csv; supplies the Google category list), Yelp categories csv
@@ -33,8 +33,9 @@ from config import (
     get_paths,
 )
 
-# Restrict visible GPUs before torch is imported.
-os.environ["CUDA_VISIBLE_DEVICES"] = CUDA_DEVICE
+# Restrict visible GPUs before torch is imported (only when a device is configured).
+if CUDA_DEVICE is not None:
+    os.environ["CUDA_VISIBLE_DEVICES"] = CUDA_DEVICE
 
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
@@ -115,7 +116,7 @@ def main() -> None:
     meta = {
         "source": args.source,
         "device": device_name,
-        "cuda_visible_devices": CUDA_DEVICE,
+        "cuda_visible_devices": CUDA_DEVICE if CUDA_DEVICE is not None else os.environ.get("CUDA_VISIBLE_DEVICES"),
         "torch": torch.__version__,
         "sentence_transformers": sentence_transformers.__version__,
         "n_google_categories": len(categories),

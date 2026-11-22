@@ -1,5 +1,6 @@
 # Create with:  conda env create -f environment.yml    (run from the repository root)
-# The packages are listed once, in requirements.txt.
+# The packages are listed once, in requirements.txt. For steps 11-14 also run:
+#   pip install -r requirements-embeddings.txt
 name: cultural-scenes-atlas
 channels:
   - conda-forge
