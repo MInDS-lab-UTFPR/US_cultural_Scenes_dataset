@@ -129,7 +129,7 @@ test("real nationwide map, synchronized controls, details, and desktop layout", 
     "Cultural Scenes Dataset",
   );
   await expect(
-    research.getByRole("heading", { name: "How the database is built." }),
+    research.getByRole("heading", { name: "How the scores are made" }),
   ).toBeVisible();
   await research.close();
   for (const family of ["Theatricality", "Authenticity", "Legitimacy"]) {
@@ -220,7 +220,7 @@ test("unsupported WebGL shows a useful fallback", async ({ page }) => {
   });
 });
 
-test("research page loads directly and links back to the database", async ({
+test("research page loads directly and links back to the dataset", async ({
   page,
 }) => {
   await page.goto("/about.html");

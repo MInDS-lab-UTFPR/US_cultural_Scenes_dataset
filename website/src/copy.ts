@@ -194,10 +194,10 @@ export const app = {
   },
   status: {
     loading: (what: string) => `Loading ${what}…`,
-    theDatabase: "the database",
+    theDatabase: "the dataset",
   },
   error: {
-    title: "Unable to load the database",
+    title: "Unable to load the dataset",
     retry: "Retry",
   },
 };
@@ -378,7 +378,7 @@ export const about = {
   },
   citation: {
     kicker: "Paper & release",
-    title: "The research behind the database.",
+    title: "The research behind the dataset.",
     cardEyebrow: "MANUSCRIPT",
     paperTitle:
       "Spatiotemporal cultural scene indicators for the United States from Google Places data",
