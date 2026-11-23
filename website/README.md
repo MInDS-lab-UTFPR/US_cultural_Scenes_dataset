@@ -35,7 +35,7 @@ npm run preview
 
 The production build is static. `SITE_BASE=/repository-name/ npm run build` builds for a GitHub Pages project subpath. The default relative base also supports deployment under a subdirectory.
 
-`VITE_DATA_BASE_URL=https://your-data-domain/atlas/v1/ npm run build` switches the asset origin for a future R2 deployment. That location must expose `manifest.json` and its referenced files with browser CORS access. There is no Zenodo, R2, or GitHub publishing integration in this iteration.
+`VITE_DATA_BASE_URL=https://your-data-domain/atlas/v1/ npm run build` switches the asset origin (the atlas currently reads its ZCTA display copy from an R2 bucket; the citable dataset is the Zenodo record, doi:10.5281/zenodo.23645534). That location must expose `manifest.json` and its referenced files with browser CORS access. The About page links the Zenodo record; there is no automatic Zenodo or GitHub publishing integration.
 
 ## Data contract and behavior
 
@@ -49,7 +49,7 @@ Desktop targets are 1440×900 and 1280×720. Narrow screens retain a minimum-wid
 
 ## Provenance and licenses
 
-- Scene data: the local public-release candidate, aggregated ZCTA panel, 2015–2021; CC BY-NC 4.0 as documented in the repository.
+- Scene data: the aggregated ZCTA panel of the released dataset (display copy), 2015–2021; CC BY-NC 4.0 as documented in the repository.
 - Boundaries: U.S. Census Bureau, 2025 TIGER/Line ZCTA520 and states.
 - Labels: Natural Earth, public-domain populated places; fetched from the Natural Earth vector repository. Only U.S. places with scale rank ≤4 are included.
 - Application code: repository MIT license. Paper metadata comes from the manuscript. Unreleased publication/DOI links are intentionally absent.

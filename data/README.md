@@ -4,9 +4,9 @@ This directory documents the datasets produced by the pipeline in `src/`
 for the **U.S. Cultural Scenes dataset** Data Descriptor. **Most data files are not included here** —
 either because they're small synthetic fixtures used to demonstrate the
 pipeline (`data/raw/toy/`, `data/processed/toy/`, both committed), or because
-they're real release-candidate outputs pending deposit at a data repository
-with a DOI (`data/processed/real/`, gitignored — see *Data Availability*
-below).
+they're the real release products, deposited on Zenodo
+(doi:10.5281/zenodo.23645534) and not duplicated here (`data/processed/real/`,
+gitignored — see *Data Availability* below).
 
 ## What this dataset is (and isn't)
 
@@ -112,7 +112,7 @@ mapping table (4,569 categories) lives outside this repository; see
 
 ## Data Availability
 
-**Open** (this repository + companion data-repository deposit):
+**Open** (this repository + the Zenodo deposit, doi:10.5281/zenodo.23645534, version 1.0.0):
 - H3 r6/r7/r8, ZCTA, and tract scene datasets (`urban_scenes_*.parquet`)
 - Category-to-scene mapping table
 - This data dictionary and the full processing code in `src/`

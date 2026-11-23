@@ -2,9 +2,9 @@
 
 [![Data: CC BY-NC 4.0](https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey.svg)](data/LICENSE)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
-[![Status: pre-release](https://img.shields.io/badge/status-pre--release-orange.svg)](#status)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23645534-blue.svg)](https://doi.org/10.5281/zenodo.23645534)
 
-How glamorous, neighborly, local or traditional does a place feel, judged by the kinds of venues found there? This dataset scores U.S. ZIP code areas, census tracts and hexagonal grid cells on the 15 dimensions of Scenes Theory (Silver & Clark, 2016), for each year from 2015 to 2021, using about 5 million venues listed on Google Maps (shops, restaurants, churches, schools, offices and so on). Each score describes the venues of an area in a year; it says nothing directly about the people who live there. **The full data files are not yet public** (see [Status](#status)); this repository holds the code, a synthetic sample and the validation results.
+How glamorous, neighborly, local or traditional does a place feel, judged by the kinds of venues found there? This dataset scores U.S. ZIP code areas, census tracts and hexagonal grid cells on the 15 dimensions of Scenes Theory (Silver & Clark, 2016), for each year from 2015 to 2021, using about 5 million venues listed on Google Maps (shops, restaurants, churches, schools, offices and so on). Each score describes the venues of an area in a year; it says nothing directly about the people who live there. **The full data files are deposited on Zenodo, doi:[10.5281/zenodo.23645534](https://doi.org/10.5281/zenodo.23645534)** (see [Status](#status)); this repository holds the code, a synthetic sample and the validation results.
 
 *Much of the code, the interactive atlas and its artwork, and the wording of this README were produced with AI tools under the authors' direction. See [AI assistance](#ai-assistance).*
 
@@ -26,7 +26,7 @@ Researchers on the Scenes project coded venue categories (for example "Coffee sh
 
 ## Status
 
-The repository contains the processing code, a synthetic toy dataset (`data/processed/toy/`) and the validation summaries in `results/`. The toy files use the release filenames, schema and column order, so the code and Quickstart run end to end on them. The files listed under [Data](#data) are the full release; they are not in this repository but are deposited on Zenodo as the record *U.S. Cultural Scenes dataset* (version 1.0.0). The record is still a draft that has not been published, so it has no public link yet; its DOI and download link will be added here and to `CITATION.cff` when it is.
+The repository contains the processing code, a synthetic toy dataset (`data/processed/toy/`) and the validation summaries in `results/`. The toy files use the release filenames, schema and column order, so the code and Quickstart run end to end on them. The files listed under [Data](#data) are the full release; they are not in this repository but are deposited on Zenodo as the record *U.S. Cultural Scenes dataset* (version 1.0.0, published 2026-11-23, doi:[10.5281/zenodo.23645534](https://doi.org/10.5281/zenodo.23645534)). The ZCTA panel is also shown by the interactive atlas as an unversioned display copy; the citable version is the Zenodo record.
 
 ## Data
 
@@ -170,7 +170,18 @@ The category mapping follows:
 
 An earlier use of the same venue data is Gubert et al., "Culture Fingerprint: Identification of Culturally Similar Urban Areas Using Google Places Data", ASONAM 2024 (LNCS 15212, doi:10.1007/978-3-031-78538-2_25).
 
-Cite the Zenodo record and its exact version (currently 1.0.0) once the DOI is public.
+Cite the dataset record and its exact version (currently 1.0.0):
+
+```bibtex
+@dataset{santos2026scenes_data,
+  title     = {U.S. Cultural Scenes dataset},
+  author    = {Santos, Gustavo H. and Silver, Daniel and Clark, Terry N. and Silva, Thiago H.},
+  year      = {2026},
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.23645534}
+}
+```
 
 ## Reproduce
 

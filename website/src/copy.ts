@@ -17,6 +17,8 @@ export const site = {
   homeLabel: "Cultural Scenes Dataset home",
   logoAlt: "U.S. Cultural Scenes logo",
   repoUrl: "https://github.com/MInDS-lab-UTFPR/US_cultural_Scenes_dataset",
+  dataDoi: "10.5281/zenodo.23645534",
+  dataUrl: "https://doi.org/10.5281/zenodo.23645534",
   contactEmail: "gustavohenriquesantos@alunos.utfpr.edu.br",
 };
 
@@ -385,7 +387,8 @@ export const about = {
     authors:
       "Gustavo H. Santos, Daniel Silver, Terry N. Clark, and Thiago H. Silva.",
     release:
-      "The versioned research downloads and dataset DOI are being prepared for a Zenodo release. Publication and citation links will be added when available.",
+      "The dataset (version 1.0.0) is deposited on Zenodo, doi:10.5281/zenodo.23645534. Cite the dataset record and its version.",
+    dataButton: "Dataset on Zenodo",
     codeButton: "Source code on GitHub",
     theoryCredit: "Theoretical foundation: Silver & Clark (2016), ",
     theoryBook: "Scenescapes: How Qualities of Place Shape Social Life.",

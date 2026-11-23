@@ -21,7 +21,8 @@ authors:
 version: "1.0.0"
 license: CC-BY-NC-4.0
 repository-code: "https://github.com/MInDS-lab-UTFPR/US_cultural_Scenes_dataset"
-# TODO at deposit time: add `doi` and `date-released` once the Zenodo record is published.
+doi: "10.5281/zenodo.23645534"
+date-released: "2026-11-23"
 # Authors: Santos, Silver, Clark, Silva (Gubert removed from this list at the authors' request; the README BibTeX and the manuscript still list her: confirm).
 # The code is released under MIT (see LICENSE); the data under CC BY-NC 4.0 (see data/LICENSE).
 references:

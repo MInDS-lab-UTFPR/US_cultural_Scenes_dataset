@@ -206,6 +206,14 @@ function Research() {
             >
               {t.citation.codeButton} <span aria-hidden="true">↗</span>
             </a>
+            <a
+              className="research-button"
+              href={site.dataUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.citation.dataButton} <span aria-hidden="true">↗</span>
+            </a>
           </div>
           <p className="theory-credit">
             {t.citation.theoryCredit}
