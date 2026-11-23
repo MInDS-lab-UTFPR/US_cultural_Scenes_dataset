@@ -147,7 +147,7 @@ The manuscript reports these checks in full; the code and summaries are in `src/
 ```bibtex
 @unpublished{santos2026scenes,
   title  = {Spatiotemporal cultural scene indicators for the United States from Google Places data},
-  author = {Santos, Gustavo H. and Gubert, Fernanda R. and Silver, Daniel and Clark, Terry N. and Silva, Thiago H.},
+  author = {Santos, Gustavo H. and Silver, Daniel and Clark, Terry N. and Silva, Thiago H.},
   year   = {2026},
   note   = {Manuscript in preparation}
 }
