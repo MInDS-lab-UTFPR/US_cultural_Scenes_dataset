@@ -1,36 +1,54 @@
+<p align="center"><img src="docs/img/header.png" width="440" alt="U.S. Cultural Scenes Dataset"></p>
+
 # U.S. Cultural Scenes dataset
 
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](data/LICENSE)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23645534-blue.svg)](https://doi.org/10.5281/zenodo.23645534)
 
-How glamorous, neighborly, local or traditional does a place feel, judged by the kinds of venues found there? This dataset scores U.S. ZIP code areas, census tracts and hexagonal grid cells on the 15 dimensions of Scenes Theory (Silver & Clark, 2016), for each year from 2015 to 2021, using about 5 million venues listed on Google Maps (shops, restaurants, churches, schools, offices and so on). Each score describes the venues of an area in a year; it says nothing directly about the people who live there. **The full data files are deposited on Zenodo, doi:[10.5281/zenodo.23645534](https://doi.org/10.5281/zenodo.23645534)** (see [Status](#status)); this repository holds the code, a synthetic sample and the validation results.
+*How glamorous, neighborly, local or traditional does a place feel, judged by the kinds of venues found there?*
+
+This dataset scores **U.S. ZIP code areas, census tracts and hexagonal grid cells** on the **15 dimensions of Scenes Theory** (Silver & Clark, 2016), for **each year from 2015 to 2021**, using about **5 million venues** listed on Google Maps (shops, restaurants, churches, schools, offices and so on). Each score describes the *venues* of an area in a year; it says nothing directly about the people who live there.
+
+**The full data files are deposited on Zenodo, doi:[10.5281/zenodo.23645534](https://doi.org/10.5281/zenodo.23645534)** (see [Status](#status)); this repository holds the code, a synthetic sample and the validation results.
 
 *Much of the code, the interactive atlas and its artwork, and the wording of this README were produced with AI tools under the authors' direction. See [AI assistance](#ai-assistance).*
 
-![Neighborliness across U.S. ZIP code areas, 2021](docs/img/atlas-neighborliness-2021.jpg)
+![Neighborliness by U.S. state, 2021](docs/img/neighborliness-by-state-2021.jpg)
 
-*Neighborliness, 2021, on the atlas's overview grid (H3 resolution-4 hexagons, about 1,800 km², averaged from the released resolution-6 cells; this grid is not a released product). Map from the atlas in [`website/`](website/).*
+*Neighborliness, 2021: venue-weighted mean score of each state's active venues (teal = lower, vermilion = higher; classes are centered on the median state, so colors show differences between states, not absolute levels). Alaska and Hawaii are omitted here but shown in the atlas. The same data are explorable at ZIP code scale in the atlas in [`website/`](website/).*
 
 [What the scores mean](#what-the-scores-mean) · [Data](#data) · [Schema](#schema) · [Quickstart](#quickstart) · [Method](#method) · [Validation](#validation) · [Limitations](#limitations) · [Citation](#citation) · [Reproduce](#reproduce) · [License](#license)
 
 ## What the scores mean
 
-Scenes Theory starts from the idea that culture is a system of symbols and meanings expressed in everyday activities and organizations. A cluster of tattoo parlors and piercing studios suggests a more *transgressive* place. A cluster of elementary schools, community centers and playgrounds suggests a more *neighborly* and *local* one. The theory describes a place by 15 dimensions, in three groups:
+Scenes Theory starts from the idea that *culture is a system of symbols and meanings expressed in everyday activities and organizations*. A cluster of tattoo parlors and piercing studios suggests a more *transgressive* place; a cluster of elementary schools, community centers and playgrounds suggests a more *neighborly* and *local* one. The theory describes a place by **15 dimensions**, in three groups:
 
 - **Theatricality**: styles of public performance and self-presentation.
 - **Authenticity**: the grounds on which places and identities are felt to be genuine or fake.
 - **Legitimacy**: the principles by which ways of life are judged right or wrong.
 
-Researchers on the Scenes project coded venue categories (for example "Coffee shop" or "Hotel") by hand from 1 to 5 on each dimension, where 3 means the category says nothing either way. Most codes are 3 (78% in the mapping table; [`results/files/15_readme_statistics_real.csv`](results/files/15_readme_statistics_real.csv)). A place's score on a dimension is the average over its venues, so place scores stay close to 3: in ZIP code areas with at least 50 venues, 95% of scores lie between 2.78 and 3.18 ([`results/files/15_readme_statistics_real.csv`](results/files/15_readme_statistics_real.csv)). Read a score as relatively more or less glamorous (or neighborly, and so on) than other places, not as a position on the full 1–5 range. [The table in the Schema section](#schema) says what each dimension means at both ends.
+How the scores are built and how to read them:
+
+- **Hand-coded categories.** Researchers on the Scenes project coded *venue categories* (for example "Coffee shop" or "Hotel") by hand from **1 to 5** on each dimension, where **3 means the category says nothing either way**. Most codes are 3 (**78%** in the mapping table; [`results/files/15_readme_statistics_real.csv`](results/files/15_readme_statistics_real.csv)).
+- **Place scores are averages.** A place's score on a dimension is the *average over its venues*, so place scores stay **close to 3**: in ZIP code areas with at least 50 venues, **95% of scores lie between 2.78 and 3.18** (same file).
+- **Read scores relatively.** A score means *relatively more or less* glamorous (or neighborly, and so on) *than other places*, not a position on the full 1–5 range.
+- **Dimension meanings.** [The table in the Schema section](#schema) says what each dimension means at both ends.
 
 ## Status
 
-The repository contains the processing code, a synthetic toy dataset (`data/processed/toy/`) and the validation summaries in `results/`. The toy files use the release filenames, schema and column order, so the code and Quickstart run end to end on them. The files listed under [Data](#data) are the full release; they are not in this repository but are deposited on Zenodo as the record *U.S. Cultural Scenes dataset* (version 1.0.0, published 2026-11-23, doi:[10.5281/zenodo.23645534](https://doi.org/10.5281/zenodo.23645534)). The ZCTA panel is also shown by the interactive atlas as an unversioned display copy; the citable version is the Zenodo record.
+- **In this repository:** the *processing code*, a *synthetic toy dataset* (`data/processed/toy/`) and the *validation summaries* in `results/`. The toy files use the **release filenames, schema and column order**, so the code and the Quickstart run end to end on them.
+- **On Zenodo:** the files listed under [Data](#data) are the **full release**, deposited as the record *U.S. Cultural Scenes dataset* (**version 1.0.0**, published 2026-11-23, doi:[10.5281/zenodo.23645534](https://doi.org/10.5281/zenodo.23645534)). They are not stored in this repository.
+- **In the atlas:** the ZCTA panel is also shown by the interactive atlas as an *unversioned display copy*. **The citable version is the Zenodo record.**
 
 ## Data
 
-The venues and reviews come from the Google Local Reviews (2021) dataset of the UCSD McAuley Lab (4,963,111 venues, of which 4,926,472 lie in the 50 states and the District of Columbia and have scores; reviews through September 2021; stage counts in [`results/files/15_venue_attrition_real.csv`](results/files/15_venue_attrition_real.csv)). Coverage is the 50 states and the District of Columbia, 2015–2021. One row is one area in one year; an area with no active venue in a year has no row for that year.
+The venues and reviews come from the **Google Local Reviews (2021)** dataset of the UCSD McAuley Lab.
+
+- **Venues:** *4,963,111* in the source, of which *4,926,472* lie in the 50 states and the District of Columbia and have scores.
+- **Reviews:** through *September 2021*. Stage counts are in [`results/files/15_venue_attrition_real.csv`](results/files/15_venue_attrition_real.csv).
+- **Coverage:** the **50 states and the District of Columbia, 2015–2021**.
+- **Rows:** one row is *one area in one year*; an area with no active venue in a year has **no row** for that year.
 
 | File | Geography | Rows | Areas | Median venues per row | When to use it |
 |---|---|---:|---:|---:|---|
@@ -41,9 +59,18 @@ The venues and reviews come from the Google Local Reviews (2021) dataset of the 
 | `urban_scenes_h3_r8.parquet` | H3 resolution 8, about 0.7 km² | 3,754,121 | 696,365 | 2 | Fine detail; many cells hold only a few venues |
 | `category_scene_mapping.csv` | 4,569 Google Places categories | 4,569 | n/a | n/a | Scoring your own place data (`category` plus the 15 dimension columns) |
 
-H3 is a hierarchical hexagonal grid that does not depend on administrative boundaries. ZCTAs are Census Bureau areas that approximate ZIP codes but are not the same as USPS ZIP codes. All years use the same 2025 TIGER/Line boundaries, so an area's shape does not change across years. The files carry no geometry; boundaries are available from the Census Bureau. Tract and ZCTA codes follow 2020 Census definitions, and Connecticut tracts use the post-2022 planning-region county codes; ACS and other products on 2010 geography need a crosswalk before joining.
+About the geographies:
 
-The number of areas with data rises until 2019 and then falls. This mostly reflects how we date venues (active from first to last review; see [Method](#method)), and the source data end in September 2021, so 2021 covers a shorter window than earlier years. Compare years with care.
+- **H3** is a hierarchical hexagonal grid that *does not depend on administrative boundaries*.
+- **ZCTAs** are Census Bureau areas that *approximate* ZIP codes but are **not the same as USPS ZIP codes**.
+- **Boundaries:** all years use the *same 2025 TIGER/Line boundaries*, so an area's shape does not change across years. The files carry **no geometry**; boundaries are available from the Census Bureau.
+- **Codes:** tract and ZCTA codes follow *2020 Census definitions*, and Connecticut tracts use the post-2022 planning-region county codes. ACS and other products on *2010 geography need a crosswalk* before joining.
+
+The number of areas with data **rises until 2019 and then falls**:
+
+- This mostly reflects *how we date venues* (active from first to last review; see [Method](#method)).
+- The source data end in **September 2021**, so 2021 covers a shorter window than earlier years.
+- **Compare years with care.**
 
 | Year | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -63,7 +90,11 @@ All area files have the same columns, in this order:
 - `n_venues` (integer): the number of active venues behind the row.
 - `n_categories` (integer): the number of distinct Google Places categories among them. It can exceed `n_venues` only through the several categories of a venue, and in practice is limited by category diversity.
 
-Scores use the original 1–5 framework, where 3 is the middle, but most lie close to 3 (see above). How far areas spread differs by dimension: across ZIP code areas with at least 50 venues the standard deviation of a single dimension, pooled over 2015–2021, is about 0.05 (0.04 to 0.10 depending on the dimension). Compare areas against that spread, not against the 1–5 range (same file). `Self-Expression` contains a hyphen; use `df["Self-Expression"]`.
+About the scores:
+
+- **Scale.** Scores use the *original 1–5 framework*, where **3 is the middle**, but most lie close to 3 (see above).
+- **Spread.** Across ZIP code areas with at least 50 venues, the standard deviation of a single dimension, pooled over 2015–2021, is about **0.05** (0.04 to 0.10 depending on the dimension; [`results/files/15_readme_statistics_real.csv`](results/files/15_readme_statistics_real.csv)). *Compare areas against that spread, not against the 1–5 range.*
+- **Column name.** `Self-Expression` contains a hyphen; use `df["Self-Expression"]`.
 
 | Group | Dimension | What it emphasizes | Lower scores | Higher scores |
 |---|---|---|---|---|
@@ -97,50 +128,77 @@ Longer definitions are in [`docs/CODEBOOK.md`](docs/CODEBOOK.md) and provenance 
 import pandas as pd
 
 df = pd.read_parquet("data/processed/toy/urban_scenes_zcta.parquet")  # toy file: output is synthetic; use the released file once available
+print(df.head(3).iloc[:, [0, 1, 2, 3, 10, 17, 18]])                     # a few columns of the first rows
+
 df = df[(df.year == 2021) & (df.n_venues >= 50)]
 print(df.nlargest(5, "Neighborliness")[["geo_id", "Neighborliness", "n_venues"]])
 ```
 
-Filter on `n_venues`. A score is an average over the venues of an area, so one with only a few venues can be swung by a single venue. The median ZCTA-year rests on 26 venues, and the `>= 50` filter above keeps about 40% of ZCTA-years. The release sets no cutoff; report the one you use.
+Output (synthetic toy data, so the values are illustrative only):
+
+```text
+  geo_id  year  Charisma  Corporateness  Neighborliness  n_venues  n_categories
+0  45202  2015      3.21           2.77            2.86        81            15
+1  85001  2019      3.17           2.82            3.05       258            15
+2  60601  2019      3.14           2.81            3.00       270            15
+
+   geo_id  Neighborliness  n_venues
+8   77002            3.08       148
+5   10001            3.07       146
+33  85001            3.02       104
+21  45202            2.85       137
+25  90012            2.84       123
+```
+
+**Filter on `n_venues`.** A score is an average over the venues of an area, so one with *only a few venues can be swung by a single venue*. The median ZCTA-year rests on **26 venues**, and the `>= 50` filter above keeps about **40%** of ZCTA-years. The release sets *no cutoff*; **report the one you use**.
 
 ## Method
 
 ![Pipeline from Google Places venues to yearly area aggregates](docs/img/data_release_diagram.png)
 
-![Mapping of Google Places categories to Scenes dimensions](docs/img/mapping_process.png)
+*The full pipeline, from Google Places venues to yearly area aggregates.*
 
-*Top: the full pipeline. Bottom: the category mapping, steps 1–3 below.*
+**Where the scores come from.** The scores come from *earlier Scenes work*, which coded venue categories **by hand** (with training materials, a coding handbook and repeated independent coding) and carried those codes to **Yelp's categories**. Google Places uses different category names, so the Yelp scores are *carried over by meaning*, following Gubert et al. (2025, *J. Internet Serv. Appl.*).
 
-The scores come from earlier Scenes work, which coded venue categories by hand (with training materials, a coding handbook and repeated independent coding) and carried those codes to Yelp's categories. Google Places uses different category names, so the Yelp scores are carried over by meaning, following Gubert et al. (2025, *J. Internet Serv. Appl.*).
+![Cross-platform semantic mapping of Yelp and Google Places categories](docs/img/mapping_process_embeddings.png)
 
-1. Remove generic Google Places labels such as `point_of_interest`.
-2. Match each Google Places category to the most similar Yelp category. Each Yelp category is described by a short sentence that joins its levels in the Yelp hierarchy (for example "Active Life" and "Amusement Parks"). A language model (Sentence-BERT, `all-MiniLM-L6-v2`) turns each description into a list of numbers, so that phrases with similar meanings get similar lists; each Google category is matched to the Yelp category whose list is closest (cosine similarity) and takes its 15 scores. Very short or ambiguous Yelp labels (about 5%) are left out of the matching.
-3. Average the 15 scores of all of a venue's categories into one profile for the venue.
-4. Mark a venue active from the year of its first review to the year of its last review, inclusive. Review dates are the only evidence of when a venue operated, so this is an estimate of opening and closing.
-5. Average the profiles of the active venues in each area and year, giving every venue the same weight.
+*The category mapping (steps 1–3 below). Yelp categories become hierarchical sentences and Google Places categories become venue sentences; both are embedded (384 numbers each) and each venue category takes the scores of its **most similar** Yelp category. Vector source: [`docs/img/mapping_process_embeddings.pdf`](docs/img/mapping_process_embeddings.pdf).*
+
+1. **Clean.** Remove generic Google Places labels such as `point_of_interest`.
+2. **Match by meaning.** Match each Google Places category to the *most similar* Yelp category.
+   - *Yelp side:* each Yelp category is described by a short sentence that joins its levels in the Yelp hierarchy (for example "Active Life" and "Amusement Parks"). Of the **1,543** Yelp leaf categories, **1,276** are used; *very short or ambiguous labels are left out*.
+   - *Embedding:* a language model (**Sentence-BERT, `all-MiniLM-L6-v2`**) turns each description into a list of 384 numbers, so that phrases with similar meanings get similar lists.
+   - *Matching:* each Google category takes the **15 scores** of the Yelp category whose list is closest (*cosine similarity*).
+3. **Venue profile.** Average the 15 scores of *all of a venue's categories* into one profile for the venue.
+4. **Activity.** Mark a venue **active from the year of its first review to the year of its last review**, inclusive. Review dates are the only evidence of when a venue operated, so this is an *estimate* of opening and closing.
+5. **Aggregate.** Average the profiles of the active venues in each area and year, giving *every venue the same weight*.
 
 ## Validation
 
 The manuscript reports these checks in full; the code and summaries are in `src/` and `results/`.
 
-- **Coverage.** Venue counts track population closely for ZIP code areas (Spearman correlation 0.92) and counties (0.96), but weakly for census tracts (0.26; computed in `notebooks/01_geographic_coverage.ipynb` with ACS population), which vary widely in land area and land use.
-- **Stability over time.** We measure change as the Euclidean distance between an area's 15 scores in consecutive years. For ZIP code areas with at least 50 venues the median year-to-year change is 0.05, against a median difference of 0.27 between two such areas (in 2019) (`results/files/15_readme_statistics_real.csv`). Areas with fewer than about ten venues change much more, and part of all change reflects how venues are dated (see Limitations).
+- **Coverage.** *Venue counts track population closely* for ZIP code areas (Spearman **0.92**) and counties (**0.96**), but only *weakly for census tracts* (**0.26**; computed in `notebooks/01_geographic_coverage.ipynb` with ACS population), which vary widely in land area and land use.
+- **Stability over time.** Change is the *Euclidean distance* between an area's 15 scores in consecutive years. For ZIP code areas with at least 50 venues the **median year-to-year change is 0.05**, against a **median difference of 0.27** between two such areas (in 2019) (`results/files/15_readme_statistics_real.csv`). Areas with fewer than about ten venues change much more, and part of all change reflects how venues are dated (see Limitations).
 
 ![Year-to-year change in scene scores](docs/img/03_mean_scene_change_h3_r6_real.png)
 
 *Temporal stability. (a) Mean Euclidean distance between consecutive yearly scene vectors per H3 resolution-6 cell. (b) Active venues per state, 2015–2021. (c) Change against venues per cell: cells with few venues change most.*
 
-- **Spatial resolution.** Finer H3 cells can differ from their parent cell even when the parent has many venues, so coarser units can hide local variation. Check key findings at more than one resolution.
-- **Choice of embedding model.** We re-ran step 2 with five other embedding models. Measured over all venues, 71–81% get exactly the same scores. For ZIP code areas with at least 50 venues (reference year 2019, [`results/files/15_readme_statistics_real.csv`](results/files/15_readme_statistics_real.csv)), the scores move by a median of 0.08–0.11 (distance over the 15 dimensions), about a third of the median difference between two such areas, and the pattern of what makes each area distinctive stays similar (median correlation 0.85–0.91). Areas with few venues move much more. The change is spread over many categories: the 50 whose reassignment matters most (by venues times distance) account for about half of it. Some frequent categories are matched differently by different models; for example, the released mapping gives "Coffee shop" the scores of Yelp's "Beverage Store", while four of the five alternatives choose "Coffeeshops". These comparisons show how far the models disagree, not which is right. See notebooks `05`, `06_spatial_model_sensitivity` and `07`.
+- **Spatial resolution.** *Finer H3 cells can differ from their parent cell* even when the parent has many venues, so coarser units can hide local variation. **Check key findings at more than one resolution.**
+- **Choice of embedding model.** We re-ran step 2 with **five other embedding models**.
+  - *Venues:* measured over all venues, **71–81%** get exactly the same scores.
+  - *Areas:* for ZIP code areas with at least 50 venues (reference year 2019, [`results/files/15_readme_statistics_real.csv`](results/files/15_readme_statistics_real.csv)), scores move by a **median of 0.08–0.11** (distance over the 15 dimensions), about *a third of the median difference between two such areas*. The pattern of what makes each area distinctive stays similar (median correlation **0.85–0.91**). *Areas with few venues move much more.*
+  - *Where it comes from:* the change is spread over many categories; the 50 whose reassignment matters most (venues times distance) account for about *half* of it. Some frequent categories are matched differently by different models; for example, the released mapping gives "Coffee shop" the scores of Yelp's "Beverage Store", while four of the five alternatives choose "Coffeeshops".
+  - *Reading it:* these comparisons show **how far the models disagree, not which is right**. See notebooks `05`, `06_spatial_model_sensitivity` and `07`.
 
 ## Limitations
 
-- Google Places covers some regions and venue types better than others. Informal and private activity is under-represented, and venues that closed before the data were collected are missing.
-- First and last review years only approximate when a venue opened and closed. A change from one year to the next can therefore reflect a change in reviewing, or in which venues were observed, and not an opening or closing. 2021 covers about nine months (January to September).
-- Category scores come from matching names by meaning, so some categories are matched wrongly. No human rating of the matches has been completed yet.
-- The venue scores are the plain mean of the scores of a venue's categories. They differ from the venue scores in the source file used in earlier work for venues with several categories (per-dimension correlation 0.78–0.93 over all venues and 0.63–0.84 among multi-category venues; single-category venues agree to r ≥ 0.998), because the rule behind the earlier scores could not be reproduced (`results/files/04b_*`).
-- ZCTAs, tracts and H3 cells are not natural neighborhoods.
-- The scores describe the venues of an area, not its residents. The data support description, comparison and association, not causal claims.
+- **Coverage.** *Google Places covers some regions and venue types better than others.* Informal and private activity is under-represented, and venues that closed before the data were collected are missing.
+- **Dating.** *First and last review years only approximate when a venue opened and closed.* A change from one year to the next can therefore reflect a change in reviewing, or in which venues were observed, and not an opening or closing. **2021 covers about nine months** (January to September).
+- **Mapping errors.** Category scores come from *matching names by meaning*, so some categories are matched wrongly. **No human rating of the matches has been completed yet.**
+- **Multi-category venues.** Venue scores are the *plain mean* of the scores of a venue's categories. They differ from the venue scores in the source file used in earlier work for venues with several categories (per-dimension correlation 0.78–0.93 over all venues and 0.63–0.84 among multi-category venues; single-category venues agree to r ≥ 0.998), because the rule behind the earlier scores could not be reproduced (`results/files/04b_*`).
+- **Spatial units.** *ZCTAs, tracts and H3 cells are not natural neighborhoods.*
+- **Interpretation.** The scores describe the **venues of an area, not its residents**. The data support *description, comparison and association*, **not causal claims**.
 
 ## Citation
 
