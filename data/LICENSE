@@ -1,22 +1,22 @@
-Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)
+Creative Commons Attribution 4.0 International (CC BY 4.0)
 
 The datasets in this directory (`data/`) and in the corresponding data release
 (the category-to-scene mapping table and the H3/ZCTA/tract cultural-scene
-aggregates) are licensed under the Creative Commons
-Attribution-NonCommercial 4.0 International License.
+aggregates) are licensed under the Creative Commons Attribution 4.0
+International License.
 
-Full legal text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
-Human-readable summary: https://creativecommons.org/licenses/by-nc/4.0/
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
 
-You are free to share and adapt this material for non-commercial purposes, as
-long as you give appropriate credit, provide a link to the license, and
-indicate if changes were made. You may not use it for commercial purposes.
+You are free to share and adapt this material for any purpose, including
+commercially, as long as you give appropriate credit, provide a link to the
+license, and indicate if changes were made.
 
 This license covers the derived, aggregated datasets only. It does not cover
 the raw Google Places establishment records, reviews, or coordinates used to
 construct them; those are not redistributed. The source data (the Google Local
-Reviews (2021) dataset of the UCSD McAuley Lab) states no license of its own,
-and the choice of a non-commercial license for the derived aggregates is
-deliberately conservative. See `data/README.md` for the data-availability
-statement. Code in this repository (`src/`, `notebooks/`) is licensed
-separately under MIT; see `LICENSE`.
+Reviews (2021) dataset of the UCSD McAuley Lab) states no license of its own.
+Users are responsible for complying with Google's terms for the underlying
+content. See `data/README.md` for the data-availability statement. Code in this
+repository (`src/`, `notebooks/`) is licensed separately under MIT; see
+`LICENSE`.

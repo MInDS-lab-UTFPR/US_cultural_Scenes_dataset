@@ -106,7 +106,7 @@ choose a suitable minimum count for analyses sensitive to small-sample noise.
 `category` (Google Places category string) → 15 scene-dimension scores.
 Contains category *labels* and derived scores only — no establishment
 records, coordinates, or reviews — and is released alongside the aggregated
-datasets under the same CC-BY-NC-4.0 license (see `data/LICENSE`). The real
+datasets under the same CC-BY-4.0 license (see `data/LICENSE`). The real
 mapping table (4,569 categories) lives outside this repository; see
 *Data Availability*.
 
@@ -132,4 +132,4 @@ products.
 ## License
 
 Code in `src/` and `notebooks/` is MIT-licensed (`../LICENSE`). The
-released datasets in this directory are CC-BY-NC-4.0 (`LICENSE`).
+released datasets in this directory are CC-BY-4.0 (`LICENSE`).

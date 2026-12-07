@@ -1,6 +1,6 @@
 # U.S. Cultural Scenes dataset
 
-[![Data: CC BY-NC 4.0](https://img.shields.io/badge/data-CC%20BY--NC%204.0-lightgrey.svg)](data/LICENSE)
+[![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg)](data/LICENSE)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23645534-blue.svg)](https://doi.org/10.5281/zenodo.23645534)
 
@@ -205,9 +205,9 @@ This runs steps 00-10 and 15 on the synthetic toy source (steps 11-14, the embed
 
 ## License
 
-Code: MIT ([`LICENSE`](LICENSE)). Released datasets: CC BY-NC 4.0 ([`data/LICENSE`](data/LICENSE)). Source-level Google Places records and review text are not redistributed.
+Code: MIT ([`LICENSE`](LICENSE)). Released datasets: CC BY 4.0 ([`data/LICENSE`](data/LICENSE)). Source-level Google Places records and review text are not redistributed.
 
-**Terms of the source data.** The Google Local Reviews (2021) dataset states no licence or terms of use on its page, only a request to cite two papers (see Acknowledgements). We release only aggregates (area-level scores, venue and category counts, and a category-to-score table), with no venue records, coordinates, review text or user identifiers, and we chose a non-commercial licence for them as a conservative choice. Users are responsible for complying with Google's terms for the underlying content.
+**Terms of the source data.** The Google Local Reviews (2021) dataset states no licence or terms of use on its page, only a request to cite two papers (see Acknowledgements). We release only aggregates (area-level scores, venue and category counts, and a category-to-score table), with no venue records, coordinates, review text or user identifiers. Users are responsible for complying with Google's terms for the underlying content.
 
 ## Acknowledgements
 
