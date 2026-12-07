@@ -39,7 +39,6 @@ How the scores are built and how to read them:
 
 - **In this repository:** the *processing code*, a *synthetic toy dataset* (`data/processed/toy/`) and the *validation summaries* in `results/`. The toy files use the **release filenames, schema and column order**, so the code and the Quickstart run end to end on them.
 - **On Zenodo:** the files listed under [Data](#data) are the **full release**, deposited as the record *U.S. Cultural Scenes dataset* (**version 1.0.0**, published 2026-11-23, doi:[10.5281/zenodo.23645534](https://doi.org/10.5281/zenodo.23645534)). They are not stored in this repository.
-- **In the atlas:** the ZCTA panel is also shown by the interactive atlas as an *unversioned display copy*. **The citable version is the Zenodo record.**
 
 ## Data
 
