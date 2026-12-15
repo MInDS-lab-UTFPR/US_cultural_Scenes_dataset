@@ -67,10 +67,15 @@ def main() -> None:
     if venues_file.exists() and pois_file.exists():
         v = pd.read_parquet(venues_file, columns=["state_code", "first_review_year", "last_review_year"])
         attr = {"source_venues": len(pd.read_parquet(pois_file, columns=["gmap_id"])), "with_scene_vector_and_review_years": len(v),
-                "in_states_and_dc": int(v.state_code.notna().sum())}
+                "with_state_code": int(v.state_code.notna().sum())}
         s = v[v.state_code.notna()]
         for y in YEAR_RANGE:
-            attr[f"active_{y}_in_states_and_dc"] = int(((s.first_review_year <= y) & (s.last_review_year >= y)).sum())
+            attr[f"active_{y}_with_state_code"] = int(((s.first_review_year <= y) & (s.last_review_year >= y)).sum())
+        r6_file = processed_dir / "urban_scenes_h3_r6.parquet"  # venues located in a released H3 r6 geography
+        if r6_file.exists():
+            cells = set(pd.read_parquet(r6_file, columns=["geo_id"]).geo_id)
+            vh = pd.read_parquet(venues_file, columns=["h3_r6"])
+            attr["in_release_geographies"] = int(vh.h3_r6.isin(cells).sum())
         pd.Series(attr, name="venues").rename_axis("stage").to_csv(ensure_dir(FILES_DIR) / f"15_venue_attrition_{args.source}.csv")
     out = ensure_dir(FILES_DIR) / f"15_readme_statistics_{args.source}.csv"
     pd.Series(stats, name="value").round(4).rename_axis("statistic").to_csv(out, float_format="%.10g")

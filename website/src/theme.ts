@@ -13,8 +13,8 @@ export const useNarrow = () =>
     () => matchMedia(narrowQuery).matches,
   );
 
-/** Paper & Ink: faded teal -> unbleached stock -> vermilion, two overprinted inks. */
-const scale = { low: "#12707a", neutral: "#c8ccb9", high: "#cf2f14" };
+/** Paper & Ink: blue -> unbleached stock -> red (a colour-blind-safe diverging scale). */
+const scale = { low: "#2166ac", neutral: "#c8ccb9", high: "#c1272d" };
 export const recolor = (d: Dimension): Dimension => ({ ...d, ...scale });
 
 const map: Partial<MapTheme> = {

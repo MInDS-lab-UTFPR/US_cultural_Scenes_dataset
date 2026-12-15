@@ -946,10 +946,10 @@
     height: 8px;
   }
   .shared-ramp i:nth-of-type(1) {
-    background: linear-gradient(to right, #12707a, #e9e6d2);
+    background: linear-gradient(to right, #2166ac, #e9e6d2);
   }
   .shared-ramp i:nth-of-type(2) {
-    background: linear-gradient(to right, #e9e6d2, #cf2f14);
+    background: linear-gradient(to right, #e9e6d2, #c1272d);
   }
   .dimension-figures {
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1093,7 +1093,7 @@
     text-shadow: none;
   }
   .shared-ramp i {
-    background: linear-gradient(to right, #12707a, #e9e6d2, #cf2f14);
+    background: linear-gradient(to right, #2166ac, #e9e6d2, #c1272d);
   }
   .shared-ramp i,
   .shared-ramp i:nth-of-type(1),

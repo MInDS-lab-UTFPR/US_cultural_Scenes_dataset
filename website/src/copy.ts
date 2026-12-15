@@ -357,11 +357,11 @@ export const about = {
     title: "Fifteen dimensions, three theoretical families",
     source: "The descriptions above are quoted from Silver & Clark (2016), Scenescapes, chapter 2.",
     rampLabel:
-      "Shared color key: seven classes from teal for lower expression to vermilion for higher expression",
+      "Shared color key: seven classes from blue for lower expression to red for higher expression",
     rampLow: "Lower",
     rampHigh: "Higher",
     rampNote:
-      "Each state is colored by its mean score in 2021, relative to the median state; teal is lower and vermilion higher. The atlas shows the same scores for ZIP code areas.",
+      "Each state is colored by its mean score in 2021, relative to the median state; blue is lower and red higher. The atlas shows the same scores for ZIP code areas.",
     openOnMap: (name: string) => `Open ${name} on the map`,
     mapAlt: (name: string) => `Map of ${name} scores by U.S. state, 2021`,
     /** Region note under each dimension, built from the regional means. */
@@ -372,9 +372,9 @@ export const about = {
   reading: {
     title: "Reading the map",
     paragraphs: [
-      "The map shows the Scenes scores, for each dimension, in the H3 hexagonal grid cells and zip codes. By default it shows a fixed scale (Absolute), with seven equal-width classes between 2 and 4, with 3 meaning neutral with respect to that scene. To compare between areas, the Relative view shows the z-score on that scenes dimension, with seven bands at 0.5, 1 and 2 standard deviations around the average of the areas shown (teal below, vermilion above).",
+      "The map shows the Scenes scores, for each dimension, in the H3 hexagonal grid cells and zip codes. By default it shows a fixed scale (Absolute), with seven equal-width classes between 2 and 4, with 3 meaning neutral with respect to that scene. To compare between areas, the Relative view shows the z-score on that scenes dimension, with seven bands at 0.5, 1 and 2 standard deviations around the average of the areas shown (blue below, red above).",
       "By clicking on the different areas, you can see their scenes scores and how they compare to others, how it evolved over time (2015-2021) and how many venues it has."
-      // "Scores run from 1 to 5, with 3 as the neutral midpoint, and most areas lie close to 3. The map opens on a fixed scale (Absolute): seven equal-width classes between 2 and 4, so pale means close to neutral. Because most areas are close to 3, many are pale; the Relative view instead compares areas with each other, with seven bands at 0.5, 1 and 2 standard deviations around the average of the areas shown (teal below, vermilion above). The legend gives the class boundaries, the selection panel states each area’s distance from 3, and scores keep their original numerical values. Gray areas have no data for the selected year, and hatched areas rest on fewer than ten venues.",
+      // "Scores run from 1 to 5, with 3 as the neutral midpoint, and most areas lie close to 3. The map opens on a fixed scale (Absolute): seven equal-width classes between 2 and 4, so pale means close to neutral. Because most areas are close to 3, many are pale; the Relative view instead compares areas with each other, with seven bands at 0.5, 1 and 2 standard deviations around the average of the areas shown (blue below, red above). The legend gives the class boundaries, the selection panel states each area’s distance from 3, and scores keep their original numerical values. Gray areas have no data for the selected year, and hatched areas rest on fewer than ten venues.",
       // "These indicators describe the observed amenity environment. They are not surveys of residents’ beliefs or identities. Small venue counts deserve additional care; the explorer flags fewer than ten venues without treating that value as a validated reliability threshold. ZCTAs are Census statistical areas, not USPS delivery zones; this explorer uses the pipeline’s 2025 TIGER/Line ZCTA520 boundaries.",
     ],
   },

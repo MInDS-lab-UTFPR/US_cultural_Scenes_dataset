@@ -16,7 +16,7 @@ This dataset scores **U.S. ZIP code areas, census tracts and hexagonal grid cell
 
 ![Neighborliness by U.S. state, 2021](docs/img/neighborliness-by-state-2021.jpg)
 
-*Neighborliness, 2021: venue-weighted mean score of each state's active venues (teal = lower, vermilion = higher; classes are centered on the median state, so colors show differences between states, not absolute levels). Alaska and Hawaii are omitted here but shown in the atlas. The same data are explorable at ZIP code scale in the atlas in [`website/`](website/).*
+*Neighborliness, 2021: venue-weighted mean score of each state's active venues (blue = lower, red = higher; classes are centered on the median state, so colors show differences between states, not absolute levels). Alaska and Hawaii are omitted here but shown in the atlas. The same data are explorable at ZIP code scale in the atlas in [`website/`](website/).*
 
 [What the scores mean](#what-the-scores-mean) · [Data](#data) · [Schema](#schema) · [Quickstart](#quickstart) · [Method](#method) · [Validation](#validation) · [Limitations](#limitations) · [Citation](#citation) · [Reproduce](#reproduce) · [License](#license)
 
@@ -44,7 +44,7 @@ How the scores are built and how to read them:
 
 The venues and reviews come from the **Google Local Reviews (2021)** dataset of the UCSD McAuley Lab.
 
-- **Venues:** *4,963,111* in the source, of which *4,926,472* lie in the 50 states and the District of Columbia and have scores.
+- **Venues:** *4,963,111* in the source; *4,941,894* of them have a Scenes score and review years, and *4,926,489* of those lie in the geographies of the release (the 50 states and the District of Columbia). The geographic-coverage figure of the paper uses a different universe: all *4,947,713* source venues located in the 107,917 occupied H3 resolution-6 cells, whether or not they have review years.
 - **Reviews:** through *September 2021*. Stage counts are in [`results/files/15_venue_attrition_real.csv`](results/files/15_venue_attrition_real.csv).
 - **Coverage:** the **50 states and the District of Columbia, 2015–2021**.
 - **Rows:** one row is *one area in one year*; an area with no active venue in a year has **no row** for that year.

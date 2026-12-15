@@ -4,7 +4,7 @@ state and main-city names as on the atlas.
 Reads public/data/{states.geojson,cities.geojson,states-2021.json} (prepare_states.py); writes
 <dimension>.svg into the directory given as the first argument (default: scripts/_svg).
 render_state_figures.cjs turns them into public/figures/<dimension>.jpg with the site's font. Colors follow the atlas scale
-(teal - stock - vermilion) in seven classes centered on the median state, scaled so the state at
+(blue - stock - red) in seven classes centered on the median state, scaled so the state at
 the 90th percentile of distance from the median is fully saturated.
 """
 
@@ -18,7 +18,7 @@ import sys
 DATA = ROOT / "public/data"
 FIG = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "scripts/_svg"
 FIG.mkdir(parents=True, exist_ok=True)
-LOW, NEUTRAL, HIGH, PAPER, EDGE = "#12707a", "#c8ccb9", "#cf2f14", "#f3e9cf", "#f3ead3"
+LOW, NEUTRAL, HIGH, PAPER, EDGE = "#2166ac", "#c8ccb9", "#c1272d", "#f3e9cf", "#f3ead3"
 W, H, PAD, CLASSES = 1128, 610, 14, 7
 SKIP = {"02", "15"}  # Alaska, Hawaii: shown on the atlas, omitted from the overview
 
