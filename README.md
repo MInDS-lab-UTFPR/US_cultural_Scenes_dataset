@@ -10,6 +10,8 @@
 
 This dataset scores **U.S. ZIP code areas, census tracts and hexagonal grid cells** on the **15 dimensions of Scenes Theory** (Silver & Clark, 2016), for **each year from 2015 to 2021**, using about **5 million venues** listed on Google Maps (shops, restaurants, churches, schools, offices and so on). Each score describes the *venues* of an area in a year; it says nothing directly about the people who live there.
 
+**Interactive atlas (GitHub Pages): [https://minds-lab-utfpr.github.io/US_cultural_Scenes_dataset/](https://minds-lab-utfpr.github.io/US_cultural_Scenes_dataset/)**
+
 **The full data files are deposited on Zenodo, doi:[10.5281/zenodo.23645534](https://doi.org/10.5281/zenodo.23645534)** (see [Status](#status)); this repository holds the code, a synthetic sample and the validation results.
 
 *Much of the code, the interactive atlas and its artwork, and the wording of this README were produced with AI tools under the authors' direction. See [AI assistance](#ai-assistance).*
@@ -53,8 +55,8 @@ The venues and reviews come from the **Google Local Reviews (2021)** dataset of 
 |---|---|---:|---:|---:|---|
 | `urban_scenes_zcta.parquet` | ZIP Code Tabulation Area | 213,871 | 32,083 | 26 | The default. Joins to the American Community Survey and other ZCTA-keyed data |
 | `urban_scenes_tract.parquet` | Census tract | 585,498 | 84,132 | 28 | Joins to census data by 11-digit FIPS code |
-| `urban_scenes_h3_r6.parquet` | H3 resolution 6, about 36 km² | 608,799 | 107,684 | 3 | A uniform grid, the coarsest released H3 level; most cells still hold few venues |
-| `urban_scenes_h3_r7.parquet` | H3 resolution 7, about 5 km² | 1,637,718 | 304,101 | 2 | A uniform grid at intermediate detail |
+| `urban_scenes_h3_r6.parquet` | H3 resolution 6, about 36 km² | 608,799 | 107,684 | 3 | A hierarchical, approximately equal-area hexagonal grid; the coarsest released H3 level; most cells still hold few venues |
+| `urban_scenes_h3_r7.parquet` | H3 resolution 7, about 5 km² | 1,637,718 | 304,101 | 2 | A hierarchical, approximately equal-area hexagonal grid at intermediate detail |
 | `urban_scenes_h3_r8.parquet` | H3 resolution 8, about 0.7 km² | 3,754,121 | 696,365 | 2 | Fine detail; many cells hold only a few venues |
 | `category_scene_mapping.csv` | 4,569 Google Places categories | 4,569 | n/a | n/a | Scoring your own place data (`category` plus the 15 dimension columns) |
 
@@ -126,7 +128,7 @@ Longer definitions are in [`docs/CODEBOOK.md`](docs/CODEBOOK.md) and provenance 
 ```python
 import pandas as pd
 
-df = pd.read_parquet("data/processed/toy/urban_scenes_zcta.parquet")  # toy file: output is synthetic; use the released file once available
+df = pd.read_parquet("data/processed/toy/urban_scenes_zcta.parquet")  # toy file: output is synthetic; to use the released data instead, download the Parquet file from Zenodo
 print(df.head(3).iloc[:, [0, 1, 2, 3, 10, 17, 18]])                     # a few columns of the first rows
 
 df = df[(df.year == 2021) & (df.n_venues >= 50)]
@@ -165,7 +167,7 @@ Output (synthetic toy data, so the values are illustrative only):
 
 1. **Clean.** Remove generic Google Places labels such as `point_of_interest`.
 2. **Match by meaning.** Match each Google Places category to the *most similar* Yelp category.
-   - *Yelp side:* each Yelp category is described by a short sentence that joins its levels in the Yelp hierarchy (for example "Active Life" and "Amusement Parks"). Of the **1,543** Yelp leaf categories, **1,276** are used; *very short or ambiguous labels are left out*.
+   - *Yelp side:* each Yelp category is described by a short sentence that joins its levels in the Yelp hierarchy (for example "Active Life" and "Amusement Parks"). All **1,543** Yelp leaf categories are candidates for matching; **1,276** of them are the closest match of at least one of the 4,569 Google Places categories.
    - *Embedding:* a language model (**Sentence-BERT, `all-MiniLM-L6-v2`**) turns each description into a list of 384 numbers, so that phrases with similar meanings get similar lists.
    - *Matching:* each Google category takes the **15 scores** of the Yelp category whose list is closest (*cosine similarity*).
 3. **Venue profile.** Average the 15 scores of *all of a venue's categories* into one profile for the venue.
@@ -174,7 +176,7 @@ Output (synthetic toy data, so the values are illustrative only):
 
 ## Validation
 
-The manuscript reports these checks in full; the code and summaries are in `src/` and `results/`.
+The manuscript describes the main technical validation analyses. Additional results, figures and numerical summaries are available in the `results/` directory; the code is in `src/`.
 
 - **Coverage.** *Venue counts track population closely* for ZIP code areas (Spearman **0.92**) and counties (**0.96**), but only *weakly for census tracts* (**0.26**; computed in `notebooks/01_geographic_coverage.ipynb` with ACS population), which vary widely in land area and land use.
 - **Stability over time.** Change is the *Euclidean distance* between an area's 15 scores in consecutive years. For ZIP code areas with at least 50 venues the **median year-to-year change is 0.05**, against a **median difference of 0.27** between two such areas (in 2019) (`results/files/15_readme_statistics_real.csv`). Areas with fewer than about ten venues change much more, and part of all change reflects how venues are dated (see Limitations).
@@ -185,7 +187,7 @@ The manuscript reports these checks in full; the code and summaries are in `src/
 
 - **Spatial resolution.** *Finer H3 cells can differ from their parent cell* even when the parent has many venues, so coarser units can hide local variation. **Check key findings at more than one resolution.**
 - **Choice of embedding model.** We re-ran step 2 with **five other embedding models**.
-  - *Venues:* measured over all venues, **71–81%** get exactly the same scores.
+  - *Venue-category assignments:* **71–81%** keep their original Scenes vector when categories are weighted by the number of venues carrying them (59–74% when each category counts once).
   - *Areas:* for ZIP code areas with at least 50 venues (reference year 2019, [`results/files/15_readme_statistics_real.csv`](results/files/15_readme_statistics_real.csv)), scores move by a **median of 0.08–0.11** (distance over the 15 dimensions), about *a third of the median difference between two such areas*. The pattern of what makes each area distinctive stays similar (median correlation **0.85–0.91**). *Areas with few venues move much more.*
   - *Where it comes from:* the change is spread over many categories; the 50 whose reassignment matters most (venues times distance) account for about *half* of it. Some frequent categories are matched differently by different models; for example, the released mapping gives "Coffee shop" the scores of Yelp's "Beverage Store", while four of the five alternatives choose "Coffeeshops".
   - *Reading it:* these comparisons show **how far the models disagree, not which is right**. See notebooks `05`, `06_spatial_model_sensitivity` and `07`.
@@ -257,7 +259,7 @@ This runs steps 00-10 and 15 on the synthetic toy source (steps 11-14, the embed
 ├── docs/         codebook, figures
 ├── results/      validation summaries and figures
 ├── notebooks/    exploratory analysis
-└── website/      interactive atlas
+└── website/      interactive atlas (published with GitHub Pages)
 ```
 
 ## License

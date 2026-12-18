@@ -33,7 +33,7 @@ npm run build
 npm run preview
 ```
 
-The production build is static. `SITE_BASE=/repository-name/ npm run build` builds for a GitHub Pages project subpath. The default relative base also supports deployment under a subdirectory.
+The atlas is published with GitHub Pages at https://minds-lab-utfpr.github.io/US_cultural_Scenes_dataset/ by `.github/workflows/pages.yml` (on pushes to `main` that touch `website/`, or by running the workflow manually). One-time setup: in the repository settings, Pages, set the source to GitHub Actions. The workflow builds with `SITE_BASE=/US_cultural_Scenes_dataset/` and reads the display data from the R2 bucket. The production build is static. `SITE_BASE=/repository-name/ npm run build` builds for a GitHub Pages project subpath. The default relative base also supports deployment under a subdirectory.
 
 `VITE_DATA_BASE_URL=https://your-data-domain/atlas/v1/ npm run build` switches the asset origin (the atlas currently reads its ZCTA display copy from an R2 bucket; the citable dataset is the Zenodo record, doi:10.5281/zenodo.23645534). That location must expose `manifest.json` and its referenced files with browser CORS access. The About page links the Zenodo record; there is no automatic Zenodo or GitHub publishing integration.
 
